@@ -1,0 +1,90 @@
+Pruebas de las operaciones hiperbólicas:
+  x (+) 0 = x                              0.000e+00
+  0 (+) x = x                              0.000e+00
+  (-x) (+) x = 0                           3.618e-17
+  exp0(log0(x)) = x                        2.220e-16
+  ||exp0(v)|| < 1                          9.999e-01
+  no conmutativa: max|x(+)y - y(+)x|       1.360e+00
+  RESULTADO: todas las propiedades se cumplen
+
+alpha = 0.0: delta_rel = 0.343 ± 0.000
+  d=  2 euclidea       semilla=0  exactitud=0.331  superclase=0.779  no_finitos=0  11.9s
+  d=  2 euclidea       semilla=1  exactitud=0.525  superclase=0.854  no_finitos=0  11.9s
+  d=  2 euclidea       semilla=2  exactitud=0.173  superclase=0.780  no_finitos=0  12.1s
+  d=  2 poincare       semilla=0  exactitud=0.413  superclase=0.582  no_finitos=0  13.3s
+  d=  2 poincare       semilla=1  exactitud=0.378  superclase=0.791  no_finitos=0  12.5s
+  d=  2 poincare       semilla=2  exactitud=0.396  superclase=0.881  no_finitos=0  12.3s
+  d=  2 poincare_clip  semilla=0  exactitud=0.239  superclase=0.694  no_finitos=0  12.5s
+  d=  2 poincare_clip  semilla=1  exactitud=0.216  superclase=0.754  no_finitos=0  12.2s
+  d=  2 poincare_clip  semilla=2  exactitud=0.326  superclase=0.909  no_finitos=0  12.4s
+  d= 16 euclidea       semilla=0  exactitud=0.767  superclase=0.997  no_finitos=0  11.5s
+  d= 16 euclidea       semilla=1  exactitud=0.514  superclase=0.897  no_finitos=0  11.3s
+  d= 16 euclidea       semilla=2  exactitud=0.630  superclase=0.999  no_finitos=0  12.1s
+  d= 16 poincare       semilla=0  exactitud=0.705  superclase=0.983  no_finitos=0  12.3s
+  d= 16 poincare       semilla=1  exactitud=0.665  superclase=0.993  no_finitos=0  12.5s
+  d= 16 poincare       semilla=2  exactitud=0.586  superclase=0.994  no_finitos=0  12.9s
+  d= 16 poincare_clip  semilla=0  exactitud=0.636  superclase=0.980  no_finitos=0  12.9s
+  d= 16 poincare_clip  semilla=1  exactitud=0.815  superclase=0.983  no_finitos=0  12.6s
+  d= 16 poincare_clip  semilla=2  exactitud=0.637  superclase=0.964  no_finitos=0  12.3s
+
+alpha = 0.5: delta_rel = 0.263 ± 0.000
+  d=  2 euclidea       semilla=0  exactitud=0.231  superclase=0.592  no_finitos=0  11.2s
+  d=  2 euclidea       semilla=1  exactitud=0.320  superclase=0.736  no_finitos=0  11.7s
+  d=  2 euclidea       semilla=2  exactitud=0.156  superclase=0.586  no_finitos=0  11.7s
+  d=  2 poincare       semilla=0  exactitud=0.117  superclase=0.456  no_finitos=0  12.9s
+  d=  2 poincare       semilla=1  exactitud=0.259  superclase=0.530  no_finitos=0  12.3s
+  d=  2 poincare       semilla=2  exactitud=0.133  superclase=0.698  no_finitos=0  12.4s
+  d=  2 poincare_clip  semilla=0  exactitud=0.338  superclase=0.628  no_finitos=0  12.2s
+  d=  2 poincare_clip  semilla=1  exactitud=0.109  superclase=0.401  no_finitos=0  12.3s
+  d=  2 poincare_clip  semilla=2  exactitud=0.223  superclase=0.611  no_finitos=0  12.2s
+  d= 16 euclidea       semilla=0  exactitud=0.735  superclase=0.937  no_finitos=0  11.6s
+  d= 16 euclidea       semilla=1  exactitud=0.604  superclase=0.836  no_finitos=0  12.0s
+  d= 16 euclidea       semilla=2  exactitud=0.536  superclase=0.878  no_finitos=0  11.5s
+  d= 16 poincare       semilla=0  exactitud=0.895  superclase=0.992  no_finitos=0  12.4s
+  d= 16 poincare       semilla=1  exactitud=0.982  superclase=1.000  no_finitos=0  12.6s
+  d= 16 poincare       semilla=2  exactitud=0.913  superclase=0.988  no_finitos=0  12.1s
+  d= 16 poincare_clip  semilla=0  exactitud=0.989  superclase=1.000  no_finitos=0  12.5s
+  d= 16 poincare_clip  semilla=1  exactitud=0.953  superclase=0.995  no_finitos=0  11.8s
+  d= 16 poincare_clip  semilla=2  exactitud=0.969  superclase=0.992  no_finitos=0  13.0s
+
+alpha = 0.75: delta_rel = 0.163 ± 0.000
+  d=  2 euclidea       semilla=0  exactitud=0.196  superclase=0.546  no_finitos=0  12.1s
+  d=  2 euclidea       semilla=1  exactitud=0.111  superclase=0.532  no_finitos=0  11.4s
+  d=  2 euclidea       semilla=2  exactitud=0.209  superclase=0.579  no_finitos=0  12.0s
+  d=  2 poincare       semilla=0  exactitud=0.373  superclase=0.619  no_finitos=0  11.7s
+  d=  2 poincare       semilla=1  exactitud=0.334  superclase=0.642  no_finitos=0  12.4s
+  d=  2 poincare       semilla=2  exactitud=0.390  superclase=0.687  no_finitos=0  12.5s
+  d=  2 poincare_clip  semilla=0  exactitud=0.126  superclase=0.435  no_finitos=0  12.9s
+  d=  2 poincare_clip  semilla=1  exactitud=0.090  superclase=0.484  no_finitos=0  12.9s
+  d=  2 poincare_clip  semilla=2  exactitud=0.135  superclase=0.540  no_finitos=0  12.6s
+  d= 16 euclidea       semilla=0  exactitud=0.834  superclase=0.942  no_finitos=0  12.0s
+  d= 16 euclidea       semilla=1  exactitud=0.963  superclase=0.996  no_finitos=0  12.3s
+  d= 16 euclidea       semilla=2  exactitud=0.889  superclase=0.984  no_finitos=0  12.2s
+  d= 16 poincare       semilla=0  exactitud=0.993  superclase=0.999  no_finitos=0  12.7s
+  d= 16 poincare       semilla=1  exactitud=0.996  superclase=1.000  no_finitos=0  13.0s
+  d= 16 poincare       semilla=2  exactitud=0.990  superclase=0.998  no_finitos=0  13.0s
+  d= 16 poincare_clip  semilla=0  exactitud=0.997  superclase=1.000  no_finitos=0  12.5s
+  d= 16 poincare_clip  semilla=1  exactitud=0.997  superclase=1.000  no_finitos=0  12.5s
+  d= 16 poincare_clip  semilla=2  exactitud=0.996  superclase=1.000  no_finitos=0  12.6s
+
+alpha = 1.0: delta_rel = 0.024 ± 0.000
+  d=  2 euclidea       semilla=0  exactitud=0.058  superclase=0.340  no_finitos=0  11.7s
+  d=  2 euclidea       semilla=1  exactitud=0.097  superclase=0.422  no_finitos=0  12.2s
+  d=  2 euclidea       semilla=2  exactitud=0.143  superclase=0.622  no_finitos=0  11.7s
+  d=  2 poincare       semilla=0  exactitud=0.484  superclase=0.650  no_finitos=0  11.5s
+  d=  2 poincare       semilla=1  exactitud=0.111  superclase=0.471  no_finitos=0  12.1s
+  d=  2 poincare       semilla=2  exactitud=0.245  superclase=0.591  no_finitos=0  12.4s
+  d=  2 poincare_clip  semilla=0  exactitud=0.100  superclase=0.374  no_finitos=0  12.7s
+  d=  2 poincare_clip  semilla=1  exactitud=0.109  superclase=0.468  no_finitos=0  12.5s
+  d=  2 poincare_clip  semilla=2  exactitud=0.224  superclase=0.579  no_finitos=0  12.4s
+  d= 16 euclidea       semilla=0  exactitud=0.908  superclase=0.993  no_finitos=0  11.8s
+  d= 16 euclidea       semilla=1  exactitud=0.803  superclase=0.941  no_finitos=0  11.9s
+  d= 16 euclidea       semilla=2  exactitud=0.784  superclase=0.931  no_finitos=0  11.8s
+  d= 16 poincare       semilla=0  exactitud=0.996  superclase=0.999  no_finitos=0  11.8s
+  d= 16 poincare       semilla=1  exactitud=0.455  superclase=0.854  no_finitos=0  12.3s
+  d= 16 poincare       semilla=2  exactitud=0.981  superclase=0.997  no_finitos=0  13.0s
+  d= 16 poincare_clip  semilla=0  exactitud=1.000  superclase=1.000  no_finitos=0  13.0s
+  d= 16 poincare_clip  semilla=1  exactitud=0.998  superclase=1.000  no_finitos=0  12.7s
+  d= 16 poincare_clip  semilla=2  exactitud=0.999  superclase=1.000  no_finitos=0  13.1s
+
+Listo: resultados/resultados_sintetico.csv

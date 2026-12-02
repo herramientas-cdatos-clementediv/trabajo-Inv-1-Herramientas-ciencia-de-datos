@@ -24,11 +24,11 @@
     "advertencias": []
   },
   "perdida_log": {
-    "validacion": 0.0012402303421845666,
-    "prueba": 0.0011117633606134655
+    "validacion": 0.0012402303421845601,
+    "prueba": 0.0011117633606134722
   },
   "tiempos_s": {
-    "entrenamiento": 0.09587996999994175,
-    "inferencia_prueba": 0.0003418579999561189
+    "entrenamiento": 0.1443866000045091,
+    "inferencia_prueba": 0.00038499999209307134
   }
 }

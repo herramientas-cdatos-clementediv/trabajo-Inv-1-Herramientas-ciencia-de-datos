@@ -24,13 +24,13 @@
     "advertencias": []
   },
   "tiempos_s": {
-    "entrenamiento": 25.018389126999978,
-    "inferencia_prueba": 0.0012254560000428683,
-    "inferencia_por_registro_us": 4.456203636519521
+    "entrenamiento": 38.65714029999799,
+    "inferencia_prueba": 0.0019785999902524054,
+    "inferencia_por_registro_us": 7.194909055463293
   },
   "entorno": {
-    "python": "3.13.18",
-    "plataforma": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39",
-    "procesador": "x86_64"
+    "python": "3.12.10",
+    "plataforma": "Windows-10-10.0.19045-SP0",
+    "procesador": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD"
   }
 }

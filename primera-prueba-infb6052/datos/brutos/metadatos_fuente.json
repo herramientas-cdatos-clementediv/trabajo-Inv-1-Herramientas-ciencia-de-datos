@@ -3,9 +3,14 @@
   "doi": "10.24432/C55P57",
   "licencia_declarada": "CC BY 4.0",
   "ficha": "https://archive.ics.uci.edu/dataset/267",
-  "fecha_obtencion_utc": "2026-12-02T05:49:35+00:00",
-  "metodo": "copia_local",
-  "origen": "banknote_authentication.csv",
+  "fecha_obtencion_utc": "2026-12-02T06:09:52+00:00",
+  "metodo": "descarga",
+  "url": "https://archive.ics.uci.edu/static/public/267/banknote+authentication.zip",
+  "zip": {
+    "archivo": "banknote_authentication.zip",
+    "sha256": "1e2acd9a2085fadf3d8145c12d3d22af853320d52294a6590c2eaf75fdc05227",
+    "bytes": 46562
+  },
   "original": {
     "archivo": "data_banknote_authentication.txt",
     "sha256": "d0539aaed2139ba7a587b3e34fb345ce503ff7d5d33dbf9912d8e195ce425cb9",

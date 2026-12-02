@@ -1,6 +1,6 @@
 # Reporte de integración (umbral = 0.3)
 
-Base: `datos/integracion/demo/demo.db` · 1372 observaciones · 5775 predicciones · carga n.º 4
+Base: `datos\integracion\demo\demo.db` · 1372 observaciones · 5775 predicciones · carga n.º 4
 
 | modelo | corridas | accuracy media | accuracy mínima | precisión media | recall media | FP totales | FN totales |
 |---|---|---|---|---|---|---|---|

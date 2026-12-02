@@ -1,14 +1,14 @@
-2026-12-02 02:35:07 | e1_red_desde_cero | INFO | Python 3.13.18 en Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39; la red usa solo math y random
-2026-12-02 02:35:07 | e1_red_desde_cero | INFO | Diferencias finitas (ε=1e-05, tol_rel=1e-06, tol_abs=1e-08): 19 parámetros, error relativo máx 9.41e-10 → OK
-2026-12-02 02:35:07 | e1_red_desde_cero | INFO | Sanidad XOR: pérdida 0.6982 → 0.0016, aprende=True
-2026-12-02 02:35:09 | e1_red_desde_cero | INFO | h=2 η=0.03: pérdida val 0.03065, acc val 0.9854, época 364/414, 2.0s
-2026-12-02 02:35:10 | e1_red_desde_cero | INFO | h=2 η=0.1: pérdida val 0.03029, acc val 0.9854, época 133/183, 0.9s
-2026-12-02 02:35:10 | e1_red_desde_cero | INFO | h=2 η=0.3: pérdida val 0.02924, acc val 0.9818, época 60/110, 0.5s
-2026-12-02 02:35:25 | e1_red_desde_cero | INFO | h=4 η=0.03: pérdida val 0.01171, acc val 0.9964, época 1997/2000, 14.8s
-2026-12-02 02:35:39 | e1_red_desde_cero | INFO | h=4 η=0.1: pérdida val 0.00704, acc val 0.9964, época 1991/2000, 14.1s
-2026-12-02 02:35:46 | e1_red_desde_cero | INFO | h=4 η=0.3: pérdida val 0.00617, acc val 0.9964, época 873/923, 6.4s
-2026-12-02 02:36:10 | e1_red_desde_cero | INFO | h=8 η=0.03: pérdida val 0.00924, acc val 0.9964, época 1998/2000, 23.9s
-2026-12-02 02:36:34 | e1_red_desde_cero | INFO | h=8 η=0.1: pérdida val 0.00331, acc val 1.0000, época 1997/2000, 24.3s
-2026-12-02 02:36:59 | e1_red_desde_cero | INFO | h=8 η=0.3: pérdida val 0.00205, acc val 1.0000, época 1997/2000, 25.0s
-2026-12-02 02:36:59 | e1_red_desde_cero | INFO | Configuración fijada con validación: h=8, η=0.3, época 1997
-2026-12-02 02:36:59 | e1_red_desde_cero | INFO | Prueba (consultada una vez): acc 1.0000, prec 1.0000, recall 1.0000, F1 1.0000, matriz TP=122 TN=153 FP=0 FN=0
+2026-12-02 03:10:05 | e1_red_desde_cero | INFO | Python 3.12.10 en Windows-10-10.0.19045-SP0; la red usa solo math y random
+2026-12-02 03:10:05 | e1_red_desde_cero | INFO | Diferencias finitas (ε=1e-05, tol_rel=1e-06, tol_abs=1e-08): 19 parámetros, error relativo máx 9.41e-10 → OK
+2026-12-02 03:10:05 | e1_red_desde_cero | INFO | Sanidad XOR: pérdida 0.6982 → 0.0016, aprende=True
+2026-12-02 03:10:08 | e1_red_desde_cero | INFO | h=2 η=0.03: pérdida val 0.03065, acc val 0.9854, época 364/414, 3.0s
+2026-12-02 03:10:10 | e1_red_desde_cero | INFO | h=2 η=0.1: pérdida val 0.03029, acc val 0.9854, época 133/183, 1.4s
+2026-12-02 03:10:11 | e1_red_desde_cero | INFO | h=2 η=0.3: pérdida val 0.02924, acc val 0.9818, época 60/110, 0.9s
+2026-12-02 03:10:35 | e1_red_desde_cero | INFO | h=4 η=0.03: pérdida val 0.01171, acc val 0.9964, época 1997/2000, 24.0s
+2026-12-02 03:10:58 | e1_red_desde_cero | INFO | h=4 η=0.1: pérdida val 0.00704, acc val 0.9964, época 1991/2000, 23.4s
+2026-12-02 03:11:08 | e1_red_desde_cero | INFO | h=4 η=0.3: pérdida val 0.00617, acc val 0.9964, época 873/923, 10.4s
+2026-12-02 03:11:48 | e1_red_desde_cero | INFO | h=8 η=0.03: pérdida val 0.00924, acc val 0.9964, época 1998/2000, 39.3s
+2026-12-02 03:12:27 | e1_red_desde_cero | INFO | h=8 η=0.1: pérdida val 0.00331, acc val 1.0000, época 1997/2000, 38.9s
+2026-12-02 03:13:05 | e1_red_desde_cero | INFO | h=8 η=0.3: pérdida val 0.00205, acc val 1.0000, época 1997/2000, 38.7s
+2026-12-02 03:13:05 | e1_red_desde_cero | INFO | Configuración fijada con validación: h=8, η=0.3, época 1997
+2026-12-02 03:13:05 | e1_red_desde_cero | INFO | Prueba (consultada una vez): acc 1.0000, prec 1.0000, recall 1.0000, F1 1.0000, matriz TP=122 TN=153 FP=0 FN=0

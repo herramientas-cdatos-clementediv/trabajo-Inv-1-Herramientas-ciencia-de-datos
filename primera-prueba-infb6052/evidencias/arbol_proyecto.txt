@@ -1,9 +1,21 @@
 primera-prueba-infb6052/
+    anteproyecto/
+        piloto/
+            resultados/
+                corrida.log
+                delta_rel.json
+                pruebas.json
+                resultados_sintetico.csv
+                resumen.json
+            src/
+                analizar.py
+                piloto.py
+            README.md
     configuracion/
         config.json
     datos/
         brutos/
-            banknote_authentication.csv
+            banknote_authentication.zip
             data_banknote_authentication.txt
             metadatos_fuente.json
         integracion/
@@ -28,6 +40,7 @@ primera-prueba-infb6052/
             e3_sklearn.log
             e4_demo_actualizacion.log
             e4_integracion.log
+            ejecutar_todo.log
         arbol_proyecto.txt
         entorno.json
         pip_freeze.txt
@@ -62,14 +75,30 @@ primera-prueba-infb6052/
         e4_arquitecturas.svg
     informes/
         fuente_informe/
+            figs_anteproyecto/
+                arbol_plano_poincare.pdf
+                cronograma.pdf
+                cronograma.png
+                flujo_tecnico.pdf
+                flujo_tecnico.png
+                piloto_delta.pdf
             generado/
                 cifras.tex
                 tabla_comparacion.tex
                 tabla_e1_seleccion.tex
                 tabla_e3_seleccion.tex
+                tabla_e4_sql.tex
+            anteproyecto.tex
+            informe_ejercicios.tex
+            preambulo.tex
+        anteproyecto.pdf
+        informe_ejercicios.pdf
     notebooks/
+        recorrido_primera_prueba.ipynb
     presentaciones/
         archivos_editables/
+            anteproyecto.pptx
+        README.md
     referencias/
         fuentes_datasets_y_herramientas.md
     resultados/
@@ -148,6 +177,7 @@ primera-prueba-infb6052/
             etl.py
         informe/
             __init__.py
+            figuras_anteproyecto.py
             macros.py
         integracion/
             __init__.py
@@ -170,6 +200,7 @@ primera-prueba-infb6052/
         test_mlp.py
     .gitignore
     LICENSE-DATOS.md
+    PASOS_PARA_ENTREGAR.md
     README.md
     ejecutar_todo.py
     requirements.txt

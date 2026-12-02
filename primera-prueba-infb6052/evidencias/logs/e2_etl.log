@@ -1,6 +1,7 @@
-2026-12-02 02:49:35 | e2_etl | INFO | Original en data_banknote_authentication.txt (sha256 d0539aaed213…)
-2026-12-02 02:49:35 | e2_etl | INFO | Validación: 1372 registros válidos, 0 incidencias, clases {0: 762, 1: 610}, duplicados exactos en 35 filas (11 grupos)
-2026-12-02 02:49:35 | e2_etl | INFO | Partición train: 823 registros, por clase {0: 457, 1: 366}
-2026-12-02 02:49:35 | e2_etl | INFO | Partición val: 274 registros, por clase {0: 152, 1: 122}
-2026-12-02 02:49:35 | e2_etl | INFO | Partición test: 275 registros, por clase {0: 153, 1: 122}
-2026-12-02 02:49:35 | e2_etl | INFO | Carga comprobada: los CSV releídos coinciden con el manifiesto
+2026-12-02 03:09:52 | e2_etl | INFO | Descargando https://archive.ics.uci.edu/static/public/267/banknote+authentication.zip
+2026-12-02 03:09:53 | e2_etl | INFO | Original en data_banknote_authentication.txt (sha256 d0539aaed213…)
+2026-12-02 03:09:53 | e2_etl | INFO | Validación: 1372 registros válidos, 0 incidencias, clases {0: 762, 1: 610}, duplicados exactos en 35 filas (11 grupos)
+2026-12-02 03:09:53 | e2_etl | INFO | Partición train: 823 registros, por clase {0: 457, 1: 366}
+2026-12-02 03:09:53 | e2_etl | INFO | Partición val: 274 registros, por clase {0: 152, 1: 122}
+2026-12-02 03:09:53 | e2_etl | INFO | Partición test: 275 registros, por clase {0: 153, 1: 122}
+2026-12-02 03:09:53 | e2_etl | INFO | Carga comprobada: los CSV releídos coinciden con el manifiesto

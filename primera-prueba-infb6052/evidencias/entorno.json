@@ -1,31 +1,31 @@
 {
-  "fecha_utc": "2026-12-02T05:41:02+00:00",
-  "python": "3.13.18 (main, Oct 26 2026, 14:08:19) [Clang 23.1.3 ]",
-  "ejecutable": "/usr/local/bin/python3",
-  "plataforma": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39",
-  "procesador": "x86_64",
-  "nucleos_logicos": 2,
-  "entorno_virtual_activo": false,
-  "venv": null,
+  "fecha_utc": "2026-12-02T06:20:05+00:00",
+  "python": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+  "ejecutable": "E:\\ESCUELITA\\HCD\\primera-prueba-infb6052\\.venv\\Scripts\\python.exe",
+  "plataforma": "Windows-10-10.0.19045-SP0",
+  "procesador": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "nucleos_logicos": 12,
+  "entorno_virtual_activo": true,
+  "venv": "E:/ESCUELITA/HCD/primera-prueba-infb6052/.venv",
   "paquetes": {
-    "numpy": "2.5.3",
-    "pandas": "3.0.5",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
     "matplotlib": "3.11.2",
     "scipy": "1.18.1",
-    "plotly": null,
-    "pillow": "12.3.0",
+    "plotly": "7.2.0",
+    "pillow": "13.0.0",
     "scikit-image": "0.26.0",
     "scikit-learn": "1.9.1",
-    "jupyter": null,
+    "jupyter": "1.1.1",
     "ipykernel": "7.4.0",
-    "notebook": null,
-    "jupyterlab": null
+    "notebook": "7.6.5",
+    "jupyterlab": "4.6.6"
   },
   "git": {
-    "commit": "",
-    "rama": "",
-    "estado_corto": "",
-    "ultimos_commits": ""
+    "commit": "f59dd11d965706611be8096713d441b7c167dd60",
+    "rama": "main",
+    "estado_corto": "M datos/brutos/metadatos_fuente.json\n M datos/integracion/analitica.db\n M datos/particiones/manifiesto.json\n M datos/procesados/escalador.json\n M evidencias/arbol_proyecto.txt\n M evidencias/entorno.json\n M evidencias/logs/e1_red_desde_cero.log\n M evidencias/logs/e2_eda.log\n M evidencias/logs/e2_etl.log\n M evidencias/logs/e3_comparacion.log\n M evidencias/logs/e3_sklearn.log\n M evidencias/logs/e4_demo_actualizacion.log\n M evidencias/logs/e4_integracion.log\n M evidencias/pip_freeze.txt\n M figuras_resultados/e1_curva_perdida.png\n M figuras_resultados/e1_curva_perdida.svg\n M figuras_resultados/e1_evolucion_pesos.png\n M figuras_resultados/e1_evolucion_pesos.svg\n M figuras_resultados/e1_matriz_confusion.png\n M figuras_resultados/e1_matriz_confusion.svg\n M figuras_resultados/e1_probabilidades_prueba.png\n M figuras_resultados/e1_probabilidades_prueba.svg\n M figuras_resultados/e1_seleccion_validacion.png\n M figuras_resultados/e1_seleccion_validacion.svg\n M figuras_resultados/e2_atipicos.png\n M figuras_resultados/e2_atipicos.svg\n M figuras_resultados/e2_distribucion_clase.png\n M figuras_resultados/e2_distribucion_clase.svg\n M figuras_resultados/e2_histogramas_por_clase.png\n M figuras_resultados/e2_histogramas_por_clase.svg\n M figuras_resultados/e2_pares_y_correlacion.png\n M figuras_resultados/e2_pares_y_correlacion.svg\n M figuras_resultados/e3_comparacion_metricas.png\n M figuras_resultados/e3_comparacion_metricas.svg\n M figuras_resultados/e3_curvas_entrenamiento.png\n M figuras_resultados/e3_curvas_entrenamiento.svg\n M figuras_resultados/e3_matrices_confusion.png\n M figuras_resultados/e3_matrices_confusion.svg\n M figuras_resultados/e3_tiempos.png\n M figuras_resultados/e3_tiempos.svg\n M figuras_resultados/e4_arquitecturas.png\n M figuras_resultados/e4_arquitecturas.svg\n M informes/fuente_informe/figs_anteproyecto/cronograma.pdf\n M informes/fuente_informe/figs_anteproyecto/cronograma.png\n M informes/fuente_informe/figs_anteproyecto/flujo_tecnico.pdf\n M informes/fuente_informe/figs_anteproyecto/flujo_tecnico.png\n M informes/fuente_informe/generado/cifras.tex\n M informes/fuente_informe/generado/tabla_comparacion.tex\n M informes/fuente_informe/generado/tabla_e1_seleccion.tex\n M informes/fuente_informe/generado/tabla_e3_seleccion.tex\n M informes/fuente_informe/generado/tabla_e4_sql.tex\n M informes/fuente_informe/preambulo.tex\n M notebooks/recorrido_primera_prueba.ipynb\n M resultados/comparacion/metricas_por_semilla.csv\n M resultados/comparacion/predicciones/e1_propio_s0.csv\n M resultados/comparacion/predicciones/e1_propio_s1.csv\n M resultados/comparacion/predicciones/e1_propio_s2.csv\n M resultados/comparacion/predicciones/e1_propio_s3.csv\n M resultados/comparacion/predicciones/e1_propio_s4.csv\n M resultados/comparacion/predicciones/e1_propio_s5.csv\n M resultados/comparacion/predicciones/e1_propio_s6.csv\n M resultados/comparacion/predicciones/e1_propio_s7.csv\n M resultados/comparacion/predicciones/e1_propio_s8.csv\n M resultados/comparacion/predicciones/e1_propio_s9.csv\n M resultados/comparacion/predicciones/e3_sklearn_s0.csv\n M resultados/comparacion/predicciones/e3_sklearn_s1.csv\n M resultados/comparacion/predicciones/e3_sklearn_s2.csv\n M resultados/comparacion/predicciones/e3_sklearn_s3.csv\n M resultados/comparacion/predicciones/e3_sklearn_s4.csv\n M resultados/comparacion/predicciones/e3_sklearn_s5.csv\n M resultados/comparacion/predicciones/e3_sklearn_s6.csv\n M resultados/comparacion/predicciones/e3_sklearn_s7.csv\n M resultados/comparacion/predicciones/e3_sklearn_s8.csv\n M resultados/comparacion/predicciones/e3_sklearn_s9.csv\n M resultados/comparacion/resumen.json\n M resultados/e1/caso_guia.json\n M resultados/e1/config_final.json\n M resultados/e1/historia.csv\n M resultados/e1/metricas.json\n M resultados/e1/parametros.json\n M resultados/e1/predicciones_test.csv\n M resultados/e1/predicciones_val.csv\n M resultados/e1/sanidad_xor.json\n M resultados/e1/seleccion.csv\n M resultados/e1/verificacion_gradientes.csv\n M resultados/e3/config_final.json\n M resultados/e3/curva_perdida.json\n M resultados/e3/metricas.json\n M resultados/e3/predicciones_test.csv\n M resultados/e3/predicciones_val.csv\n M resultados/e3/seleccion.csv\n M resultados/etl/calidad.json\n M resultados/etl/correlacion_train.csv\n M resultados/etl/descriptivos_train.csv\n M resultados/etl/eda_resumen.json\n M resultados/integracion/demo/evidencia_actualizacion.json\n M resultados/integracion/demo/paso_1/reporte_integracion.md\n M resultados/integracion/demo/paso_1/reporte_integracion.png\n M resultados/integracion/demo/paso_2/reporte_integracion.md\n M resultados/integracion/demo/paso_2/reporte_integracion.png\n M resultados/integracion/demo/paso_3/reporte_integracion.md\n M resultados/integracion/demo/paso_3/reporte_integracion.png\n M resultados/integracion/demo/paso_4/reporte_integracion.md\n M resultados/integracion/demo/paso_4/reporte_integracion.png\n M resultados/integracion/reporte_integracion.md\n M resultados/integracion/reporte_integracion.png\n?? ../.gitignore\n?? ../ClementeUribe_PO.docx.pdf\n?? \"../Primera_Prueba y Anteproyecto.pdf\"\n?? ../README.md\n?? \"../Redes neuronales hiperb\\303\\263licas.pptx\"\n?? ../primera-prueba-infb6052.zip\n?? PASOS_PARA_ENTREGAR.md\n?? datos/brutos/banknote_authentication.zip\n?? presentaciones/archivos_editables/\n?? ../proyecto.pdf",
+    "ultimos_commits": "f59dd11 Reemplaza el contenido por la entrega de la Primera Prueba INFB6052\n4756b1e Agrega README y quita la pauta de la Prueba 1\nd6613a4 Trabajo Inv 1 - Herramientas de ciencia de datos"
   },
   "nota": "Generado por src/evidencias.py en la máquina donde se ejecutó el flujo."
 }
