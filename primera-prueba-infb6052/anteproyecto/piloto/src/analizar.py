@@ -58,7 +58,7 @@ for ax, d in zip(np.atleast_1d(axs), dims):
         ax.errorbar(x, y, yerr=e, color=col, marker=mk, ms=6, lw=1.6, capsize=3, label=lab)
     ax.axhline(0, color=MUTED, lw=1, ls=(0, (4, 3)))
     ax.set_title(f"$d = {d}$", fontsize=11, color=INK)
-    ax.set_xlabel(r"$\delta_{\mathrm{rel}}$ de los datos (menor = más parecido a un árbol)", fontsize=9.5, color=INK)
+    ax.set_xlabel(r"$\delta_{\mathrm{rel}}$ de los datos (menor = más parecido a un árbol)", fontsize=8, color=INK)
     ax.grid(color=LINE, lw=0.6); ax.set_axisbelow(True)
     for sp in ("top", "right"):
         ax.spines[sp].set_visible(False)
