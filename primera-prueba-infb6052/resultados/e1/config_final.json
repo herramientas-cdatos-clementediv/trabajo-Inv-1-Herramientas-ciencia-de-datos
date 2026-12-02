@@ -1,0 +1,15 @@
+{
+  "d": 4,
+  "h": 8,
+  "eta": 0.3,
+  "activacion_oculta": "tanh",
+  "salida": "sigmoide",
+  "perdida": "BCE desde logit",
+  "lote": 32,
+  "epocas_max": 2000,
+  "paciencia": 50,
+  "mejor_epoca": 1997,
+  "semilla_inicializacion_y_orden": 0,
+  "umbral": 0.5,
+  "criterio_seleccion": "mínima BCE de validación; desempate por menor h"
+}

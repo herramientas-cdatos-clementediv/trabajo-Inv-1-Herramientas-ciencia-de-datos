@@ -1,0 +1,12 @@
+2026-12-02 02:37:02 | e3_sklearn | INFO | scikit-learn 1.9.1
+2026-12-02 02:37:03 | e3_sklearn | INFO | hidden=[2] lr=0.001: pérdida val 0.03043, acc val 0.9854, 330 iteraciones, 1.27s
+2026-12-02 02:37:03 | e3_sklearn | INFO | hidden=[2] lr=0.01: pérdida val 0.03408, acc val 0.9818, 96 iteraciones, 0.34s
+2026-12-02 02:37:04 | e3_sklearn | INFO | hidden=[2] lr=0.1: pérdida val 0.02335, acc val 0.9854, 41 iteraciones, 0.12s
+2026-12-02 02:37:05 | e3_sklearn | INFO | hidden=[4] lr=0.001: pérdida val 0.02806, acc val 0.9818, 324 iteraciones, 0.98s
+2026-12-02 02:37:05 | e3_sklearn | INFO | hidden=[4] lr=0.01: pérdida val 0.01043, acc val 0.9964, 165 iteraciones, 0.49s
+2026-12-02 02:37:05 | e3_sklearn | INFO | hidden=[4] lr=0.1: pérdida val 0.00160, acc val 1.0000, 30 iteraciones, 0.09s
+2026-12-02 02:37:06 | e3_sklearn | INFO | hidden=[8] lr=0.001: pérdida val 0.01147, acc val 0.9964, 254 iteraciones, 0.83s
+2026-12-02 02:37:06 | e3_sklearn | INFO | hidden=[8] lr=0.01: pérdida val 0.00558, acc val 0.9964, 94 iteraciones, 0.28s
+2026-12-02 02:37:06 | e3_sklearn | INFO | hidden=[8] lr=0.1: pérdida val 0.00124, acc val 1.0000, 31 iteraciones, 0.10s
+2026-12-02 02:37:06 | e3_sklearn | INFO | Configuración fijada con validación: hidden=[8], lr=0.1
+2026-12-02 02:37:06 | e3_sklearn | INFO | Prueba (consultada una vez): acc 1.0000, F1 1.0000, TP=122 TN=153 FP=0 FN=0

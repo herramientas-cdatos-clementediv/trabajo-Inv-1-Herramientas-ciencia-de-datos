@@ -1,0 +1,10 @@
+{
+  "atipicos_iqr_1_5": {
+    "varianza": 0,
+    "asimetria": 3,
+    "curtosis": 38,
+    "entropia": 16
+  },
+  "n_train": 823,
+  "nota": "unidades no informadas en la ficha: variables derivadas de wavelets, adimensionales a efectos del análisis"
+}

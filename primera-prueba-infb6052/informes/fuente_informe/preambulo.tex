@@ -1,0 +1,39 @@
+% Preámbulo común de los dos informes. Compila con XeLaTeX o LuaLaTeX (latexmk -xelatex),
+% o con pdfLaTeX si la instalación tiene babel-spanish.
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage[spanish,es-noquoting,es-tabla]{babel}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+  \usepackage{polyglossia}
+  \setdefaultlanguage{spanish}
+\fi
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{csquotes}
+\usepackage{float}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+\graphicspath{{../../figuras_resultados/}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setlength{\parskip}{0.35em}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.15}
+\input{generado/cifras.tex}
+% Reemplazar por la URL real del repositorio antes de entregar:
+\newcommand{\Repo}{https://github.com/USUARIO/primera-prueba-infb6052}
+\newcommand{\archivo}[1]{\href{\Repo/blob/main/#1}{\nolinkurl{#1}}}
+\newcommand{\Fuente}{Fuente: elaboración propia a partir de los resultados del repositorio.}

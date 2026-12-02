@@ -1,0 +1,13 @@
+Evidencias del entorno: OK en 1.0s · -m src.evidencias
+E2 · ETL: OK en 0.1s · -m src.etl.etl --origen /home/claude/staging_banknote/banknote_authentication.csv
+E2 · EDA: OK en 2.2s · -m src.etl.eda
+Pruebas unitarias: OK en 0.6s · -m unittest discover -s tests -t . -v
+E1 · MLP desde cero: OK en 113.8s · -m src.red_desde_cero.entrenar
+E3 · MLPClassifier: OK en 5.7s · -m src.comparacion.sklearn_mlp
+E3 · Comparación pareada: OK en 232.4s · -m src.comparacion.comparar
+E4 · Pipeline SQLite: OK en 0.5s · -m src.integracion.pipeline
+E4 · Demostración de actualización: OK en 0.7s · -m src.integracion.demo_actualizacion
+E4 · Diagramas: OK en 0.7s · -m src.integracion.diagramas
+Pruebas unitarias con salidas: OK en 0.7s · -m unittest discover -s tests -t .
+Cifras del informe: OK en 0.0s · -m src.informe.macros
+Evidencias del entorno (final): OK en 0.8s · -m src.evidencias

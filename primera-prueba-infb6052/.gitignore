@@ -1,0 +1,21 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+*.key
+*.pem
+# temporales de LaTeX
+informes/*.aux
+informes/*.log
+informes/*.out
+informes/*.toc
+informes/*.lof
+informes/*.lot
+informes/*.fls
+informes/*.fdb_latexmk
+informes/*.xdv
+informes/*.synctex.gz
+# base de la demostración (se regenera)
+datos/integracion/demo/

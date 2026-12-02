@@ -1,0 +1,34 @@
+{
+  "validacion": {
+    "n": 274,
+    "TP": 122,
+    "TN": 152,
+    "FP": 0,
+    "FN": 0,
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "advertencias": []
+  },
+  "prueba": {
+    "n": 275,
+    "TP": 122,
+    "TN": 153,
+    "FP": 0,
+    "FN": 0,
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "advertencias": []
+  },
+  "perdida_log": {
+    "validacion": 0.0012402303421845666,
+    "prueba": 0.0011117633606134655
+  },
+  "tiempos_s": {
+    "entrenamiento": 0.09587996999994175,
+    "inferencia_prueba": 0.0003418579999561189
+  }
+}

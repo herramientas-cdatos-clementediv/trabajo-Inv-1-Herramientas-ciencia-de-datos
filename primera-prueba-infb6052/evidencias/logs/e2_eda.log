@@ -1,0 +1,1 @@
+2026-12-02 02:35:06 | e2_eda | INFO | EDA sobre 823 registros de train; atípicos por IQR: {'varianza': 0, 'asimetria': 3, 'curtosis': 38, 'entropia': 16}

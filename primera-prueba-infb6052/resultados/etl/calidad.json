@@ -1,0 +1,72 @@
+{
+  "lineas_leidas": 1372,
+  "registros_validos": 1372,
+  "incidencias": [],
+  "n_incidencias": 0,
+  "ausentes": 0,
+  "no_finitos": 0,
+  "frecuencia_por_clase": {
+    "0": 762,
+    "1": 610
+  },
+  "duplicados_exactos": {
+    "grupos": 11,
+    "filas_involucradas": 35,
+    "lineas": [
+      22,
+      42,
+      46,
+      48,
+      108,
+      120,
+      140,
+      146,
+      171,
+      191,
+      196,
+      220,
+      227,
+      228,
+      249,
+      269,
+      285,
+      301,
+      316,
+      321,
+      346,
+      352,
+      353,
+      405,
+      428,
+      437,
+      477,
+      499,
+      605,
+      616,
+      618,
+      658,
+      692,
+      717,
+      728
+    ],
+    "decision": "se conservan: pueden ser mediciones legítimas; se documentan"
+  },
+  "rangos": {
+    "varianza": {
+      "min": -7.0421,
+      "max": 6.8248
+    },
+    "asimetria": {
+      "min": -13.7731,
+      "max": 12.9516
+    },
+    "curtosis": {
+      "min": -5.2861,
+      "max": 17.9274
+    },
+    "entropia": {
+      "min": -8.5482,
+      "max": 2.4495
+    }
+  }
+}

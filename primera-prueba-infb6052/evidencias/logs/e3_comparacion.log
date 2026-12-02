@@ -1,0 +1,15 @@
+2026-12-02 02:37:07 | e3_comparacion | INFO | Preparación (lectura de particiones ya escaladas): 0.0033s
+2026-12-02 02:37:07 | e3_comparacion | INFO | E1 fijo: h=8, η=0.3; E3 fijo: [8], lr=0.1
+2026-12-02 02:37:07 | e3_comparacion | INFO | Baseline (clase mayoritaria de train = 0): acc 0.5564, advertencias ['precision: denominador cero, se asigna 0.0', 'f1: denominador cero, se asigna 0.0']
+2026-12-02 02:37:33 | e3_comparacion | INFO | semilla 0: E1 acc 1.0000 logloss 0.00077 (25.4s) | E3 acc 1.0000 logloss 0.00111 (0.11s)
+2026-12-02 02:37:57 | e3_comparacion | INFO | semilla 1: E1 acc 1.0000 logloss 0.00139 (24.6s) | E3 acc 1.0000 logloss 0.00066 (0.08s)
+2026-12-02 02:38:21 | e3_comparacion | INFO | semilla 2: E1 acc 1.0000 logloss 0.00240 (23.7s) | E3 acc 1.0000 logloss 0.00079 (0.08s)
+2026-12-02 02:38:45 | e3_comparacion | INFO | semilla 3: E1 acc 1.0000 logloss 0.00237 (23.7s) | E3 acc 1.0000 logloss 0.00122 (0.10s)
+2026-12-02 02:39:04 | e3_comparacion | INFO | semilla 4: E1 acc 0.9964 logloss 0.00441 (19.0s) | E3 acc 1.0000 logloss 0.00129 (0.08s)
+2026-12-02 02:39:29 | e3_comparacion | INFO | semilla 5: E1 acc 1.0000 logloss 0.00046 (25.2s) | E3 acc 1.0000 logloss 0.00075 (0.09s)
+2026-12-02 02:39:54 | e3_comparacion | INFO | semilla 6: E1 acc 1.0000 logloss 0.00070 (24.6s) | E3 acc 1.0000 logloss 0.00049 (0.08s)
+2026-12-02 02:40:20 | e3_comparacion | INFO | semilla 7: E1 acc 1.0000 logloss 0.00057 (25.3s) | E3 acc 1.0000 logloss 0.00040 (0.08s)
+2026-12-02 02:40:44 | e3_comparacion | INFO | semilla 8: E1 acc 1.0000 logloss 0.00100 (24.4s) | E3 acc 1.0000 logloss 0.00161 (0.08s)
+2026-12-02 02:40:57 | e3_comparacion | INFO | semilla 9: E1 acc 0.9964 logloss 0.00595 (13.1s) | E3 acc 1.0000 logloss 0.00075 (0.08s)
+2026-12-02 02:40:57 | e3_comparacion | INFO | E1: acc 0.9993 ± 0.0015, logloss 0.00200; E3: acc 1.0000 ± 0.0000, logloss 0.00091
+2026-12-02 02:40:57 | e3_comparacion | INFO | Pareado E1−E3: {'accuracy': 0.5, 'perdida_log': 0.130859375, 'seg_entrenamiento': 0.001953125, 'mcnemar_semilla_0': None}

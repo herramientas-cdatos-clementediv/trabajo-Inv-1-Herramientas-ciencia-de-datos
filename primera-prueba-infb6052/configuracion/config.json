@@ -1,0 +1,93 @@
+{
+  "semilla": 20261202,
+  "datos": {
+    "url_uci": "https://archive.ics.uci.edu/static/public/267/banknote+authentication.zip",
+    "archivo_original": "data_banknote_authentication.txt",
+    "doi": "10.24432/C55P57",
+    "licencia": "CC BY 4.0",
+    "columnas": [
+      "varianza",
+      "asimetria",
+      "curtosis",
+      "entropia",
+      "clase"
+    ],
+    "caracteristicas": [
+      "varianza",
+      "asimetria",
+      "curtosis",
+      "entropia"
+    ],
+    "etiqueta": "clase"
+  },
+  "particion": {
+    "train": 0.6,
+    "val": 0.2,
+    "test": 0.2,
+    "regla_redondeo": "round para train y val por clase; test recibe el resto"
+  },
+  "clase_positiva": 1,
+  "umbral": 0.5,
+  "e1": {
+    "activacion_oculta": "tanh",
+    "busqueda": {
+      "h": [
+        2,
+        4,
+        8
+      ],
+      "eta": [
+        0.03,
+        0.1,
+        0.3
+      ]
+    },
+    "lote": 32,
+    "epocas_max": 2000,
+    "paciencia": 50,
+    "semilla_inicializacion": 0
+  },
+  "e3": {
+    "busqueda": {
+      "hidden_layer_sizes": [
+        [
+          2
+        ],
+        [
+          4
+        ],
+        [
+          8
+        ]
+      ],
+      "learning_rate_init": [
+        0.001,
+        0.01,
+        0.1
+      ]
+    },
+    "activation": "tanh",
+    "solver": "adam",
+    "batch_size": 32,
+    "max_iter": 2000,
+    "random_state_seleccion": 0
+  },
+  "comparacion": {
+    "semillas": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "integracion": {
+    "umbral_reporte": 0.5,
+    "base_datos": "datos/integracion/analitica.db"
+  }
+}

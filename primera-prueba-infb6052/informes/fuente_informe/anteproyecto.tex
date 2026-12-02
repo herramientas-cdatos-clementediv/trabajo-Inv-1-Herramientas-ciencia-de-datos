@@ -1,0 +1,221 @@
+\documentclass[11pt,a4paper]{article}
+\input{preambulo.tex}
+\graphicspath{{figs_anteproyecto/}{../../figuras_resultados/}}
+\newcommand{\drel}{\delta_{\mathrm{rel}}}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+{\large\textsc{Universidad Tecnológica Metropolitana}\par}
+\vspace{0.3cm}
+{INFB6052 -- Herramientas para Ciencia de Datos · Primera Prueba, Parte III\par}
+\vspace{3cm}
+{\Large Anteproyecto de asignatura\par}
+\vspace{0.6cm}
+{\LARGE\bfseries ¿Cuándo conviene una capa de clasificación hiperbólica?\par}
+\vspace{0.4cm}
+{\large Comparación controlada de cabezas euclídeas y de Poincaré según el grado de jerarquía de los datos\par}
+\vfill
+\begin{tabular}{rl}
+\textbf{Integrante:} & Clemente Uribe Ortiz \\
+\textbf{Profesor:} & Dr. Ing. Michael Miranda Sandoval \\
+\textbf{Repositorio:} & \url{\Repo} \\
+\end{tabular}
+\vspace{1.2cm}
+
+{Santiago, diciembre de 2026\par}
+\end{titlepage}
+
+\section*{Resumen}
+Un clasificador neuronal representa los datos en un espacio euclídeo, pero muchos conjuntos tienen estructura jerárquica (clases agrupadas en superclases), y el espacio hiperbólico aloja jerarquías con menos distorsión. La literatura reporta ventajas de las capas hiperbólicas en datos jerárquicos y desventajas en datos sin jerarquía, pero mide la jerarquía después de elegir los datos, sin controlarla. Este anteproyecto propone medir, con un protocolo pareado y reproducible, cómo cambia la diferencia de desempeño entre una cabeza de clasificación euclídea y una en la bola de Poincaré, con el mismo número de parámetros, cuando se controla el grado de jerarquía ($\drel$) y la dimensión de la representación. Reutiliza directamente lo construido en la Primera Prueba: la implementación propia verificada por diferencias finitas (E1), el ETL con IDs, manifiesto y partición sin fuga (E2), la comparación con protocolo común (E3) y la persistencia y el reporte en SQLite (E4). No se informan resultados del proyecto: solo un piloto de factibilidad, rotulado como tal.
+
+% =====================================================================
+\section{Problema y contexto}
+% =====================================================================
+
+\paragraph{Necesidad.} Quien diseña un clasificador elige, casi siempre sin discutirlo, que la representación interna viva en $\mathbb{R}^d$. En un árbol, el número de nodos crece exponencialmente con la profundidad, mientras el volumen euclídeo crece polinomialmente; por eso, al representar una jerarquía en $\mathbb{R}^d$ las hojas se amontonan y las distancias del árbol se deforman (Figura~\ref{fig:arbol}a). En el espacio hiperbólico el volumen crece exponencialmente y todo árbol puede representarse con distorsión arbitrariamente pequeña \cite{sarkar2011}. La bola de Poincaré, $\mathbb{B}^d = \{x : \lVert x\rVert < 1\}$, permite trabajar con ese espacio usando vectores comunes (Figura~\ref{fig:arbol}b), y sobre ella se han definido capas de redes neuronales \cite{ganea2018,shimizu2021}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{arbol_plano_poincare}
+\caption{Un árbol binario de profundidad 6 en el plano euclídeo (a) y en el disco de Poincaré (b). Fuente: elaboración propia, a partir de la construcción de \cite{sarkar2011}.}
+\label{fig:arbol}
+\end{figure}
+
+\paragraph{Antecedentes.} Las representaciones y capas hiperbólicas superan a las euclídeas en tareas con jerarquía explícita y en dimensiones bajas \cite{nickel2017,ganea2018}. En cambio, en conjuntos sin jerarquía clara rinden menos, por gradientes que se desvanecen cerca del borde de la bola, y recortar la norma antes de proyectar las iguala \cite{guo2022}. Además, los modelos hiperbólicos tienen límites numéricos propios \cite{mishne2023}. Los trabajos que relacionan la ventaja con la jerarquía la miden con la $\delta$-hiperbolicidad \cite{gromov1987} sobre conjuntos distintos \cite{chami2019,khrulkov2020}: la jerarquía queda confundida con el tamaño, el número de clases y la dificultad de cada conjunto.
+
+\paragraph{Usuario y decisión.} El usuario es quien diseña un modelo de clasificación (un analista o investigador de datos). La decisión que se quiere apoyar es \emph{usar o no una cabeza hiperbólica} en un problema dado, a partir de una medición previa de los datos ($\drel$), sabiendo que esa cabeza agrega complejidad y riesgo numérico. Un error tiene dos caras: adoptarla cuando no aporta (más costo e inestabilidad sin beneficio) o descartarla cuando sí aporta (representaciones peores o más grandes de lo necesario).
+
+\paragraph{Relevancia.} Si la ventaja depende de $\drel$ y de la dimensión de forma medible, la elección de la geometría pasa de ser una intuición a una decisión con criterio verificable. El resultado es útil aunque sea negativo: saber que no hay ventaja en cierto rango también evita costos.
+
+\paragraph{Alcance.} Clasificación supervisada; bola de Poincaré con curvatura $-1$ fija; cabezas de clasificación sobre un extractor común (no redes completamente hiperbólicas); datos sintéticos con jerarquía controlada y CIFAR-100 como contraste real. Fuera de alcance: el modelo de Lorentz, la curvatura aprendible, otras tareas (segmentación, generación) y datos personales.
+
+\paragraph{Restricciones.} Un integrante; un computador personal con CPU y el stack de la primera guía (NumPy, Pandas, Matplotlib, SciPy, scikit-image, scikit-learn, Jupyter); sin servicios pagados; unas diez semanas de trabajo (Sección~\ref{sec:factibilidad}).
+
+\paragraph{Pregunta verificable.} \emph{¿Cómo varía la diferencia de exactitud y de pérdida logarítmica en prueba entre una cabeza en la bola de Poincaré y una cabeza euclídea con el mismo número de parámetros, sobre el mismo extractor, cuando se controla $\drel$ de los datos y la dimensión $d$ de la representación?} Es verificable porque cada término se mide: $\drel$ con un procedimiento publicado \cite{khrulkov2020}, la diferencia de desempeño con un protocolo pareado por semilla, y el número de parámetros por construcción.
+
+% =====================================================================
+\section{Objetivos}
+% =====================================================================
+\paragraph{Objetivo general.} Medir con un protocolo pareado y reproducible cómo el grado de jerarquía de los datos y la dimensión de la representación afectan la diferencia de desempeño y de estabilidad numérica entre cabezas de clasificación de Poincaré y euclídeas de igual número de parámetros.
+
+\paragraph{Objetivos específicos} (cada uno con su criterio de logro):
+\begin{enumerate}[label=\textbf{OE\arabic*.}, leftmargin=*]
+\item Implementar desde cero en NumPy la cabeza de Poincaré (mapa $\exp_0$, recorte opcional y regresión logística multinomial de HNN++ \cite{shimizu2021}) y verificarla. \emph{Logro:} pruebas de propiedades de las operaciones y diferencias finitas de todos sus parámetros dentro de tolerancias declaradas, como en E1.
+\item Construir un generador de datos con jerarquía ajustable y un ETL que lo caracterice. \emph{Logro:} $\drel$ decreciente de forma monótona con el parámetro de jerarquía, verificado por una prueba automática; manifiesto con IDs y particiones, como en E2.
+\item Comparar ambas cabezas en los datos sintéticos con protocolo común. \emph{Logro:} al menos 10 semillas por condición, diferencia pareada con intervalo de confianza y prueba estadística declarada, como en E3.
+\item Contrastar el patrón en CIFAR-100 y entregar un registro consultable de todas las corridas. \emph{Logro:} resultados en la prueba oficial y base SQLite con reporte reproducible, como en E4.
+\end{enumerate}
+Los objetivos no prometen que la cabeza hiperbólica sea mejor ni una exactitud dada: el resultado esperado es una medición, cualquiera sea su signo.
+
+\paragraph{Hipótesis operativas.} Con $\Delta$ = exactitud de Poincaré $-$ exactitud euclídea, pareada por semilla: \textbf{H1}, $\Delta$ aumenta al disminuir $\drel$ (H0: no hay relación monótona); \textbf{H2}, el efecto es mayor en dimensiones bajas; \textbf{H3}, sin recorte y con $\drel$ alto, la cabeza de Poincaré es más inestable (normas junto al borde, colapsos).
+
+% =====================================================================
+\section{Datos}
+% =====================================================================
+
+\begin{table}[H]
+\centering
+\caption{Fuentes de datos del proyecto. Fuente: elaboración propia a partir de \cite{krizhevsky2009,cifarweb}.}
+\label{tab:datos}
+\footnotesize
+\begin{tabularx}{\linewidth}{p{0.16\linewidth}YY}
+\toprule
+& Sintéticos con jerarquía controlada & CIFAR-100 \\
+\midrule
+Procedencia & Generados por código propio con semilla fija; reproducibles a partir de la receta & Krizhevsky (2009), Universidad de Toronto \cite{krizhevsky2009,cifarweb} \\
+Licencia y permiso & Propia (código del repositorio) & La página oficial pide citar el reporte técnico y no declara una licencia explícita; se descarga con la receta oficial y no se redistribuye \\
+Volumen & 27 clases × 300 imágenes de $16\times16$ por nivel de jerarquía (ampliable) & 60\,000 imágenes de $32\times32$ a color: 50\,000 de entrenamiento y 10\,000 de prueba \\
+Variables & Intensidad de cada píxel (adimensional) & Píxeles RGB; características derivadas (por ejemplo, HOG con scikit-image \cite{hog,skimage}) \\
+Etiqueta y verdad de referencia & Clase hoja y superclase, definidas por el generador & 100 clases finas agrupadas en 20 superclases, definidas por los autores \\
+Riesgos & Conclusiones que dependan del generador & Ver Sección~\ref{sec:factibilidad}: procedencia web y superclase de personas \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Generador sintético.} Cada clase tiene un patrón base que mezcla, con peso $\alpha \in [0,1]$, un árbol de profundidad 3 y ramificación 3 (cada hoja suma los patrones de sus ancestros) y una cuadrícula euclídea de $3\times9$ con las mismas 27 clases. La superclase coincide con la fila de la cuadrícula, de modo que las etiquetas son iguales en todos los $\alpha$ y solo cambia la geometría. Los patrones se ortonormalizan: así el árbol puro es exactamente un ultramétrico ($\delta = 0$) y la cuadrícula, un plano. $\drel = 2\delta/\mathrm{diam}$ se mide sobre los centroides de clase con el procedimiento de Khrulkov et al. \cite{khrulkov2020}.
+
+\paragraph{Riesgos de datos.} El sintético puede favorecer artificialmente a una geometría; por eso se contrasta con CIFAR-100, cuya jerarquía es real pero cuyo $\drel$ no se controla. Las características de CIFAR-100 condicionan el $\drel$ medido; se informará cuál se usó.
+
+% =====================================================================
+\section{Diseño técnico}
+% =====================================================================
+
+La Figura~\ref{fig:flujo} resume el flujo y qué ejercicio de la Primera Prueba reutiliza cada etapa.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{flujo_tecnico}
+\caption{Flujo técnico propuesto: adquisición $\to$ ETL y calidad $\to$ exploración $\to$ particiones $\to$ modelos $\to$ métricas $\to$ entrega. Fuente: elaboración propia.}
+\label{fig:flujo}
+\end{figure}
+
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Adquisición.} Generador con semilla y nivel $\alpha$; CIFAR-100 desde su receta oficial, con fecha y suma de verificación registradas.
+\item \textbf{ETL y calidad (de E2).} IDs estables, validación de forma, rango y etiquetas, manifiesto de particiones, $\drel$ por conjunto y metadatos. Se usa ETL porque los datos se transforman antes de cargarse en el destino analítico (archivos versionados y SQLite).
+\item \textbf{Exploración.} Matrices de distancia entre centroides, balance de clases y distribución de normas, calculadas solo con entrenamiento.
+\item \textbf{Particiones.} Sintéticos: 60/20/20 estratificada por clase con semilla y regla de redondeo declaradas. CIFAR-100: la prueba oficial de 10\,000 se reserva; de las 50\,000 de entrenamiento se separan 10\,000 estratificadas para validación. El escalado se ajusta solo con entrenamiento.
+\item \textbf{Modelos (de E1 y E3).} Un extractor común produce una representación de dimensión $d \in \{4, 8, 16, 32\}$. Sobre ella se comparan tres cabezas con exactamente $dK+K$ parámetros: (i) lineal euclídea; (ii) Poincaré: $x = \exp_0(v)$ y logit
+\[
+\ell_k(x) = 2\lVert z_k\rVert\,\operatorname{arcsinh}\!\Big(\lambda_x \big\langle x, \tfrac{z_k}{\lVert z_k\rVert}\big\rangle\cosh(2r_k) - (\lambda_x-1)\sinh(2r_k)\Big),\qquad \lambda_x = \frac{2}{1-\lVert x\rVert^2},
+\]
+con $z_k \in \mathbb{R}^d$ y $r_k \in \mathbb{R}$ \cite{shimizu2021}; (iii) la misma con recorte de norma \cite{guo2022}. Como en E1, la cabeza se implementa a mano y se verifica por diferencias finitas antes de usarla. Para los sintéticos el extractor es un MLP en NumPy; para CIFAR-100, características fijas (por ejemplo, HOG) seguidas del mismo MLP, lo que mantiene todo en el stack del curso.
+\item \textbf{Métricas.} Accuracy, F1 macro, accuracy de superclase, pérdida logarítmica, $\Delta$ pareada por semilla, norma media en la bola y fracción con norma $> 0{,}99$, y lotes con pérdida no finita.
+\item \textbf{Entrega (de E4).} Cada corrida se registra en SQLite (configuración, semilla, versiones, métricas y SHA-256 de las entradas); un script consulta la base y genera tablas y figuras del informe, que se regeneran al agregar corridas.
+\end{enumerate}
+
+\paragraph{Herramientas y alternativa comercial.} La implementación libre (Python, NumPy, scikit-learn, scikit-image, SQLite, Git) basta para el volumen del proyecto, es reproducible y no tiene costo de licencias. La alternativa comercial equivalente se diseñó por roles en E4: Azure Data Factory para ingesta y orquestación de ETL o ELT \cite{adf}, Azure SQL Database como base administrada \cite{azuresql} y Power BI para reportes \cite{powerbi}. Convendría si el registro de corridas lo consultaran varias personas o si los experimentos crecieran a otra escala; para un proyecto individual con datos públicos agrega costo y dependencia sin beneficio claro.
+
+% =====================================================================
+\section{Validación}
+% =====================================================================
+\paragraph{Baselines.} (i) Clasificador de clase mayoritaria de entrenamiento, como en E3; (ii) la cabeza euclídea con el mismo extractor y número de parámetros, que es la comparación central; (iii) en CIFAR-100, una regresión logística de scikit-learn sobre las mismas características, como referencia de qué aporta la capa oculta.
+
+\paragraph{Protocolo.} Hiperparámetros (tasa de aprendizaje y épocas) elegidos por cabeza con validación; prueba consultada una vez por configuración fijada; 10 semillas por condición, que cambian inicialización y orden de lotes y se declaran; mismas particiones, escalado, umbral y función de métricas para todas las cabezas, como exige la comparación de E3.
+
+\paragraph{Análisis y criterios de éxito.} Para cada condición, $\Delta$ media con intervalo de confianza al 95\,\% por bootstrap sobre semillas y prueba de Wilcoxon pareada con corrección de Holm. H1 se evalúa con la correlación de Spearman entre $\drel$ y $\Delta$. El proyecto se considera exitoso si: (a) las pruebas de OE1 pasan; (b) el generador produce $\drel$ monótono; (c) todas las condiciones se ejecutan con el protocolo y quedan registradas; y (d) cada hipótesis recibe una conclusión con su incertidumbre, sea a favor o en contra. No se fija una exactitud objetivo.
+
+\paragraph{Sesgos y amenazas.} Hiperparámetros mejor ajustados para una cabeza que para otra (mitigación: misma búsqueda y presupuesto para todas); confusión entre geometría e inestabilidad numérica (mitigación: la cabeza con recorte como control); dependencia del generador (mitigación: contraste en CIFAR-100); un único extractor (se declara como límite).
+
+\paragraph{Antecedente de factibilidad (resultados obtenidos, no del proyecto).} Durante la formulación se ejecutó un piloto con la misma idea, 72 corridas en datos sintéticos (4 niveles de jerarquía, $d \in \{2,16\}$, 3 cabezas, 3 semillas), con una CNN pequeña en PyTorch. Se ejecutó en un entorno de desarrollo remoto con asistencia de IA, fuera del stack del curso; su código y resultados están en \archivo{anteproyecto/piloto/} y deberán reproducirse en el computador propio antes de usarse como evidencia. Con $d = 16$, la cabeza de Poincaré con recorte superó a la euclídea en los tres niveles con jerarquía ($\Delta$ entre $+0{,}10$ y $+0{,}35$) y no se diferenció en la cuadrícula ($+0{,}06 \pm 0{,}22$); sin recorte, las representaciones se pegaron al borde y una semilla colapsó (Figura~\ref{fig:piloto}). La relación no fue monótona y la línea base euclídea varió mucho entre semillas: con 3 semillas y sin ajuste, el piloto solo muestra que el protocolo es ejecutable y motiva los ajustes de esta propuesta (más semillas, búsqueda por cabeza, más dimensiones).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\linewidth]{piloto_delta}
+\caption{Piloto de factibilidad: diferencia de exactitud respecto de la cabeza euclídea según $\drel$ (3 semillas; resultados sintéticos). Fuente: elaboración propia.}
+\label{fig:piloto}
+\end{figure}
+
+% =====================================================================
+\section{Factibilidad}
+\label{sec:factibilidad}
+% =====================================================================
+
+\paragraph{Etapas, dependencias y entregables} (Figura~\ref{fig:gantt}). A1, cabeza de Poincaré en NumPy con pruebas (entregable: módulo y tests); A2, generador y $\drel$ con prueba de monotonía (depende de nada); B1, protocolo y búsqueda de hiperparámetros (depende de A1 y A2); B2, barrido sintético (depende de B1; entregable: base de corridas y figuras); C1, ETL de CIFAR-100 y características; C2, experimentos en CIFAR-100 (depende de A1 y C1); D1, análisis desde la base SQLite; D2, informe, figuras y defensa.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\linewidth]{cronograma}
+\caption{Cronograma en semanas relativas; no se asumen fechas oficiales del curso. Fuente: elaboración propia.}
+\label{fig:gantt}
+\end{figure}
+
+\paragraph{Recursos y responsabilidades.} Trabajo individual: Clemente Uribe Ortiz es responsable de todas las etapas. Recursos: un computador personal con el entorno de la primera guía, GitHub y tiempo estimado de 6 a 8 horas semanales. Estimación de cómputo a partir de lo medido: en la Primera Prueba, el MLP en Python puro tardó del orden de decenas de segundos por modelo en 823 registros; con NumPy y conjuntos de algunos miles de registros, el barrido sintético completo (cuatro dimensiones, tres cabezas, siete niveles, diez semillas) es de horas en CPU, no de días. CIFAR-100 con características fijas evita entrenar redes convolucionales.
+
+\paragraph{Límites de infraestructura.} Sin GPU no se entrenarán extractores profundos; por eso la propuesta usa características fijas en CIFAR-100. Si los tiempos medidos en A1--B1 superan lo estimado, se reduce primero el número de niveles de $\alpha$ y luego las dimensiones, nunca las semillas.
+
+\begin{table}[H]
+\centering
+\caption{Riesgos técnicos y éticos con su mitigación. Fuente: elaboración propia.}
+\label{tab:riesgos}
+\footnotesize
+\begin{tabularx}{\linewidth}{p{0.3\linewidth}Y}
+\toprule
+Riesgo & Mitigación \\
+\midrule
+Inestabilidad numérica de la cabeza de Poincaré cerca del borde & Proyección a $\lVert x\rVert \le 1-10^{-5}$, cálculo en float64, recorte como control y registro de normas y no finitos \\
+Comparación injusta por ajuste desigual de hiperparámetros & Misma grilla y presupuesto para todas las cabezas; selección solo con validación \\
+El generador no controla bien la jerarquía & Prueba automática de monotonía de $\drel$; ya se corrigió una versión que no lo hacía \\
+Tiempos de cómputo mayores a lo estimado & Medición temprana (A1--B1) y reducción planificada del barrido \\
+Resultados nulos o contrarios a H1 & Se informan igual: la pregunta tiene valor con cualquier resultado \\
+Procedencia de CIFAR-100: es un subconjunto del conjunto 80 Million Tiny Images, retirado por sus autores en 2020 por contener términos y contenidos ofensivos \cite{tinyimages} & Uso solo como referencia académica, sin redistribuir imágenes, citando el reporte técnico; se declara la limitación \\
+CIFAR-100 incluye una superclase de personas (bebé, niño, niña, hombre, mujer) & No se hacen inferencias sobre personas ni se reportan resultados por esas clases como si caracterizaran grupos humanos \\
+Sobreinterpretar un piloto o un resultado sintético & Rotular siempre qué es sintético, qué es piloto y qué es resultado del protocolo \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\section{Referencias, supuestos y transparencia}
+% =====================================================================
+\paragraph{Supuestos.} Que el profesor acepte CIFAR-100 bajo la condición de citación de su página oficial; que el stack del curso (sin PyTorch) sea suficiente con características fijas; y que la $\delta$-hiperbolicidad relativa sea una medida adecuada de \enquote{grado de jerarquía}. Este último supuesto ya mostró un límite en el piloto: un conjunto de clases equidistantes también tiene $\delta \approx 0$, por lo que el extremo \enquote{sin jerarquía} debe ser una geometría plana y no clases independientes.
+
+\paragraph{Incertidumbre.} Todo resultado del proyecto se informará con su variabilidad entre semillas; con menos de 10 semillas se hablará de indicios. Los resultados valen para el extractor, las características y los conjuntos usados.
+
+\paragraph{Licencias.} Código propio en el repositorio; datos sintéticos regenerables; CIFAR-100 con la condición de citación de su página; Banknote (usado en E1--E4) bajo CC BY 4.0 \cite{lohweg}.
+
+\paragraph{Declaración de asistencia de IA.} Se usó Claude (Anthropic), modelo Claude Opus 5.5, para orientar la búsqueda y verificación de literatura, organizar la propuesta según la guía, redactar borradores, escribir código de figuras y del piloto de factibilidad, y ejecutar ese piloto en un entorno remoto. Las referencias se contrastaron con sus fuentes oficiales. \emph{[Completar por el estudiante: revisiones y comprobaciones propias realizadas y cambios introducidos.]} El estudiante responde por la comprensión, atribución y verificación de todo lo entregado.
+
+\begin{thebibliography}{99}
+\bibitem{chami2019} I. Chami, R. Ying, C. Ré y J. Leskovec, \enquote{Hyperbolic graph convolutional neural networks}, en \emph{NeurIPS}, vol.~32, 2019. arXiv:1910.12933.
+\bibitem{ganea2018} O.-E. Ganea, G. Bécigneul y T. Hofmann, \enquote{Hyperbolic neural networks}, en \emph{NeurIPS}, vol.~31, 2018. arXiv:1805.09112.
+\bibitem{gromov1987} M. Gromov, \enquote{Hyperbolic groups}, en \emph{Essays in Group Theory}, MSRI Publ. vol.~8, pp.~75--263. Springer, 1987. doi:10.1007/978-1-4613-9586-7\_3.
+\bibitem{guo2022} Y. Guo, X. Wang, Y. Chen y S. X. Yu, \enquote{Clipped hyperbolic classifiers are super-hyperbolic classifiers}, en \emph{CVPR}, pp.~11--20, 2022. arXiv:2107.11472.
+\bibitem{khrulkov2020} V. Khrulkov, L. Mirvakhabova, E. Ustinova, I. Oseledets y V. Lempitsky, \enquote{Hyperbolic image embeddings}, en \emph{CVPR}, pp.~6418--6428, 2020. doi:10.1109/CVPR42600.2020.00645.
+\bibitem{mishne2023} G. Mishne, Z. Wan, Y. Wang y S. Yang, \enquote{The numerical stability of hyperbolic representation learning}, en \emph{ICML}, PMLR vol.~202, pp.~24925--24949, 2023.
+\bibitem{nickel2017} M. Nickel y D. Kiela, \enquote{Poincaré embeddings for learning hierarchical representations}, en \emph{NeurIPS}, vol.~30, 2017. arXiv:1705.08039.
+\bibitem{sarkar2011} R. Sarkar, \enquote{Low distortion Delaunay embedding of trees in hyperbolic plane}, en \emph{Graph Drawing}, LNCS vol.~7034, pp.~355--366. Springer, 2011. doi:10.1007/978-3-642-25878-7\_34.
+\bibitem{shimizu2021} R. Shimizu, Y. Mukuta y T. Harada, \enquote{Hyperbolic neural networks++}, en \emph{ICLR}, 2021. arXiv:2006.08210.
+\bibitem{krizhevsky2009} A. Krizhevsky, \enquote{Learning multiple layers of features from tiny images}, reporte técnico, Universidad de Toronto, 2009.
+\bibitem{cifarweb} A. Krizhevsky, \emph{The CIFAR-10 and CIFAR-100 datasets}. \url{https://www.cs.toronto.edu/~kriz/cifar.html}. Consultado el 2026-12-02.
+\bibitem{tinyimages} A. Torralba, R. Fergus y W. T. Freeman, comunicado sobre el retiro de \emph{80 Million Tiny Images}, MIT CSAIL, 29 de junio de 2020. \url{https://groups.csail.mit.edu/vision/TinyImages/}.
+\bibitem{hog} N. Dalal y B. Triggs, \enquote{Histograms of oriented gradients for human detection}, en \emph{CVPR}, vol.~1, pp.~886--893, 2005. doi:10.1109/CVPR.2005.177.
+\bibitem{skimage} scikit-image, \emph{skimage.feature.hog}. \url{https://scikit-image.org/docs/stable/api/skimage.feature.html}.
+\bibitem{lohweg} V. Lohweg, \emph{Banknote Authentication} [dataset], UCI Machine Learning Repository, 2012. DOI: \url{https://doi.org/10.24432/C55P57}.
+\bibitem{adf} Microsoft, \emph{What is Azure Data Factory?} \url{https://learn.microsoft.com/en-us/azure/data-factory/introduction}. Consultado el 2026-12-02.
+\bibitem{azuresql} Microsoft, \emph{What is Azure SQL Database?} \url{https://learn.microsoft.com/en-us/azure/azure-sql/database/sql-database-paas-overview}. Consultado el 2026-12-02.
+\bibitem{powerbi} Microsoft, \emph{What is Power BI?} \url{https://learn.microsoft.com/en-us/power-bi/fundamentals/power-bi-overview}. Consultado el 2026-12-02.
+\end{thebibliography}
+
+\end{document}

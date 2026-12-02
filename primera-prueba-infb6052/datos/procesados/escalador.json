@@ -1,0 +1,29 @@
+{
+  "metodo": "z-score con media y desviación poblacional de train",
+  "parametros": {
+    "varianza": {
+      "media": 0.47836300886998784,
+      "desviacion": 2.8775290760457626,
+      "constante": false,
+      "escala_usada": 2.8775290760457626
+    },
+    "asimetria": {
+      "media": 1.9384017928520048,
+      "desviacion": 5.8110260968175105,
+      "constante": false,
+      "escala_usada": 5.8110260968175105
+    },
+    "curtosis": {
+      "media": 1.3490206370595383,
+      "desviacion": 4.29232245119075,
+      "constante": false,
+      "escala_usada": 4.29232245119075
+    },
+    "entropia": {
+      "media": -1.1897073414337789,
+      "desviacion": 2.0861879141892405,
+      "constante": false,
+      "escala_usada": 2.0861879141892405
+    }
+  }
+}

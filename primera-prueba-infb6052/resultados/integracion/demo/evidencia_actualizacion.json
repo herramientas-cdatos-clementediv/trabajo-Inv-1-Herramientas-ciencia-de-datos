@@ -1,0 +1,129 @@
+{
+  "pasos": {
+    "1_carga_inicial": {
+      "observaciones": 1372,
+      "predicciones": 5500,
+      "cargas": 1,
+      "umbral": 0.5,
+      "observaciones_con_error": 1,
+      "metricas": {
+        "e1_propio": {
+          "corridas": 10,
+          "accuracy_media": 0.9992727272727272,
+          "precision_media": 1.0,
+          "recall_media": 0.9983606557377049,
+          "fp_total": 0,
+          "fn_total": 2
+        },
+        "e3_sklearn": {
+          "corridas": 10,
+          "accuracy_media": 1.0,
+          "precision_media": 1.0,
+          "recall_media": 1.0,
+          "fp_total": 0,
+          "fn_total": 0
+        }
+      }
+    },
+    "2_repeticion_sin_cambios": {
+      "observaciones": 1372,
+      "predicciones": 5500,
+      "cargas": 2,
+      "umbral": 0.5,
+      "observaciones_con_error": 1,
+      "metricas": {
+        "e1_propio": {
+          "corridas": 10,
+          "accuracy_media": 0.9992727272727272,
+          "precision_media": 1.0,
+          "recall_media": 0.9983606557377049,
+          "fp_total": 0,
+          "fn_total": 2
+        },
+        "e3_sklearn": {
+          "corridas": 10,
+          "accuracy_media": 1.0,
+          "precision_media": 1.0,
+          "recall_media": 1.0,
+          "fp_total": 0,
+          "fn_total": 0
+        }
+      }
+    },
+    "3_nueva_entrada_baseline": {
+      "observaciones": 1372,
+      "predicciones": 5775,
+      "cargas": 3,
+      "umbral": 0.5,
+      "observaciones_con_error": 1,
+      "metricas": {
+        "baseline": {
+          "corridas": 1,
+          "accuracy_media": 0.5563636363636364,
+          "precision_media": 0.0,
+          "recall_media": 0.0,
+          "fp_total": 0,
+          "fn_total": 122
+        },
+        "e1_propio": {
+          "corridas": 10,
+          "accuracy_media": 0.9992727272727272,
+          "precision_media": 1.0,
+          "recall_media": 0.9983606557377049,
+          "fp_total": 0,
+          "fn_total": 2
+        },
+        "e3_sklearn": {
+          "corridas": 10,
+          "accuracy_media": 1.0,
+          "precision_media": 1.0,
+          "recall_media": 1.0,
+          "fp_total": 0,
+          "fn_total": 0
+        }
+      }
+    },
+    "4_umbral_0_3": {
+      "observaciones": 1372,
+      "predicciones": 5775,
+      "cargas": 4,
+      "umbral": 0.3,
+      "observaciones_con_error": 1,
+      "metricas": {
+        "baseline": {
+          "corridas": 1,
+          "accuracy_media": 0.5563636363636364,
+          "precision_media": 0.0,
+          "recall_media": 0.0,
+          "fp_total": 0,
+          "fn_total": 122
+        },
+        "e1_propio": {
+          "corridas": 10,
+          "accuracy_media": 0.9996363636363637,
+          "precision_media": 1.0,
+          "recall_media": 0.9991803278688524,
+          "fp_total": 0,
+          "fn_total": 1
+        },
+        "e3_sklearn": {
+          "corridas": 10,
+          "accuracy_media": 1.0,
+          "precision_media": 1.0,
+          "recall_media": 1.0,
+          "fp_total": 0,
+          "fn_total": 0
+        }
+      }
+    }
+  },
+  "comprobaciones": {
+    "idempotente_mismas_filas": true,
+    "idempotente_mismas_metricas": true,
+    "registro_de_cargas_crece": true,
+    "nueva_entrada_agrega_modelo": true,
+    "nueva_entrada_agrega_filas": true,
+    "umbral_recalcula_reporte": true,
+    "reportes_distintos_paso_2_y_3": true
+  }
+}

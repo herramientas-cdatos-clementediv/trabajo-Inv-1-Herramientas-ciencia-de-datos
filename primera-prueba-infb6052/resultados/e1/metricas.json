@@ -1,0 +1,36 @@
+{
+  "validacion": {
+    "n": 274,
+    "TP": 122,
+    "TN": 152,
+    "FP": 0,
+    "FN": 0,
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "advertencias": []
+  },
+  "prueba": {
+    "n": 275,
+    "TP": 122,
+    "TN": 153,
+    "FP": 0,
+    "FN": 0,
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "advertencias": []
+  },
+  "tiempos_s": {
+    "entrenamiento": 25.018389126999978,
+    "inferencia_prueba": 0.0012254560000428683,
+    "inferencia_por_registro_us": 4.456203636519521
+  },
+  "entorno": {
+    "python": "3.13.18",
+    "plataforma": "Linux-6.18.44-fc-v1098-x86_64-with-glibc2.39",
+    "procesador": "x86_64"
+  }
+}

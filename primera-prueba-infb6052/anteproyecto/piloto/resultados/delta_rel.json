@@ -1,0 +1,22 @@
+[
+  {
+    "alpha": 0.0,
+    "delta_rel": 0.3428026789022359,
+    "delta_rel_sd": 0.0
+  },
+  {
+    "alpha": 0.5,
+    "delta_rel": 0.26301455438384125,
+    "delta_rel_sd": 0.0
+  },
+  {
+    "alpha": 0.75,
+    "delta_rel": 0.16343378125548785,
+    "delta_rel_sd": 0.0
+  },
+  {
+    "alpha": 1.0,
+    "delta_rel": 0.023992069596737164,
+    "delta_rel_sd": 0.0
+  }
+]

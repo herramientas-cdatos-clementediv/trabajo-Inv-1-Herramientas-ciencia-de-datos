@@ -1,0 +1,14 @@
+{
+  "fuente": "Banknote Authentication, V. Lohweg (2012), UCI Machine Learning Repository",
+  "doi": "10.24432/C55P57",
+  "licencia_declarada": "CC BY 4.0",
+  "ficha": "https://archive.ics.uci.edu/dataset/267",
+  "fecha_obtencion_utc": "2026-12-02T05:49:35+00:00",
+  "metodo": "copia_local",
+  "origen": "banknote_authentication.csv",
+  "original": {
+    "archivo": "data_banknote_authentication.txt",
+    "sha256": "d0539aaed2139ba7a587b3e34fb345ce503ff7d5d33dbf9912d8e195ce425cb9",
+    "bytes": 46400
+  }
+}
