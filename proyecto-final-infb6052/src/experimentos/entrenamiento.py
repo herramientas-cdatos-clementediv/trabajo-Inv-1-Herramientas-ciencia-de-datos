@@ -33,7 +33,8 @@ def predecir(red, X, lote=4096):
     return np.concatenate(probs), (np.concatenate(xs) if xs else None)
 
 
-def entrenar(datos, cabeza, d, semilla, tasa, epocas, oculta, lote, radio=1.0, con_prueba=False, adam=None):
+def entrenar(datos, cabeza, d, semilla, tasa, epocas, oculta, lote, radio=1.0, con_prueba=False, adam=None,
+             devolver_red=False):
     Xtr, ytr, Xva, yva, sup = datos["Xtr"], datos["ytr"], datos["Xva"], datos["yva"], datos["superclase"]
     k = int(len(sup))
     rng = np.random.default_rng(semilla)
@@ -75,4 +76,4 @@ def entrenar(datos, cabeza, d, semilla, tasa, epocas, oculta, lote, radio=1.0, c
     if normas is not None:
         fila.update(norma_media=float(normas.mean()), norma_p50=float(np.median(normas)),
                     norma_p90=float(np.quantile(normas, 0.9)), frac_norma_sobre_0_99=float((normas > 0.99).mean()))
-    return fila, historial
+    return (fila, historial, red) if devolver_red else (fila, historial)

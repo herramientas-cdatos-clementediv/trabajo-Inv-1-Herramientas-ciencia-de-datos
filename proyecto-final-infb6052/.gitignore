@@ -25,3 +25,5 @@ informes/*.toc
 informes/*.fls
 informes/*.fdb_latexmk
 informes/*.xdv
+# base de la demostración (se regenera)
+datos/registro/demo.db
