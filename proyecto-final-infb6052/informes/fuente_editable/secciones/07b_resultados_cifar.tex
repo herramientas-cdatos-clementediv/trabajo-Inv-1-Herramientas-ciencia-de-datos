@@ -1,0 +1,40 @@
+\subsection{Contraste en CIFAR-100 (datos reales)}
+\label{sec:cifar}
+
+\begin{table}[!htbp]
+\centering
+\caption{CIFAR-100 con HOG: exactitud en prueba (media $\pm$ DE de 10 semillas) y, entre paréntesis, $\Delta$ pareada frente a la euclídea; $^{*}$: significativo tras Holm sobre 12 contrastes. Regresión logística sobre las mismas 324 características: \CifarLog; clase mayoritaria: 0,010. \archivo{resultados/analisis/contrastes.csv}. \Fuente}
+\label{tab:cifar}
+\scriptsize
+\input{generado/tabla_cifar.tex}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{res_cifar100}
+\caption{CIFAR-100 (HOG). Izquierda: exactitud en prueba por cabeza y $d$, con las líneas base. Derecha: $\Delta$ pareada frente a la euclídea con IC 95\,\% bootstrap (10 semillas). \Fuente}
+\label{fig:cifar}
+\end{figure}
+
+El patrón de los sintéticos se repite en datos reales (Tabla~\ref{tab:cifar}, Figura~\ref{fig:cifar}):
+\begin{itemize}[leftmargin=*]
+\item \textbf{Poincaré sin recorte} pierde en las cuatro dimensiones, con diferencias significativas de $-0{,}9$ a $-6{,}9$ puntos. Con $d \in \{4, 8\}$ sus puntos \emph{no} saturan el borde (norma media 0,82 a 0,85; solo el 4 a 5\,\% sobre 0,99) y la pérdida es pequeña. Con $d \in \{16, 32\}$ el 100\,\% de los puntos queda junto al borde y la pérdida es la mayor (\archivo{resultados/analisis/h3_estabilidad.csv}). En CIFAR-100, la saturación coincide con las peores pérdidas.
+\item \textbf{Poincaré con recorte} pierde 1,2 puntos con $d = 4$ (significativo) y gana 0,4 con $d \in \{16, 32\}$, sin significación tras Holm.
+\item \textbf{El control euclídeo con recorte} gana 0,6 y 0,9 puntos con $d = 16$ y $32$, ambos significativos, y es la mejor cabeza: \CifarMejor{} de exactitud fina con $d = \CifarMejorD$, frente a \CifarLog{} de la regresión logística.
+\end{itemize}
+En total hubo \CifarSigPos{} contrastes significativos a favor (ambos del control) y \CifarSigNeg{} en contra, de 12. Todas las redes superan con amplitud a la clase mayoritaria (0,010). Con $d = 32$, la euclídea y las dos cabezas con recorte superan también a la regresión logística, al revés que en los sintéticos: con características reales, la capa oculta aporta si el cuello de botella no es demasiado estrecho. La tasa más alta de la grilla se eligió en \TopeTasaCifar{} de las \NConfigCifar{} configuraciones. La regresión logística eligió $C = 0{,}01$, el extremo de su grilla, así que podría mejorar algo con más regularización. Como CIFAR-100 tiene $\drel = \DrelCifar$, entre los sintéticos con $\alpha = 0{,}625$ y $0{,}75$, el resultado es coherente con lo observado en esos niveles: diferencias de pocos puntos y ninguna ventaja atribuible a la curvatura.
+
+\subsection{Análisis de errores}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.72\linewidth]{res_confusion_cifar100}
+\caption{Matriz de confusión de superclases en CIFAR-100 (mejor cabeza, semilla 0, 10\,000 imágenes de prueba). La superclase predicha se deduce de la clase fina predicha. \Fuente}
+\label{fig:confusion-cifar}
+\end{figure}
+
+En el sintético con jerarquía máxima, entre el 80 y el 83\,\% de los errores caen dentro de la superclase correcta (Figura~\ref{fig:confusion}, Anexo~\ref{sec:anexo-complementos}). Los errores se concentran entre hermanos del árbol, que comparten dos de sus tres patrones, y ambas cabezas los cometen de forma parecida. La cabeza de Poincaré con recorte no organiza los errores de manera más jerárquica que la euclídea. En CIFAR-100, la exactitud de superclase (\CifarSupMejor) supera con claridad el azar de 0,05. Las superclases con objetos de forma o textura característica (\emph{food containers}, \emph{household furniture}, \emph{trees}, \emph{large natural outdoor scenes}) se reconocen mejor, y las de animales se confunden entre sí (Figura~\ref{fig:confusion-cifar}): HOG describe bordes y orientaciones, no la semántica que define esas superclases.
+
+\subsection{Costo computacional}
+
+Por época, la cabeza de Poincaré cuesta un \SobrecostoSint\,\% más que la euclídea en los sintéticos (\EpocaSintP{} frente a \EpocaSintE{} s) y un \SobrecostoCifar\,\% más en CIFAR-100 (\EpocaCifarP{} frente a \EpocaCifarE{} s), por $\exp_0$, $\lambda_x$ y las funciones hiperbólicas. La inferencia sobre toda la prueba tarda menos de 0,4 s en todas las cabezas (Figura~\ref{fig:tiempos}, Anexo~\ref{sec:anexo-complementos}). Como la cabeza sin recorte además necesita más épocas, su costo total de entrenamiento es el mayor. Los tiempos se midieron con 10 procesos simultáneos y sirven para comparar cabezas, no como rendimiento absoluto.

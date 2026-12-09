@@ -1,0 +1,134 @@
+{
+  "propiedades": {
+    "x ⊕ 0 = x": 0.0,
+    "0 ⊕ x = x": 0.0,
+    "(−x) ⊕ x = 0": 0.0,
+    "exp0(log0(x)) = x": 2.220446049250313e-16,
+    "‖exp0(v)‖ < 1": 0.9999900000000003,
+    "d(0, x) = 2 artanh‖x‖": 1.3322676295501878e-15,
+    "no conmutativa: máx |x⊕y − y⊕x|": 1.0930944388217612
+  },
+  "propiedades_ok": true,
+  "diferencias_finitas": [
+    {
+      "cabeza": "euclidea",
+      "regimen": "pequeña",
+      "n_parametros": 73,
+      "norma_v_media": 0.08865077740791776,
+      "norma_x_max": null,
+      "error_h_1e-04": 4.979852429179328e-09,
+      "error_h_1e-06": 9.124367135245704e-07,
+      "error_h_1e-08": 1.2619121192773467e-05
+    },
+    {
+      "cabeza": "euclidea",
+      "regimen": "media",
+      "n_parametros": 73,
+      "norma_v_media": 0.8865077740791776,
+      "norma_x_max": null,
+      "error_h_1e-04": 7.98475894201941e-09,
+      "error_h_1e-06": 1.0241567071605245e-08,
+      "error_h_1e-08": 1.3834327982057847e-06
+    },
+    {
+      "cabeza": "euclidea",
+      "regimen": "grande",
+      "n_parametros": 73,
+      "norma_v_media": 11.820103654389035,
+      "norma_x_max": null,
+      "error_h_1e-04": 1.117119253471781e-07,
+      "error_h_1e-06": 6.196279465046021e-07,
+      "error_h_1e-08": 6.930681476767714e-05
+    },
+    {
+      "cabeza": "euclidea_recorte",
+      "regimen": "pequeña",
+      "n_parametros": 73,
+      "norma_v_media": 0.08865077740791776,
+      "norma_x_max": null,
+      "error_h_1e-04": 4.979852429179328e-09,
+      "error_h_1e-06": 9.124367135245704e-07,
+      "error_h_1e-08": 1.2619121192773467e-05
+    },
+    {
+      "cabeza": "euclidea_recorte",
+      "regimen": "media",
+      "n_parametros": 73,
+      "norma_v_media": 0.8865077740791776,
+      "norma_x_max": null,
+      "error_h_1e-04": 1.9853363763823128e-07,
+      "error_h_1e-06": 5.479697161064154e-07,
+      "error_h_1e-08": 1.0887993338177175e-05
+    },
+    {
+      "cabeza": "euclidea_recorte",
+      "regimen": "grande",
+      "n_parametros": 73,
+      "norma_v_media": 11.820103654389035,
+      "norma_x_max": null,
+      "error_h_1e-04": 4.501257561171614e-08,
+      "error_h_1e-06": 2.4169347101516253e-06,
+      "error_h_1e-08": 0.0006458086237942778
+    },
+    {
+      "cabeza": "poincare",
+      "regimen": "pequeña",
+      "n_parametros": 73,
+      "norma_v_media": 0.2768617926617069,
+      "norma_x_max": 0.6778865871143095,
+      "error_h_1e-04": 7.21016526329937e-08,
+      "error_h_1e-06": 1.2199195198941151e-08,
+      "error_h_1e-08": 8.33571488497428e-06
+    },
+    {
+      "cabeza": "poincare",
+      "regimen": "media",
+      "n_parametros": 73,
+      "norma_v_media": 2.7686179266170696,
+      "norma_x_max": 0.99999,
+      "error_h_1e-04": 1.3304371953248832e-06,
+      "error_h_1e-06": 3.728181732234164e-05,
+      "error_h_1e-08": 0.0053637431224227445
+    },
+    {
+      "cabeza": "poincare",
+      "regimen": "grande",
+      "n_parametros": 73,
+      "norma_v_media": 36.91490568822759,
+      "norma_x_max": 0.9999900000000002,
+      "error_h_1e-04": 2.6776737554978737e-06,
+      "error_h_1e-06": 0.00019013806232729094,
+      "error_h_1e-08": 0.05435613980370629
+    },
+    {
+      "cabeza": "poincare_recorte",
+      "regimen": "pequeña",
+      "n_parametros": 73,
+      "norma_v_media": 0.2768617926617069,
+      "norma_x_max": 0.6778865871143095,
+      "error_h_1e-04": 7.21016526329937e-08,
+      "error_h_1e-06": 1.2199195198941151e-08,
+      "error_h_1e-08": 8.33571488497428e-06
+    },
+    {
+      "cabeza": "poincare_recorte",
+      "regimen": "media",
+      "n_parametros": 73,
+      "norma_v_media": 2.7686179266170696,
+      "norma_x_max": 0.761594155955765,
+      "error_h_1e-04": 3.4167478416347927e-07,
+      "error_h_1e-06": 1.2471655597562988e-07,
+      "error_h_1e-08": 5.675236996556155e-06
+    },
+    {
+      "cabeza": "poincare_recorte",
+      "regimen": "grande",
+      "n_parametros": 73,
+      "norma_v_media": 36.91490568822759,
+      "norma_x_max": 0.761594155955765,
+      "error_h_1e-04": 4.108928983680338e-07,
+      "error_h_1e-06": 4.248144796568818e-07,
+      "error_h_1e-08": 2.147980443117081e-05
+    }
+  ]
+}

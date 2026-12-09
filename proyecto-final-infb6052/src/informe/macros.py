@@ -1,6 +1,7 @@
 """Genera las cifras (macros LaTeX) y tablas del informe desde resultados/ y SQLite: el texto no copia números a mano.
 Salida: informes/fuente_editable/generado/. Uso: python -m src.informe.macros"""
 import json
+import re
 
 import numpy as np
 import pandas as pd
@@ -28,6 +29,13 @@ def pval(p):
     if p < 0.001:
         return "$<$0{,}001"
     return num(p, 3)
+
+
+def cientifico(x, dec=1):
+    if x == 0:
+        return "0"
+    mant, exp = f"{x:.{dec}e}".split("e")
+    return "$" + mant.replace(".", "{,}") + r"\cdot 10^{" + str(int(exp)) + "}$"
 
 
 def tabla(cab, filas, nombre, alinear):
@@ -74,9 +82,24 @@ def ejecutar():
     # --- OE1
     res, ok = pruebas_propiedades()
     tabla(["Propiedad", "Resultado", "Criterio"],
-          [[k.replace("⊕", "$\\oplus$").replace("−", "$-$").replace("‖", "$\\|$"), f"{v:.2e}".replace("e", "\\,e"),
-            c] for (k, v), c in zip(res.items(), ["$<10^{-12}$", "$<10^{-12}$", "$<10^{-12}$", "$<10^{-10}$", "$<1$",
-                                                  "$<10^{-10}$", "$>10^{-3}$"])], "tabla_propiedades", "lrr")
+          [[etiqueta, cientifico(v, 2) if v < 0.01 else num(v, 6), c]
+           for etiqueta, v, c in zip(
+               [r"$\max\lvert x\oplus 0 - x\rvert$ (neutro por la derecha)", r"$\max\lvert 0\oplus x - x\rvert$ (neutro por la izquierda)",
+                r"$\max\lvert (-x)\oplus x\rvert$ (inverso)", r"$\max\lvert \exp_0(\log_0 x) - x\rvert$ (mapas inversos)",
+                r"$\max\lVert \exp_0(v)\rVert$ (no sale de la bola)",
+                r"$\max\lvert d(0,x) - 2\operatorname{artanh}\lVert x\rVert\rvert$ (distancia al origen)",
+                r"$\max\lvert x\oplus y - y\oplus x\rvert$ (no conmutativa)"],
+               res.values(), ["$<10^{-12}$", "$<10^{-12}$", "$<10^{-12}$", "$<10^{-10}$", "$<1$", "$<10^{-10}$", "$>10^{-3}$"])],
+          "tabla_propiedades", "lrr")
+    ver = leer_json(RESULTADOS / "pruebas" / "verificacion.json")
+    filas = []
+    for f in ver["diferencias_finitas"]:
+        nx = "--" if f["norma_x_max"] is None else f"{f['norma_x_max']:.6f}".replace(".", "{,}")
+        filas.append([NOM[f["cabeza"]], num(f["norma_v_media"], 1), nx,
+                      *[cientifico(f[k]) for k in ("error_h_1e-04", "error_h_1e-06", "error_h_1e-08")]])
+    tabla(["Cabeza", r"$\overline{\lVert v\rVert}$", r"$\max\lVert x\rVert$", "$h=10^{-4}$", "$h=10^{-6}$", "$h=10^{-8}$"],
+          filas, "tabla_gradientes", "lrrrrr")
+    m["PropOk"] = "sí" if ver["propiedades_ok"] else "no"
     # --- búsqueda
     for tipo in ("sintetico", "cifar100"):
         p = RESULTADOS / "busqueda" / f"seleccion_{tipo}.csv"
@@ -108,6 +131,17 @@ def ejecutar():
         m[f"Delta{clave}Min"], m[f"Delta{clave}Max"] = num(g.delta_media.min(), 3, True), num(g.delta_media.max(), 3, True)
         m[f"Delta{clave}Med"] = num(g.delta_media.mean(), 3, True)
     m["NContrSint"] = str(len(S))
+    for cab, clave in (("poincare", "P"), ("poincare_recorte", "PR"), ("euclidea_recorte", "ER")):
+        g = S[S.cabeza == cab]
+        m[f"DeltaLog{clave}"] = num(g.delta_log_media.mean(), 2, True)
+        m[f"DeltaLog{clave}Neg"] = str(int((g.delta_log_media < 0).sum()))
+        m[f"DeltaSup{clave}"] = num(g.delta_superclase_media.mean(), 3, True)
+    resu = leer_json(A / "resumen.json")
+    m["CorrDeltaFUno"] = num(resu["correlacion_delta_exactitud_f1"], 3)
+    CV = pd.read_csv(A / "control_vs_recorte_exploratorio.csv")
+    tabla(["$d$", "Euclídea + recorte $-$ Poincaré + recorte", r"IC 95 \%"],
+          [[str(r.d), num(r.diferencia, 3, True), f"[{num(r.ic_inf, 3, True)}, {num(r.ic_sup, 3, True)}]"] for r in CV.itertuples()],
+          "tabla_control_vs_recorte", "rrc")
     # tabla completa de sintéticos (anexo): una fila por alfa y d
     filas = []
     for (alpha, d), g in S.groupby(["alpha", "d"]):
@@ -200,6 +234,11 @@ def ejecutar():
         t = g.groupby("cabeza").spe.mean()
         m[f"Epoca{clave}E"], m[f"Epoca{clave}P"] = num(t["euclidea"], 3), num(t["poincare"], 3)
         m[f"Sobrecosto{clave}"] = f"{(t['poincare'] / t['euclidea'] - 1) * 100:.0f}"
+    for tipo, clave in (("sintetico", "Sint"), ("cifar100", "Cifar")):
+        log = RAIZ / "evidencias" / "logs" / f"protocolo_{tipo}_todo.log"
+        if log.exists():
+            seg = sum(float(x) for x in re.findall(r"terminada en (\d+) s", log.read_text(encoding="utf-8")))
+            m[f"Tiempo{clave}Min"] = f"{seg / 60:.0f}"
     tot = R.consultar("SELECT SUM(seg_entrenamiento) s FROM corridas WHERE fase IN ('busqueda','evaluacion')")
     m["HorasCPU"] = num(tot.s[0] / 3600, 1)
     macros(m)

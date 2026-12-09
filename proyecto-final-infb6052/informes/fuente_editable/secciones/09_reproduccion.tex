@@ -1,0 +1,28 @@
+% =====================================================================
+\section{Reproducción, aportes y declaración de IA}
+\label{sec:reproduccion}
+% =====================================================================
+
+\subsection{Entorno y comandos}
+Ejecución entregada: Windows 10 (19045), AMD Ryzen 5 5500 (6 núcleos, 12 hilos lógicos), sin GPU; Python 3.12.10 en un entorno virtual \texttt{.venv}; NumPy 2.5.5, SciPy 1.18.1, pandas 3.1.2, Matplotlib 3.11.2, scikit-image 0.26.0, scikit-learn 1.10.0; \texttt{pip check} sin conflictos. La salida de \texttt{python --version}, \texttt{sys.executable}, \texttt{pip check}, \texttt{git status} y \texttt{git log} está en \archivo{evidencias/entorno.json}, y la lista completa de paquetes, en \archivo{evidencias/pip_freeze.txt}. Cada corrida guarda en SQLite el commit con que se ejecutó: las sintéticas, \texttt{f1c72c5}; las de CIFAR-100, \texttt{6bb2e77}. La versión evaluada es la etiqueta \texttt{\Etiqueta}.
+
+\begin{verbatim}
+python -m venv .venv && .venv\Scripts\activate        # Windows
+python -m pip install -r requirements.txt
+python ejecutar_todo.py               # todo (~1 h en el equipo indicado)
+python ejecutar_todo.py --rapido      # pruebas + demostración reducida (< 1 min)
+python -m src.experimentos.demo       # demostración de la defensa
+cd informes/fuente_editable          # informe (dos pasadas)
+xelatex proyecto_final.tex && xelatex proyecto_final.tex
+\end{verbatim}
+Tiempos medidos: ETL sintético con calibración, 1 min; ETL de CIFAR-100, 3 min de descarga más 37 s de HOG; protocolo sintético, \TiempoSintMin{} min; protocolo de CIFAR-100, \TiempoCifarMin{} min; análisis, figuras e informe, 1 min. Suma de tiempo de entrenamiento de todas las corridas: \HorasCPU{} h de CPU, repartidas en 10 procesos. Cada paso deja un log en \carpeta{evidencias/logs}. La demostración entrena las cuatro cabezas en una condición, las registra en una base aparte, consulta $\Delta$ con SQL y muestra una corrida inválida rechazada por la validación.
+
+\subsection{Reproducibilidad comprobada}
+\label{sec:confusion}
+Las corridas no guardan predicciones, solo métricas. Para las matrices de confusión (Figuras~\ref{fig:confusion} y~\ref{fig:confusion-cifar}), \archivo{src/analisis/confusion.py} vuelve a entrenar desde su semilla corridas ya registradas, en otro proceso y en otro momento. La exactitud de prueba coincidió con la guardada en SQLite hasta la última cifra (\archivo{resultados/analisis/reproduccion_confusion.json}). Además, la regeneración de los datos se verifica con el SHA-256 de cada conjunto.
+
+\subsection{Aportes individuales}
+Trabajo individual de Clemente Uribe Ortiz, responsable de todos los módulos: la formulación del problema, las hipótesis y el diseño experimental (anteproyecto); las decisiones de alcance y de cambio respecto del anteproyecto; y la revisión de la implementación, los resultados y este informe. La autoría por módulo coincide con el historial de Git de la carpeta \texttt{\Carpeta}.
+
+\subsection{Declaración de uso de inteligencia artificial}
+Se usó \textbf{Claude Code} (Anthropic), con el modelo \textbf{Claude Opus 5.5}, como asistente de programación, ejecución y redacción. Partes asistidas: la escritura del código de \carpeta{src} y \carpeta{tests}, a partir del diseño del anteproyecto; la ejecución de los experimentos en el computador del estudiante; la redacción de este informe y del README; y la búsqueda y verificación de las páginas oficiales citadas para la alternativa comercial y las licencias. Validación: las derivadas se comprobaron con diferencias finitas, las operaciones con pruebas de propiedades, el ETL y el registro con pruebas de casos normales y de error, y los resultados con una reproducción independiente (Sección~\ref{sec:confusion}). Todas las cifras del texto se generan desde la base de datos y no se transcribieron a mano. Las decisiones de diseño, la interpretación y la defensa son responsabilidad del estudiante, que revisó este informe antes de entregarlo y responde por su comprensión, atribución y verificación.

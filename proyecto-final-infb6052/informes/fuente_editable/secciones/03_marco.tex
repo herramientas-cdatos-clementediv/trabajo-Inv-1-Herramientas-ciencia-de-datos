@@ -1,0 +1,60 @@
+% =====================================================================
+\section{Marco conceptual y fundamento matemático}
+\label{sec:marco}
+% =====================================================================
+
+\subsection{La bola de Poincaré}
+Se usa la bola $\B^d = \{x \in \R^d : \lVert x\rVert < 1\}$ con curvatura $-1$ y métrica $g_x = \lambda_x^2\, g^{E}$, donde el factor conforme es
+\begin{equation}\label{eq:lambda}
+\lambda_x = \frac{2}{1-\lVert x\rVert^2}.
+\end{equation}
+Las distancias crecen sin límite al acercarse al borde, lo que da el volumen exponencial que necesita un árbol \cite{nickel2017,ganea2018}. Las operaciones usadas, con su implementación en \archivo{src/geometria/poincare.py}, son la suma de Möbius, la distancia y los mapas exponencial y logarítmico en el origen \cite{ganea2018}:
+\begin{gather}
+x \oplus y = \frac{(1 + 2\langle x,y\rangle + \lVert y\rVert^2)\,x + (1-\lVert x\rVert^2)\,y}{1 + 2\langle x,y\rangle + \lVert x\rVert^2\lVert y\rVert^2},\qquad
+d(x,y) = 2\,\operatorname{artanh}\lVert(-x)\oplus y\rVert, \label{eq:mobius}\\
+\exp_0(v) = \tanh(\lVert v\rVert)\,\frac{v}{\lVert v\rVert},\qquad \log_0(x) = \operatorname{artanh}(\lVert x\rVert)\,\frac{x}{\lVert x\rVert}. \label{eq:exp}
+\end{gather}
+En aritmética de punto flotante $\tanh(\lVert v\rVert)$ vale exactamente 1 para $\lVert v\rVert \gtrsim 19$; por eso $\exp_0$ proyecta a $\lVert x\rVert \le 1-\varepsilon$ con $\varepsilon = 10^{-5}$ y todo se calcula en \texttt{float64} \cite{mishne2023}. El \textbf{recorte de norma} de Guo et al.\ \cite{guo2022} se aplica antes del mapa:
+\begin{equation}\label{eq:recorte}
+\operatorname{rec}(v) = \min\!\Big(1, \frac{r}{\lVert v\rVert}\Big)\,v,\qquad r = 1 \;\Rightarrow\; \lVert \exp_0(\operatorname{rec}(v))\rVert \le \tanh 1 \approx 0{,}762 .
+\end{equation}
+
+\subsection{Modelo: extractor común y cuatro cabezas}
+El extractor es un perceptrón multicapa (MLP) de una capa oculta, implementado en \archivo{src/modelos/red.py}. Para un lote $X \in \R^{n\times p}$:
+\begin{equation}\label{eq:mlp}
+h = \operatorname{ReLU}(X W_1 + b_1),\qquad v = h W_2 + b_2 \in \R^{n\times d},
+\end{equation}
+con $p = 256$ píxeles y $m = 64$ neuronas ocultas en los sintéticos, y $p = 324$ características HOG y $m = 128$ en CIFAR-100. Cada neurona calcula una suma ponderada de sus entradas más un sesgo y aplica la activación (ReLU en la capa oculta, identidad en la salida $v$). $W_1$ se inicializa $\mathcal N(0, 2/p)$ \cite{he2015} y $W_2$, $\mathcal N(0, 1/m)$. Sobre $v$ se comparan cuatro cabezas con $K$ clases, \emph{todas con $dK + K$ parámetros}:
+\begin{itemize}[leftmargin=*]
+\item \texttt{euclidea}: $\ell = vA + c$, con $A \in \R^{d\times K}$ y $c \in \R^K$ (referencia).
+\item \texttt{euclidea\_recorte} (control): $\ell = \operatorname{rec}(v)A + c$.
+\item \texttt{poincare}: $x = \exp_0(v)$ y la regresión logística multinomial de HNN++ \cite{shimizu2021}, con $z_k \in \R^d$ y $r_k \in \R$:
+\begin{equation}\label{eq:hnnpp}
+\ell_k(x) = 2\lVert z_k\rVert\,\operatorname{arsinh}\!\Big(\lambda_x \big\langle x, \tfrac{z_k}{\lVert z_k\rVert}\big\rangle\cosh(2r_k) - (\lambda_x-1)\sinh(2r_k)\Big).
+\end{equation}
+Es la distancia con signo de $x$ al hiperplano de Poincaré de la clase $k$, escalada por $\lVert z_k\rVert$. Como $z_k$ y $r_k$ son euclídeos, basta un optimizador ordinario y no se necesita descenso riemanniano.
+\item \texttt{poincare\_recorte}: $x = \exp_0(\operatorname{rec}(v))$ y la misma Ecuación~\eqref{eq:hnnpp}.
+\end{itemize}
+Las probabilidades se obtienen con softmax y la pérdida es la entropía cruzada multiclase, adimensional, que penaliza las predicciones confiadas y equivocadas: $L = -\frac1n\sum_i \log \operatorname{softmax}(\ell_i)_{y_i}$, con $\partial L/\partial \ell = (\operatorname{softmax}(\ell) - \mathbb 1_{y})/n$.
+
+\subsection{Retropropagación escrita a mano}
+La regla de la cadena propaga $G = \partial L/\partial\ell$ hacia atrás por la cabeza, el recorte, $\exp_0$ y el MLP (método \texttt{Red.atras}). En la cabeza de Poincaré, con $a_k = \lVert z_k\rVert$, $u_k = z_k/a_k$, $p_k = \langle x,u_k\rangle$ y $s_k$ el argumento de $\operatorname{arsinh}$:
+\begin{gather*}
+\frac{\partial \ell_k}{\partial s_k} = \frac{2a_k}{\sqrt{1+s_k^2}},\quad
+\frac{\partial s_k}{\partial r_k} = 2\lambda_x p_k \sinh(2r_k) - 2(\lambda_x-1)\cosh(2r_k),\quad
+\frac{\partial s_k}{\partial p_k} = \lambda_x\cosh(2r_k),\\
+\frac{\partial s_k}{\partial \lambda_x} = p_k\cosh(2r_k) - \sinh(2r_k),\quad
+\frac{\partial \lambda_x}{\partial x} = \lambda_x^2\, x,\quad
+\frac{\partial u_k}{\partial z_k} = \frac{I - u_k u_k^{\top}}{a_k},\quad
+\frac{\partial \ell_k}{\partial a_k}\Big|_{\text{directa}} = 2\operatorname{arsinh}(s_k).
+\end{gather*}
+El jacobiano de $\exp_0$ separa la componente radial, que se escala por $1-\tanh^2\lVert v\rVert$, de la tangencial, que se escala por $\tanh\lVert v\rVert/\lVert v\rVert$. La parte radial se anula si la proyección está activa. El recorte activo deja pasar solo la componente tangencial, escalada por $r/\lVert v\rVert$. El MLP usa las derivadas habituales: $\partial L/\partial W_2 = h^\top \,\partial L/\partial v$ y $\partial L/\partial h_{\mathrm{pre}} = (\partial L/\partial v\; W_2^\top)\odot \mathbb 1[h_{\mathrm{pre}}>0]$. Los parámetros se actualizan con Adam \cite{kingma2015} ($\beta_1 = 0{,}9$, $\beta_2 = 0{,}999$, $\epsilon = 10^{-8}$), que corrige el sesgo de los momentos y escala el paso $\eta$ por parámetro: $\theta \leftarrow \theta - \eta\,\hat m/(\sqrt{\hat v}+\epsilon)$. El paso tiene las unidades del parámetro.
+
+Todas estas derivadas se verifican contra diferencias finitas centradas en \emph{todos} los parámetros de las cuatro cabezas (Sección~\ref{sec:pruebas}). Junto al borde, $1-\lVert x\rVert^2 \approx 2\cdot 10^{-5}$ y $\lambda_x \approx 10^5$: la resta pierde unas cinco cifras significativas. Allí el error relativo de las diferencias finitas \emph{crece} al achicar el paso $h$, que es la firma del redondeo y no de una derivada mal escrita. Una prueba lo comprueba de forma explícita.
+
+\subsection{Grado de jerarquía: \texorpdfstring{$\delta$}{delta}-hiperbolicidad relativa}
+Para un espacio métrico finito y un punto base $w$, el producto de Gromov es $(x|y)_w = \tfrac12\big(d(x,w) + d(y,w) - d(x,y)\big)$, y el conjunto es $\delta$-hiperbólico si $(x|y)_w \ge \min\{(x|z)_w, (z|y)_w\} - \delta$ para toda terna \cite{gromov1987}. Siguiendo a Khrulkov et al.\ \cite{khrulkov2020}, con la matriz $A$ de productos de Gromov se calcula
+\begin{equation}\label{eq:delta}
+\delta = \max_{i,j}\big[(A \circledast A)_{ij} - A_{ij}\big],\qquad (A\circledast A)_{ij} = \max_k \min(A_{ik}, A_{kj}),\qquad \drel = \frac{2\delta}{\operatorname{diam}},
+\end{equation}
+implementado en \archivo{src/etl/delta.py}. Toda métrica de árbol, en particular un ultramétrico, tiene $\drel = 0$ y una cuadrícula plana tiene $\drel > 0$: menor $\drel$ significa \emph{más} jerarquía. La medida se calcula sobre los centroides de clase de entrenamiento, que resumen la geometría entre clases que la cabeza debe separar.

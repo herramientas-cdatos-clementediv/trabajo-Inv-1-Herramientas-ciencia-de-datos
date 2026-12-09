@@ -1,0 +1,57 @@
+% Preámbulo del informe final. Compilar con XeLaTeX (dos pasadas, por el índice y las referencias):
+%   xelatex proyecto_final.tex && xelatex proyecto_final.tex      (o: latexmk -xelatex proyecto_final.tex)
+% Usa solo paquetes de una instalación básica de MiKTeX o TeX Live: babel con el locale de español (babel-es.ini),
+% fontspec, geometry, amsmath, graphicx, booktabs, tabularx, xcolor, caption, enumitem, float, url y hyperref.
+\usepackage{fontspec}
+\usepackage{babel}
+\babelprovide[import, main]{spanish}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{url}
+\makeatletter
+\g@addto@macro{\UrlBreaks}{\do\a\do\b\do\c\do\d\do\e\do\f\do\g\do\h\do\i\do\j\do\k\do\l\do\m\do\n\do\o\do\p\do\q
+  \do\r\do\s\do\t\do\u\do\v\do\w\do\x\do\y\do\z\do\0\do\1\do\2\do\3\do\4\do\5\do\6\do\7\do\8\do\9\do\-\do\_\do\.}
+\makeatother
+% hyperref si la instalación tiene sus dependencias (TeX Live o MiKTeX completos); si no, enlaces como texto.
+\IfFileExists{kvsetkeys.sty}{\usepackage[hidelinks]{hyperref}}{%
+  % Enlace mínimo para xdvipdfmx (motor XeTeX): anotación URI alrededor del texto.
+  \newcommand{\href}[2]{\special{pdf:bann << /Type /Annot /Subtype /Link /Border [0 0 0] /A << /S /URI /URI (##1) >> >>}##2\special{pdf:eann}}%
+  \newcommand{\nolinkurl}[1]{\path{##1}}%
+  \newcommand{\texorpdfstring}[2]{##1}%
+}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{1}
+\graphicspath{{../../resultados/figuras/}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\parskip}{0.3em}
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.12}
+\renewcommand{\floatpagefraction}{0.75}
+\setlength{\emergencystretch}{3em}
+\renewcommand{\arraystretch}{1.12}
+\setlist{itemsep=0.15em, topsep=0.3em}
+\newcommand{\enquote}[1]{«#1»}
+\captionsetup[table]{name=Tabla}
+\input{generado/cifras.tex}
+\newcommand{\Repo}{https://github.com/herramientas-cdatos-clementediv/trabajo-Inv-1-Herramientas-ciencia-de-datos}
+\newcommand{\Carpeta}{proyecto-final-infb6052}
+\newcommand{\Etiqueta}{proyecto-final-v1}
+\DeclareRobustCommand{\archivo}[1]{\href{\Repo/blob/main/\Carpeta/#1}{\nolinkurl{#1}}}
+\DeclareRobustCommand{\carpeta}[1]{\href{\Repo/tree/main/\Carpeta/#1}{\nolinkurl{#1}}}
+\newcommand{\Fuente}{Fuente: elaboración propia a partir de los resultados del repositorio.}
+\newcommand{\drel}{\delta_{\mathrm{rel}}}
+\newcommand{\B}{\mathbb{B}}
+\newcommand{\R}{\mathbb{R}}

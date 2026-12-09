@@ -1,0 +1,3 @@
+2026-12-09 19:30:28 | confusion | INFO | sintetico_a1.000 euclidea d=4: registrada 0.5864, reentrenada 0.5864 → coincide=True
+2026-12-09 19:30:28 | confusion | INFO | sintetico_a1.000 poincare_recorte d=4: registrada 0.5636, reentrenada 0.5636 → coincide=True
+2026-12-09 19:30:28 | confusion | INFO | cifar100_hog euclidea_recorte d=32: registrada 0.2217, reentrenada 0.2217 → coincide=True

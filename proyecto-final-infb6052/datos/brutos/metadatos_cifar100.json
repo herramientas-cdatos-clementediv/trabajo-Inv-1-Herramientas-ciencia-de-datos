@@ -1,0 +1,10 @@
+{
+  "fuente": "A. Krizhevsky, Learning Multiple Layers of Features from Tiny Images, U. de Toronto, 2009",
+  "url": "https://www.cs.toronto.edu/~kriz/cifar-100-python.tar.gz",
+  "pagina": "https://www.cs.toronto.edu/~kriz/cifar.html",
+  "condicion_de_uso": "la página oficial pide citar el reporte técnico; no declara una licencia explícita. No se redistribuyen imágenes ni características.",
+  "md5_oficial_verificado": "eb9058c3a382ffc7106e4002c42a8d85",
+  "sha256": "85cd44d02ba6437773c5bbd22e183051d648de2e7d6b014e1ef29b855ba677a7",
+  "bytes": 169001437,
+  "fecha_obtencion_utc": "2026-12-09T21:35:59+00:00"
+}

@@ -1,0 +1,97 @@
+% =====================================================================
+\section{Resultados}
+\label{sec:resultados}
+% =====================================================================
+
+Todos los resultados de esta sección provienen de \archivo{datos/registro/corridas.db}. Los generan \archivo{src/analisis/estadistica.py} (tablas en \carpeta{resultados/analisis}) y \archivo{src/analisis/figuras.py}, y las cifras del texto se insertan desde \archivo{src/informe/macros.py}. Los resultados sintéticos se rotulan como tales: miden el comportamiento en datos generados, no en un problema real.
+
+\subsection{Selección de hiperparámetros (validación)}
+
+La cabeza de Poincaré sin recorte necesitó más épocas que las demás (mediana 36,5, contra 10 a 25,5) y su exactitud de validación oscila entre épocas (Tabla~\ref{tab:seleccion} y Figura~\ref{fig:curvas}, Anexo~\ref{sec:anexo-complementos}). Como medida exploratoria, no preregistrada, el salto medio de la exactitud de validación entre épocas consecutivas, en las últimas 10 épocas de la búsqueda, fue de 0,011 a 0,027 para esa cabeza y de 0,001 a 0,006 para las otras tres (\archivo{resultados/analisis/oscilacion_exploratoria.csv}). La tasa más alta de la grilla ($10^{-2}$) se eligió en \TopeTasaSint{} de las \NConfigSint{} configuraciones. Es una limitación del presupuesto común, que se discute en la Sección~\ref{sec:discusion}.
+
+\subsection{Exactitud absoluta y líneas base}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{res_exactitud_sintetico}
+\caption{Exactitud en prueba (media $\pm$ DE de 20 semillas) por cabeza y $\drel$, con la regresión logística y la clase mayoritaria como referencia. El eje horizontal está invertido: a la derecha hay más jerarquía. \Fuente}
+\label{fig:exactitud}
+\end{figure}
+
+Todas las cabezas superan con amplitud a la clase mayoritaria (1/27). La regresión logística sobre los 256 píxeles supera a todas las redes (Figura~\ref{fig:exactitud}; promedios en la Tabla~\ref{tab:exactitud}, Anexo~\ref{sec:anexo-complementos}). No es un error: en el generador, cada clase es un prototipo más ruido gaussiano isótropo con la misma varianza, y para ese modelo la frontera óptima entre clases es lineal. La red, en cambio, debe pasar por un cuello de botella de dimensión $d$. La línea base indica cuánto se pierde por ese cuello y confirma que los datos no están saturados. La pregunta del proyecto es la diferencia \emph{entre cabezas} con el mismo cuello.
+
+\subsection{Diferencia pareada por condición}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{res_delta_vs_drel}
+\caption{$\Delta$ de exactitud en prueba de cada cabeza frente a la euclídea según $\drel$, por dimensión (media de 20 semillas pareadas con IC 95\,\% bootstrap). Círculo vacío: significativo tras Holm sobre 84 contrastes. Tabla completa en el Anexo~\ref{sec:anexo-contrastes}. \Fuente}
+\label{fig:delta}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{$\Delta$ media de exactitud frente a la euclídea, agrupada por jerarquía baja ($\alpha \le 0{,}25$) y alta ($\alpha \ge 0{,}75$). E+r: euclídea con recorte (control); P: Poincaré; P+r: Poincaré con recorte. \Fuente}
+\label{tab:delta-compacta}
+\small
+\input{generado/tabla_delta_compacta.tex}
+\end{table}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{Poincaré sin recorte} pierde en las 28 condiciones, todas significativas tras Holm (\SigPNeg{} de 28), con $\Delta$ entre \DeltaPMin{} y \DeltaPMax{} (media \DeltaPMed). La pérdida crece con la jerarquía y su pérdida logarítmica empeora en promedio en \DeltaLogP{} nats.
+\item \textbf{Poincaré con recorte} queda cerca de la euclídea: $\Delta$ entre \DeltaPRMin{} y \DeltaPRMax{}, con \SigPRPos{} contrastes significativos a favor (todos con $\alpha \ge 0{,}75$ y $d \ge 16$) y \SigPRNeg{} en contra (cuatro con $d = 4$ y $\alpha$ entre 0,5 y 0,875; uno con $d = 8$ y $\alpha = 0{,}5$; dos con $\alpha = 0{,}25$ y $d \ge 16$). Las ganancias no superan 1,3 puntos porcentuales.
+\item \textbf{El control euclídeo con recorte} reproduce y supera ese patrón: \SigERPos{} contrastes significativos a favor y \SigERNeg{} en contra (seis con $d = 4$ y uno con $d = 8$), con ganancias de hasta \DeltaERMax{} en jerarquía alta.
+\end{itemize}
+Las dos cabezas con recorte \emph{mejoran la calibración}: su pérdida logarítmica es menor que la de la euclídea en \DeltaLogPRNeg{} (Poincaré + recorte) y \DeltaLogERNeg{} (control) de las 28 condiciones, con cambios medios de \DeltaLogPR{} y \DeltaLogER{} nats. Entre las cabezas sin recorte, la de Poincaré es la peor calibrada. La euclídea también lo es con $d = 4$ y jerarquía alta, donde supera los 3 nats (\archivo{resultados/analisis/resumen_por_cabeza.csv}). El F1 macro da las mismas conclusiones que la exactitud (correlación de \CorrDeltaFUno{} entre ambos $\Delta$, esperable con clases balanceadas). La exactitud de superclase cambia menos: $\Delta$ medio de \DeltaSupP{} (Poincaré), \DeltaSupPR{} (Poincaré + recorte) y \DeltaSupER{} (control).
+
+\begin{table}[!htbp]
+\centering
+\caption{Análisis exploratorio, no preregistrado: diferencia de exactitud entre el control euclídeo con recorte y Poincaré con recorte, pareada por semilla y promediada sobre $\alpha \ge 0{,}75$ (IC 95\,\% bootstrap, 20 semillas). \archivo{resultados/analisis/control_vs_recorte_exploratorio.csv}. \Fuente}
+\label{tab:control}
+\small
+\input{generado/tabla_control_vs_recorte.tex}
+\end{table}
+
+Con jerarquía alta y $d \ge 8$, el recorte en el espacio euclídeo rinde entre 1,5 y 2,9 puntos \emph{más} que el mismo recorte seguido de la bola de Poincaré; solo con $d = 4$ ocurre lo contrario (Tabla~\ref{tab:control}).
+
+\subsection{Hipótesis}
+
+\begin{table}[!htbp]
+\centering
+\caption{H1: correlación de Spearman entre $\drel$ y $\Delta$ por semilla (140 pares por fila). A favor de H1: $\rho < 0$ (más jerarquía, mayor $\Delta$) y $p_{\text{Holm}} < 0{,}05$ sobre las 8 filas hiperbólicas. \archivo{resultados/analisis/h1_spearman.csv}. \Fuente}
+\label{tab:h1}
+\small
+\input{generado/tabla_h1.tex}
+\end{table}
+
+\paragraph{H1.} Según la regla, H1 tiene apoyo para Poincaré con recorte en $d \in \{8, 16, 32\}$ (\HUnoFavor{} de 8 combinaciones). Para Poincaré sin recorte la asociación es significativa \emph{en sentido contrario}: más jerarquía, peor $\Delta$. Pero el control euclídeo con recorte, que no tiene curvatura, muestra la misma asociación negativa en $d = 8$ y $16$, con $\rho$ de magnitud igual o mayor. Por lo tanto, la asociación que pide H1 existe, pero no puede atribuirse a la geometría hiperbólica: la explica el recorte.
+
+\begin{table}[!htbp]
+\centering
+\caption{H2: $\Delta$ media sobre $\alpha \ge 0{,}5$ con $d = 4$ y $d = 32$, y su diferencia pareada por semilla (IC 95\,\% bootstrap). A favor de H2 si el IC queda sobre 0. \archivo{resultados/analisis/h2_dimension.csv}. \Fuente}
+\label{tab:h2}
+\small
+\input{generado/tabla_h2.tex}
+\end{table}
+
+\paragraph{H2.} Para Poincaré con recorte, H2 se rechaza: el efecto es \emph{menor} en $d = 4$ (\,$-0{,}015$\,) que en $d = 32$ (\,$+0{,}005$\,). Para Poincaré sin recorte la regla formal se cumple (IC sobre 0), pero porque la desventaja es algo menor en $d = 4$ ($-0{,}142$ frente a $-0{,}158$), no porque haya ventaja. No se observa la ventaja en dimensión baja que informa la literatura para \emph{embeddings} de grafos \cite{nickel2017}.
+
+\begin{table}[!htbp]
+\centering
+\caption{H3: fracción de puntos de prueba con $\lVert x\rVert > 0{,}99$ en jerarquía nula y máxima, norma media, colapsos y lotes no finitos, por cabeza y $d$ (20 semillas $\times$ 7 $\alpha$). \archivo{resultados/analisis/h3_estabilidad.csv}. \Fuente}
+\label{tab:h3}
+\small
+\input{generado/tabla_h3.tex}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{res_estabilidad}
+\caption{Fracción de puntos de prueba junto al borde y norma media en la bola, por $\drel$ y $d$. \Fuente}
+\label{fig:estabilidad}
+\end{figure}
+
+\paragraph{H3.} La primera parte de la regla se cumple: sin recorte, una fracción media de \BordeP{} de los puntos de prueba queda a menos de 0,01 del borde, en todas las dimensiones y en todos los niveles de jerarquía, mientras que con recorte ningún punto supera $\tanh 1 \approx 0{,}762$ (Figura~\ref{fig:estabilidad}). La segunda parte no se cumple: hubo \HTresColapsosP{} colapso en 560 corridas de Poincaré sin recorte, ninguno con recorte, y ningún lote no finito en ninguna corrida (\HTresAcero{} con $\alpha = 0$, \HTresAuno{} con $\alpha = 1$). Veredicto: H3 \emph{no} se sostiene como fue formulada (\HTresFavor). La saturación en el borde existe, pero no depende de $\drel$ y no produce fallas numéricas gracias a \texttt{float64} y a la proyección. Se manifiesta como representaciones degeneradas, oscilación del entrenamiento y peor calibración.
+
+% CIFAR-100, matrices de confusión y tiempos: ver 07b_resultados_cifar.tex
+\input{secciones/07b_resultados_cifar.tex}

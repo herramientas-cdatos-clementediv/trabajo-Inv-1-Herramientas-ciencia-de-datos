@@ -1,0 +1,19 @@
+2026-12-09 18:49:19 | protocolo_cifar100_todo | INFO | búsqueda cifar100: 96 corridas de 30 épocas
+2026-12-09 18:57:13 | protocolo_cifar100_todo | INFO | 50/96 corridas (474 s)
+2026-12-09 19:03:58 | protocolo_cifar100_todo | INFO | 96/96 corridas (879 s)
+2026-12-09 19:03:58 | protocolo_cifar100_todo | INFO | fase busqueda terminada en 879 s
+2026-12-09 19:03:58 | protocolo_cifar100_todo | INFO | selección cifar100: 16 configuraciones en resultados\busqueda\seleccion_cifar100.csv
+2026-12-09 19:03:58 | protocolo_cifar100_todo | INFO | tasas elegidas: {0.01: 9, 0.003: 4, 0.001: 3} | épocas: mediana 15, rango 9–30
+2026-12-09 19:03:58 | protocolo_cifar100_todo | INFO | fase seleccion terminada en 0 s
+2026-12-09 19:03:58 | protocolo_cifar100_todo | INFO | evaluación cifar100: 160 corridas (10 semillas por condición)
+2026-12-09 19:08:33 | protocolo_cifar100_todo | INFO | 50/160 corridas (274 s)
+2026-12-09 19:12:10 | protocolo_cifar100_todo | INFO | 100/160 corridas (491 s)
+2026-12-09 19:18:03 | protocolo_cifar100_todo | INFO | 150/160 corridas (844 s)
+2026-12-09 19:18:35 | protocolo_cifar100_todo | INFO | 160/160 corridas (877 s)
+2026-12-09 19:18:36 | protocolo_cifar100_todo | INFO | fase evaluacion terminada en 877 s
+2026-12-09 19:18:49 | protocolo_cifar100_todo | INFO | cifar100_hog logística C=0.01: validación 0.2138 (13.3 s)
+2026-12-09 19:19:02 | protocolo_cifar100_todo | INFO | cifar100_hog logística C=0.1: validación 0.2105 (13.0 s)
+2026-12-09 19:19:26 | protocolo_cifar100_todo | INFO | cifar100_hog logística C=1.0: validación 0.1968 (23.5 s)
+2026-12-09 19:19:52 | protocolo_cifar100_todo | INFO | cifar100_hog logística C=10.0: validación 0.1890 (25.9 s)
+2026-12-09 19:19:52 | protocolo_cifar100_todo | INFO | cifar100_hog: mayoritaria y logística (C=0.01) registradas
+2026-12-09 19:19:52 | protocolo_cifar100_todo | INFO | fase baselines terminada en 76 s

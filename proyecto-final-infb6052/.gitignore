@@ -9,7 +9,8 @@ __pycache__/
 datos/procesados/**/*.npz
 datos/brutos/cifar-100-python/
 datos/brutos/cifar-100-python.tar.gz
-# temporales de LaTeX
+# temporales de LaTeX (el PDF entregado es informes/proyecto_final.pdf)
+informes/fuente_editable/proyecto_final.pdf
 informes/fuente_editable/*.aux
 informes/fuente_editable/*.log
 informes/fuente_editable/*.out

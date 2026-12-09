@@ -1,0 +1,47 @@
+% =====================================================================
+\section{Protocolo experimental, líneas base y pruebas}
+\label{sec:protocolo}
+% =====================================================================
+
+\subsection{Fases y control de fuga}
+El protocolo (\archivo{src/experimentos/protocolo.py}) se ejecuta en cuatro fases. Todas las cabezas usan las mismas particiones, la misma estandarización, el mismo extractor, el mismo tamaño de lote (128) y la misma función de métricas.
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Búsqueda (solo validación).} Para cada conjunto, $d$ y cabeza se entrena con cada tasa $\in \{10^{-3}, 3\cdot10^{-3}, 10^{-2}\}$ y 2 semillas de búsqueda (100 y 101) durante el máximo de épocas (40 en los sintéticos, 30 en CIFAR-100), registrando la exactitud y la pérdida de validación en cada época. Son \NBusqueda{} corridas.
+\item \textbf{Selección.} Se elige el par (tasa, épocas) con mayor exactitud media de validación entre las 2 semillas; los empates se resuelven por menor pérdida logarítmica de validación y luego por menos épocas. Resultado: \NConfigSint{} configuraciones para los sintéticos (\archivo{resultados/busqueda/seleccion_sintetico.csv}) y 16 para CIFAR-100.
+\item \textbf{Evaluación (prueba, una vez).} Con la configuración fijada se entrena desde cero con 20 semillas (0--19) en los sintéticos y 10 (0--9) en CIFAR-100, y la partición de prueba se evalúa una sola vez por corrida. La semilla fija la inicialización y el orden de los lotes; los datos y la partición son los mismos para todas las semillas. Son \NEvalSint{} corridas sintéticas y \NEvalCifar{} en CIFAR-100. La misma semilla en dos cabezas da la misma inicialización del extractor, por lo que $\Delta$ es pareada.
+\item \textbf{Líneas base.} (i) Clase mayoritaria de entrenamiento; (ii) regresión logística multinomial de scikit-learn \cite{sklearndoc} sobre las mismas entradas estandarizadas, con $C \in \{0{,}01; 0{,}1; 1; 10\}$ elegido en validación. La comparación central es (iii) la cabeza euclídea con el mismo extractor y número de parámetros.
+\end{enumerate}
+\textbf{Controles de fuga y de sesgo.} La estandarización y el EDA usan solo entrenamiento. La prueba no interviene en ninguna elección: la selección lee solo la tabla \texttt{historial} de la fase de búsqueda. Todas las cabezas reciben la misma grilla y el mismo presupuesto. El control con recorte euclídeo separa normalización de curvatura. Las reglas de decisión se fijaron antes de evaluar. La disjunción de las particiones se comprueba por IDs.
+
+\subsection{Métricas}
+Para $K$ clases y una matriz de confusión $M$ (filas: clase real), la \textbf{exactitud} es $\sum_k M_{kk}/\sum_{jk} M_{jk}$, adimensional y con total no nulo garantizado. Para cada clase $k$, tratada como positiva frente al resto, $P_k = M_{kk}/\sum_j M_{jk}$, $R_k = M_{kk}/\sum_j M_{kj}$ y $F1_k = 2P_kR_k/(P_k+R_k)$. Si una clase no recibe predicciones, $P_k = 0$, y si $P_k + R_k = 0$, $F1_k = 0$: así se tratan los denominadores nulos, que penalizan en lugar de omitir la clase. El \textbf{F1 macro} es el promedio sin ponderar sobre las clases; como todas las clases están balanceadas, coincide en interpretación con la exactitud y no se repondera. La \textbf{exactitud de superclase} cuenta como acierto predecir cualquier clase de la superclase correcta. La \textbf{pérdida logarítmica} es la entropía cruzada media en prueba, con probabilidades acotadas a $[10^{-15}, 1]$; mide la calibración. Por estabilidad se registran la norma de los puntos en la bola, la fracción con $\lVert x\rVert > 0{,}99$ y los lotes no finitos. Por costo se registran, por separado, el tiempo de entrenamiento (solo las actualizaciones), el de inferencia en prueba y el de procesamiento del ETL (\archivo{src/comun/metricas.py}).
+
+\subsection{Análisis estadístico (preregistrado)}
+Para cada condición (conjunto, $d$) y cabeza comparada, $\Delta(s)$ es la exactitud de la cabeza menos la de la euclídea con la misma semilla $s$. Se informan la media de $\Delta$, su IC 95\,\% bootstrap percentil \cite{efron1993} (10\,000 remuestreos de semillas, semilla 7) y la prueba de rangos con signo de Wilcoxon bilateral \cite{wilcoxon1945}. La corrección de Holm \cite{holm1979} se aplica por familia: 84 contrastes en los sintéticos (7 $\alpha$ $\times$ 4 $d$ $\times$ 3 cabezas) y 12 en CIFAR-100. Reglas de decisión:
+\begin{itemize}[leftmargin=*]
+\item \textbf{H1}: Spearman entre $\drel$ de centroides y $\Delta$ por semilla ($7 \times 20 = 140$ pares) para cada $d$ y cabeza hiperbólica; a favor si $\rho < 0$ y $p_{\text{Holm}} < 0{,}05$ sobre las 8 combinaciones. El control se informa con el mismo cálculo.
+\item \textbf{H2}: por semilla, media de $\Delta$ sobre $\alpha \ge 0{,}5$ con $d = 4$ menos la de $d = 32$; a favor si su IC 95\,\% bootstrap queda sobre 0.
+\item \textbf{H3}: a favor si la cabeza de Poincaré sin recorte supera a la con recorte en fracción de puntos junto al borde en todas las $d$ \emph{y} tiene más colapsos o lotes no finitos con $\alpha = 0$ que con $\alpha = 1$. Colapso: exactitud de validación final menor que la mitad de la mediana de su condición.
+\end{itemize}
+
+\subsection{Pruebas del software}
+\label{sec:pruebas}
+
+\begin{table}[!htbp]
+\centering
+\caption{Pruebas automáticas (\texttt{python -m unittest discover -s tests -t .}: 24 pruebas, todas aprobadas en la versión entregada; salida en \carpeta{evidencias/logs}). \Fuente}
+\label{tab:pruebas}
+\scriptsize
+\begin{tabularx}{\linewidth}{L{0.27\linewidth}YY}
+\toprule
+Archivo & Casos normales & Casos de error o de borde \\
+\midrule
+\archivo{tests/test_poincare.py} & Propiedades algebraicas de la Tabla~\ref{tab:propiedades}; factor conforme creciente & $\exp_0$ de vectores de norma 0, $10^{-20}$ y $10^{6}$ no sale de la bola; $\log_0$ finito en norma 1; recorte \\
+\archivo{tests/test_gradientes.py} & Diferencias finitas de todos los parámetros de las 4 cabezas, con norma de $v$ pequeña y con recorte activo; igual número de parámetros & Proyección al borde activa; firma del redondeo: el error crece al achicar $h$ \\
+\archivo{tests/test_etl.py} & $\drel = 0$ en un ultramétrico; $\drel > 0$ en una malla; monotonía en $\alpha$; etiquetas iguales en todo $\alpha$; partición estratificada y disjunta & Puntos idénticos (diámetro 0) $\to$ error; validación rechaza no finitos, particiones solapadas e IDs duplicados \\
+\archivo{tests/test_metricas_y_registro.py} & Exactitud y F1 calculados a mano; Holm; SQLite: insertar, consultar y reemplazar por clave natural & Clase sin predicciones (F1 = 0); conjunto vacío; exactitud 1,2, norma 1,0 y conjunto inexistente rechazados \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Las propiedades de la geometría (Tabla~\ref{tab:propiedades}) se cumplen todas, y los errores de las derivadas están en la Tabla~\ref{tab:gradientes} (ambas en el Anexo~\ref{sec:anexo-complementos}). Con $h = 10^{-4}$ el error queda bajo $3\cdot10^{-6}$ en todos los casos. Con $h = 10^{-6}$, la tolerancia de las pruebas ($10^{-6}$) se cumple en las escalas 0,3 y 3 de todas las cabezas, salvo una: la de Poincaré sin recorte con escala 3 o 40. Allí $\max\lVert x\rVert$ llega a $1 - 10^{-5}$ y el error \emph{aumenta} al achicar $h$ ($10^{-4} \to 10^{-8}$), que es la firma del redondeo y no de una derivada equivocada (Sección~\ref{sec:marco}). Ese régimen se prueba con $h = 10^{-4}$ y tolerancia $10^{-5}$. Es también el régimen en que, como se verá, opera en la práctica esa cabeza.

@@ -1,0 +1,26 @@
+% =====================================================================
+\section{Contexto, problema y objetivos}
+\label{sec:problema}
+% =====================================================================
+
+\paragraph{Necesidad.} Quien diseña un clasificador neuronal casi siempre supone, sin discutirlo, que la representación interna vive en $\R^d$. Cuando las clases forman una jerarquía (clases agrupadas en superclases), el espacio euclídeo la deforma: en un árbol el número de nodos crece exponencialmente con la profundidad y el volumen euclídeo, solo polinomialmente. El espacio hiperbólico, en cambio, aloja árboles con distorsión arbitrariamente pequeña \cite{sarkar2011}, y sobre la bola de Poincaré se han definido capas de redes neuronales \cite{ganea2018,shimizu2021}. La literatura informa ventajas en datos jerárquicos y desventajas en datos planos \cite{nickel2017,guo2022}, pero mide la jerarquía después de elegir los datos \cite{chami2019,khrulkov2020}: la jerarquía queda confundida con el tamaño, el número de clases y la dificultad de cada conjunto.
+
+\paragraph{Usuario, decisión y beneficiarios.} El usuario es quien diseña un modelo de clasificación. La decisión que se apoya es \emph{usar o no una cabeza de clasificación hiperbólica} a partir de una medición previa de los datos ($\drel$) y de la dimensión disponible, sabiendo que esa cabeza agrega complejidad y riesgo numérico. Un error tiene dos caras: adoptarla cuando no aporta (costo e inestabilidad sin beneficio) o descartarla cuando sí aporta. La población del estudio son conjuntos de clasificación con etiquetas jerárquicas, representados por siete conjuntos sintéticos con jerarquía controlada y por CIFAR-100 con características HOG.
+
+\paragraph{Pregunta.} ¿Cómo cambia la diferencia de exactitud en prueba entre una cabeza de clasificación en la bola de Poincaré y una cabeza euclídea \emph{con el mismo número de parámetros}, sobre el mismo extractor, cuando se controla el grado de jerarquía de los datos ($\drel$) y la dimensión $d$ de la representación? Es una pregunta de asociación bajo un diseño controlado: en los sintéticos se manipula la geometría manteniendo fijas las etiquetas y el ruido, pero los resultados no se generalizan fuera de los conjuntos, extractor y presupuesto usados.
+
+\paragraph{Objetivo general.} Medir, con un protocolo pareado y reproducible, cómo el grado de jerarquía y la dimensión afectan la diferencia de desempeño y de estabilidad numérica entre cabezas de Poincaré y euclídeas de igual número de parámetros.
+
+\paragraph{Objetivos específicos} (sin cambios de redacción respecto del anteproyecto; el criterio de logro de cada uno está en la Tabla~\ref{tab:continuidad}):
+\begin{enumerate}[label=\textbf{OE\arabic*.}, leftmargin=*]
+\item Implementar desde cero en NumPy la cabeza de Poincaré ($\exp_0$, recorte opcional y regresión logística multinomial de HNN++) y verificarla con pruebas de propiedades y diferencias finitas.
+\item Construir un generador con jerarquía ajustable y un ETL que lo caracterice, con $\drel$ monótono verificado por una prueba automática y manifiesto de particiones.
+\item Comparar las cabezas en los sintéticos con protocolo común: al menos 10 semillas por condición, diferencia pareada con intervalo de confianza y prueba estadística declarada.
+\item Contrastar el patrón en CIFAR-100 y entregar un registro SQLite consultable de todas las corridas con reporte reproducible.
+\end{enumerate}
+
+\paragraph{Hipótesis.} Con $\Delta$ = exactitud de la cabeza $-$ exactitud de la euclídea, pareada por semilla: \textbf{H1}, $\Delta$ aumenta al disminuir $\drel$ (más jerarquía); \textbf{H2}, el efecto es mayor en dimensiones bajas; \textbf{H3}, sin recorte y con $\drel$ alto, la cabeza de Poincaré es más inestable (normas junto al borde, colapsos, lotes no finitos). Las reglas de decisión de cada hipótesis se fijaron por escrito antes de evaluar (Sección~\ref{sec:protocolo}).
+
+\paragraph{Criterios de éxito} (del anteproyecto, no se modificaron): (a) pasan las pruebas de OE1; (b) el generador produce $\drel$ monótono; (c) todas las condiciones se ejecutan con el protocolo y quedan registradas; (d) cada hipótesis recibe una conclusión con su incertidumbre, sea a favor o en contra. No se fija una exactitud objetivo: el resultado esperado es una medición, cualquiera sea su signo.
+
+\paragraph{Requisitos y restricciones.} Un integrante; un computador personal con CPU (sin GPU); el stack del curso (Python, NumPy, SciPy, pandas, Matplotlib, scikit-image, scikit-learn, Jupyter, SQLite); sin servicios pagados; datos de procedencia autorizada; todo reproducible con un comando. Alcance: clasificación de imágenes pequeñas con un extractor MLP; no se entrenan redes convolucionales ni se despliega un servicio.

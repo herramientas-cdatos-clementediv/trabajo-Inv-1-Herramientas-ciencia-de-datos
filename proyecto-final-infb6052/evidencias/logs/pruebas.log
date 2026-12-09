@@ -1,0 +1,30 @@
+# 2026-12-09 19:34:22 | python -m unittest discover -s tests -t . -v
+test_cuadricula_plana_tiene_delta_positivo (tests.test_etl.TestDelta.test_cuadricula_plana_tiene_delta_positivo) ... ok
+test_puntos_iguales_es_error (tests.test_etl.TestDelta.test_puntos_iguales_es_error) ... ok
+test_ultrametrico_tiene_delta_cero (tests.test_etl.TestDelta.test_ultrametrico_tiene_delta_cero) ... ok
+test_centroides (tests.test_etl.TestGenerador.test_centroides) ... ok
+test_delta_rel_no_creciente_con_alpha (tests.test_etl.TestGenerador.test_delta_rel_no_creciente_con_alpha) ... ok
+test_etiquetas_y_superclase_no_dependen_de_alpha (tests.test_etl.TestGenerador.test_etiquetas_y_superclase_no_dependen_de_alpha) ... ok
+test_particion_estratificada_y_disjunta (tests.test_etl.TestGenerador.test_particion_estratificada_y_disjunta) ... ok
+test_validacion_detecta_errores (tests.test_etl.TestGenerador.test_validacion_detecta_errores) ... ok
+test_error_en_el_borde_es_de_redondeo (tests.test_gradientes.TestGradientes.test_error_en_el_borde_es_de_redondeo) ... ok
+test_igual_numero_de_parametros (tests.test_gradientes.TestGradientes.test_igual_numero_de_parametros) ... ok
+test_proyeccion_al_borde (tests.test_gradientes.TestGradientes.test_proyeccion_al_borde) ... ok
+test_todas_las_cabezas_y_regimenes (tests.test_gradientes.TestGradientes.test_todas_las_cabezas_y_regimenes) ... ok
+test_caso_a_mano (tests.test_metricas_y_registro.TestMetricas.test_caso_a_mano) ... ok
+test_clase_sin_predicciones_tiene_f1_cero (tests.test_metricas_y_registro.TestMetricas.test_clase_sin_predicciones_tiene_f1_cero) ... ok
+test_conjunto_vacio_es_error (tests.test_metricas_y_registro.TestMetricas.test_conjunto_vacio_es_error) ... ok
+test_holm (tests.test_metricas_y_registro.TestMetricas.test_holm) ... ok
+test_superclase_y_perdida (tests.test_metricas_y_registro.TestMetricas.test_superclase_y_perdida) ... ok
+test_insertar_consultar_y_reemplazar (tests.test_metricas_y_registro.TestRegistro.test_insertar_consultar_y_reemplazar) ... ok
+test_reglas_de_validacion (tests.test_metricas_y_registro.TestRegistro.test_reglas_de_validacion) ... ok
+test_exp0_nunca_sale_de_la_bola (tests.test_poincare.TestPropiedades.test_exp0_nunca_sale_de_la_bola) ... ok
+test_factor_conforme_crece_hacia_el_borde (tests.test_poincare.TestPropiedades.test_factor_conforme_crece_hacia_el_borde) ... ok
+test_log0_finito_en_el_borde (tests.test_poincare.TestPropiedades.test_log0_finito_en_el_borde) ... ok
+test_propiedades_algebraicas (tests.test_poincare.TestPropiedades.test_propiedades_algebraicas) ... ok
+test_recorte (tests.test_poincare.TestPropiedades.test_recorte) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.676s
+
+OK

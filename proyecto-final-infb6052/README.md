@@ -37,6 +37,16 @@ Continúa el anteproyecto de la Primera Prueba ([`../primera-prueba-infb6052/inf
    corrección de Holm, Spearman para H1, bootstrap de la diferencia entre $d=4$ y $d=32$ para H2, y normas,
    colapsos y lotes no finitos para H3.
 
+## Resultado principal
+
+Con un presupuesto de búsqueda igual para todas las cabezas, la de Poincaré **sin** recorte pierde en las 28
+condiciones sintéticas (entre 4 y 18 puntos de exactitud) porque casi todos sus puntos quedan pegados al borde
+de la bola. **Con** recorte gana a lo más 1,3 puntos, solo con jerarquía alta y $d \ge 16$, y el control euclídeo
+con el mismo recorte reproduce y supera esa ganancia (hasta 4,3 puntos). En CIFAR-100 (HOG) se repite el patrón:
+la mejor cabeza es el control (0,223 de exactitud con 100 clases, frente a 0,211 de una regresión logística).
+En estos datos, la ventaja viene de normalizar la representación y no de la curvatura: antes de adoptar una
+cabeza hiperbólica conviene probar el control euclídeo. Detalle e incertidumbre en el informe (secciones 7 y 8).
+
 ## Arquitectura
 
 ```
@@ -75,8 +85,8 @@ python -m pip install -r requirements.txt && python -m pip check
 ## Reproducir
 
 ```bash
-python ejecutar_todo.py               # flujo completo: ~1,5 h en un portátil de 12 hilos lógicos (la mitad es CIFAR-100)
-python ejecutar_todo.py --sin-cifar   # solo sintéticos (~15 min)
+python ejecutar_todo.py               # flujo completo: ~1 h en un equipo de 12 hilos lógicos (la mitad es CIFAR-100)
+python ejecutar_todo.py --sin-cifar   # solo sintéticos (~20 min)
 python ejecutar_todo.py --rapido      # pruebas + demostración reducida (< 1 min)
 ```
 
@@ -93,7 +103,7 @@ python -m src.experimentos.protocolo --conjunto cifar100  --fase todo
 python -m src.analisis.estadistica                          # contrastes, H1, H2, H3
 python -m src.analisis.figuras && python -m src.integracion.diagrama
 python -m src.informe.macros                                # cifras y tablas del informe
-cd informes/fuente_editable && latexmk -xelatex proyecto_final.tex
+cd informes/fuente_editable && xelatex proyecto_final.tex && xelatex proyecto_final.tex   # o: pwsh -File compilar.ps1
 ```
 
 Los datos procesados no se versionan: se regeneran con los comandos anteriores, y los SHA-256 de

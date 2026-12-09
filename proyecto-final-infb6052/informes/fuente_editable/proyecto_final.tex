@@ -1,0 +1,88 @@
+\documentclass[11pt,a4paper]{article}
+\input{preambulo.tex}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+{\large UNIVERSIDAD TECNOLÓGICA METROPOLITANA\par}
+\vspace{0.2cm}
+{Ingeniería Civil en Ciencia de Datos\par}
+{INFB6052 -- Herramientas para Ciencia de Datos\par}
+\vspace{2.6cm}
+{\Large Informe técnico final del proyecto\par}
+\vspace{0.6cm}
+{\LARGE\bfseries ¿Cuándo conviene una capa de clasificación hiperbólica?\par}
+\vspace{0.4cm}
+{\large Comparación controlada de cabezas euclídeas y de Poincaré según el grado de jerarquía de los datos y la dimensión de la representación\par}
+\vfill
+\begin{tabular}{rl}
+\textbf{Integrante:} & Clemente Uribe Ortiz (trabajo individual) \\
+\textbf{Profesor:} & Dr. Ing. Michael Miranda Sandoval \\
+\textbf{Repositorio:} & \href{\Repo/tree/main/\Carpeta}{\parbox[t]{9.5cm}{\raggedright\small\ttfamily github.com/herramientas-cdatos-clementediv/\newline trabajo-Inv-1-Herramientas-ciencia-de-datos/\newline tree/main/\Carpeta}} \\
+\textbf{Versión evaluada:} & etiqueta Git \texttt{\Etiqueta} \\
+\textbf{Entrega:} & martes 15 de diciembre de 2026 \\
+\end{tabular}
+\vspace{1.2cm}
+
+{Santiago, diciembre de 2026\par}
+\end{titlepage}
+
+\section*{Resumen}
+\input{secciones/00_resumen.tex}
+
+\tableofcontents
+\clearpage
+
+\input{secciones/01_introduccion.tex}
+\input{secciones/02_continuidad.tex}
+\input{secciones/03_marco.tex}
+\input{secciones/04_datos.tex}
+\input{secciones/05_arquitectura.tex}
+\input{secciones/06_protocolo.tex}
+\input{secciones/07_resultados.tex}
+\input{secciones/08_discusion.tex}
+\input{secciones/09_reproduccion.tex}
+
+\begin{thebibliography}{99}
+\small
+\bibitem{chami2019} I. Chami, R. Ying, C. Ré y J. Leskovec, \enquote{Hyperbolic graph convolutional neural networks}, en \emph{NeurIPS}, vol.~32, 2019. arXiv:1910.12933.
+\bibitem{ganea2018} O.-E. Ganea, G. Bécigneul y T. Hofmann, \enquote{Hyperbolic neural networks}, en \emph{NeurIPS}, vol.~31, 2018. arXiv:1805.09112.
+\bibitem{gromov1987} M. Gromov, \enquote{Hyperbolic groups}, en \emph{Essays in Group Theory}, MSRI Publ. vol.~8, pp.~75--263. Springer, 1987. doi:10.1007/978-1-4613-9586-7\_3.
+\bibitem{guo2022} Y. Guo, X. Wang, Y. Chen y S. X. Yu, \enquote{Clipped hyperbolic classifiers are super-hyperbolic classifiers}, en \emph{CVPR}, pp.~11--20, 2022. arXiv:2107.11472.
+\bibitem{khrulkov2020} V. Khrulkov, L. Mirvakhabova, E. Ustinova, I. Oseledets y V. Lempitsky, \enquote{Hyperbolic image embeddings}, en \emph{CVPR}, pp.~6418--6428, 2020. doi:10.1109/CVPR42600.2020.00645.
+\bibitem{mishne2023} G. Mishne, Z. Wan, Y. Wang y S. Yang, \enquote{The numerical stability of hyperbolic representation learning}, en \emph{ICML}, PMLR vol.~202, pp.~24925--24949, 2023.
+\bibitem{nickel2017} M. Nickel y D. Kiela, \enquote{Poincaré embeddings for learning hierarchical representations}, en \emph{NeurIPS}, vol.~30, 2017. arXiv:1705.08039.
+\bibitem{sarkar2011} R. Sarkar, \enquote{Low distortion Delaunay embedding of trees in hyperbolic plane}, en \emph{Graph Drawing}, LNCS vol.~7034, pp.~355--366. Springer, 2011. doi:10.1007/978-3-642-25878-7\_34.
+\bibitem{shimizu2021} R. Shimizu, Y. Mukuta y T. Harada, \enquote{Hyperbolic neural networks++}, en \emph{ICLR}, 2021. arXiv:2006.08210.
+\bibitem{kingma2015} D. P. Kingma y J. Ba, \enquote{Adam: A method for stochastic optimization}, en \emph{ICLR}, 2015. arXiv:1412.6980.
+\bibitem{he2015} K. He, X. Zhang, S. Ren y J. Sun, \enquote{Delving deep into rectifiers}, en \emph{ICCV}, pp.~1026--1034, 2015. arXiv:1502.01852.
+\bibitem{holm1979} S. Holm, \enquote{A simple sequentially rejective multiple test procedure}, \emph{Scandinavian Journal of Statistics}, vol.~6, n.º~2, pp.~65--70, 1979.
+\bibitem{wilcoxon1945} F. Wilcoxon, \enquote{Individual comparisons by ranking methods}, \emph{Biometrics Bulletin}, vol.~1, n.º~6, pp.~80--83, 1945.
+\bibitem{efron1993} B. Efron y R. J. Tibshirani, \emph{An Introduction to the Bootstrap}. Chapman \& Hall, 1993.
+\bibitem{krizhevsky2009} A. Krizhevsky, \enquote{Learning multiple layers of features from tiny images}, reporte técnico, Universidad de Toronto, 2009.
+\bibitem{cifarweb} A. Krizhevsky, \emph{The CIFAR-10 and CIFAR-100 datasets}. \url{https://www.cs.toronto.edu/~kriz/cifar.html}. Consultado el 2026-12-09.
+\bibitem{tinyimages} A. Torralba, R. Fergus y W. T. Freeman, comunicado sobre el retiro de \emph{80 Million Tiny Images}, MIT CSAIL, 29 de junio de 2020. \url{https://groups.csail.mit.edu/vision/TinyImages/}.
+\bibitem{hog} N. Dalal y B. Triggs, \enquote{Histograms of oriented gradients for human detection}, en \emph{CVPR}, vol.~1, pp.~886--893, 2005. doi:10.1109/CVPR.2005.177.
+\bibitem{skimage} scikit-image 0.26, \emph{skimage.feature.hog}. \url{https://scikit-image.org/docs/stable/api/skimage.feature.html}.
+\bibitem{numpydoc} NumPy 2.5, documentación. \url{https://numpy.org/doc/}.
+\bibitem{sklearndoc} scikit-learn 1.10, \emph{LogisticRegression}. \url{https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html}. Consultado el 2026-12-09.
+\bibitem{pythondoc} Python Software Foundation, documentación de Python 3.12 (\texttt{sqlite3}, \texttt{concurrent.futures}). \url{https://docs.python.org/3/}.
+\bibitem{geoopt} geoopt: \emph{Riemannian adaptive optimization methods with pytorch optim}. \url{https://github.com/geoopt/geoopt}. Consultado el 2026-12-09.
+\bibitem{numpylic} NumPy, \emph{NumPy license}. \url{https://numpy.org/doc/stable/license.html}. Consultado el 2026-12-09.
+\bibitem{sqlitelic} SQLite, \emph{SQLite Copyright}. \url{https://www.sqlite.org/copyright.html}. Consultado el 2026-12-09.
+\bibitem{adf} Microsoft, \emph{What is Azure Data Factory?} \url{https://learn.microsoft.com/en-us/azure/data-factory/introduction}. Consultado el 2026-12-02.
+\bibitem{adfprecio} Microsoft, \emph{Data Pipeline Pricing and FAQ -- Data Factory}. \url{https://azure.microsoft.com/en-us/pricing/details/data-factory/data-pipeline/}. Consultado el 2026-12-09.
+\bibitem{azuresql} Microsoft, \emph{What is Azure SQL Database?} \url{https://learn.microsoft.com/en-us/azure/azure-sql/database/sql-database-paas-overview}. Consultado el 2026-12-02.
+\bibitem{azuresqlprecio} Microsoft, \emph{Pricing -- Azure SQL Database Single Database}. \url{https://azure.microsoft.com/en-us/pricing/details/azure-sql-database/single/}. Consultado el 2026-12-09.
+\bibitem{azureml} Microsoft, \emph{What is Azure Machine Learning?} \url{https://learn.microsoft.com/en-us/azure/machine-learning/overview-what-is-azure-machine-learning}. Consultado el 2026-12-09.
+\bibitem{azuremlprecio} Microsoft, \emph{Pricing -- Azure Machine Learning}. \url{https://azure.microsoft.com/en-us/pricing/details/machine-learning/}. Consultado el 2026-12-09.
+\bibitem{powerbi} Microsoft, \emph{What is Power BI?} \url{https://learn.microsoft.com/en-us/power-bi/fundamentals/power-bi-overview}. Consultado el 2026-12-02.
+\bibitem{powerbiprecio} Microsoft, \emph{Power BI: Pricing Plan}. \url{https://www.microsoft.com/en-us/power-platform/products/power-bi/pricing}. Consultado el 2026-12-09.
+\end{thebibliography}
+
+\appendix
+\input{secciones/10_anexos.tex}
+\input{secciones/11_complementos.tex}
+
+\end{document}

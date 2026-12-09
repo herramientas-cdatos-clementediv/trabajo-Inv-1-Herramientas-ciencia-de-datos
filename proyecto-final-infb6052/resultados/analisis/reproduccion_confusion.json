@@ -1,0 +1,38 @@
+[
+  {
+    "conjunto": "sintetico_a1.000",
+    "cabeza": "euclidea",
+    "d": 4,
+    "semilla": 0,
+    "tasa": 0.01,
+    "epocas": 26,
+    "exactitud_registrada": 0.5864197530864198,
+    "exactitud_reentrenada": 0.5864197530864198,
+    "coincide": true,
+    "errores_dentro_de_la_superclase": 0.826865671641791
+  },
+  {
+    "conjunto": "sintetico_a1.000",
+    "cabeza": "poincare_recorte",
+    "d": 4,
+    "semilla": 0,
+    "tasa": 0.01,
+    "epocas": 25,
+    "exactitud_registrada": 0.5635802469135802,
+    "exactitud_reentrenada": 0.5635802469135802,
+    "coincide": true,
+    "errores_dentro_de_la_superclase": 0.7977369165487977
+  },
+  {
+    "conjunto": "cifar100_hog",
+    "cabeza": "euclidea_recorte",
+    "d": 32,
+    "semilla": 0,
+    "tasa": 0.01,
+    "epocas": 12,
+    "exactitud_registrada": 0.2217,
+    "exactitud_reentrenada": 0.2217,
+    "coincide": true,
+    "exactitud_superclase": 0.3323
+  }
+]

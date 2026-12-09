@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 
 from src.comun import metricas as M
 from src.comun.base import RAIZ, RESULTADOS, cargar_config, guardar_json, leer_json, registro
-from src.comun.estilo import GRIS, NOMBRE, TINTA, aplicar_estilo, guardar
+from src.comun.estilo import GRIS, NOMBRE, TINTA, aplicar_estilo, dec, guardar
 from src.experimentos.entrenamiento import cargar_conjunto, entrenar, predecir
 from src.integracion import registro_sqlite as R
 
@@ -31,7 +31,7 @@ def reentrenar(conj, ruta, cabeza, d, semilla, oculta, lote):
 
 
 def sintetico(cfg, log):
-    filas, fig = [], plt.figure(figsize=(11.5, 5.0))
+    filas, fig = [], plt.figure(figsize=(11.5, 5.4), layout="constrained")
     ejes = fig.subplots(1, 2)
     for ax, cab in zip(ejes, ["euclidea", "poincare_recorte"]):
         datos, pred, info = reentrenar("sintetico_a1.000", RAIZ / "datos/procesados/sintetico/alpha_1.000.npz", cab, 4, 0,
@@ -44,11 +44,11 @@ def sintetico(cfg, log):
         sup = datos["superclase"]
         dentro = np.mean(sup[pred[pred != datos["yte"]]] == sup[datos["yte"][pred != datos["yte"]]])
         info["errores_dentro_de_la_superclase"] = float(dentro)
-        ax.set_title(f"{NOMBRE[cab]} · exactitud {info['exactitud_reentrenada']:.3f}\n"
+        ax.set_title(f"{NOMBRE[cab]} · exactitud {dec(info['exactitud_reentrenada'])}\n"
                      f"{dentro * 100:.0f} % de los errores caen en la misma superclase", fontsize=9.5, color=TINTA)
         ax.set_xlabel("clase predicha"); ax.set_ylabel("clase real"); ax.grid(False)
         filas.append(info)
-    fig.colorbar(im, ax=ejes, fraction=0.025, pad=0.02, label="fracción de la fila")
+    fig.colorbar(im, ax=ejes.tolist(), shrink=0.85, label="fracción de la fila")
     fig.suptitle("α = 1 (árbol), d = 4, semilla 0: matriz de confusión normalizada por fila (prueba, 1 620 imágenes)",
                  fontsize=10, color=TINTA, x=0.02, ha="left")
     guardar(fig, "res_confusion_sintetico")
@@ -72,7 +72,7 @@ def cifar(cfg, log):
     ys, ps = sup[datos["yte"]], sup[pred]
     mc = M.matriz_confusion(ys, ps, 20)
     norm = mc / mc.sum(1, keepdims=True)
-    fig, ax = plt.subplots(figsize=(7.6, 6.4))
+    fig, ax = plt.subplots(figsize=(7.6, 6.6), layout="constrained")
     im = ax.imshow(norm, cmap="Blues", vmin=0, vmax=max(0.5, norm.max()))
     nombres = [n.replace("_", " ") for n in meta["nombres_superclases"]]
     ax.set_xticks(range(20), nombres, rotation=70, ha="right", fontsize=6.5)
@@ -81,7 +81,7 @@ def cifar(cfg, log):
     fig.colorbar(im, ax=ax, fraction=0.046, pad=0.03, label="fracción de la fila")
     info["exactitud_superclase"] = M.exactitud(ys, ps)
     ax.set_title(f"CIFAR-100 HOG · {NOMBRE[mejor.cabeza]}, d = {int(mejor.d)}, semilla 0\n"
-                 f"exactitud fina {info['exactitud_reentrenada']:.3f}; de superclase {info['exactitud_superclase']:.3f}",
+                 f"exactitud fina {dec(info['exactitud_reentrenada'])}; de superclase {dec(info['exactitud_superclase'])}",
                  fontsize=9.5, color=TINTA, loc="left")
     guardar(fig, "res_confusion_cifar100")
     return [info]

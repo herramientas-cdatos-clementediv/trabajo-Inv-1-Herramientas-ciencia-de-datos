@@ -138,6 +138,37 @@ def h3(ev):
     return T, veredicto
 
 
+def oscilacion():
+    """Exploratorio (no preregistrado): variabilidad de la exactitud de validación entre épocas consecutivas en la
+    fase de búsqueda, últimas 10 épocas de las corridas de 40 (sintéticos) o 30 (CIFAR-100) épocas."""
+    h = R.consultar("""SELECT j.tipo, c.cabeza, c.d, c.tasa, c.id, h.epoca, h.val_exactitud
+                       FROM historial h JOIN corridas c ON c.id = h.corrida_id JOIN conjuntos j ON j.conjunto = c.conjunto
+                       WHERE c.fase = 'busqueda'""")
+    if h.empty:
+        return pd.DataFrame()
+    h = h.sort_values(["id", "epoca"])
+    h["salto"] = h.groupby("id").val_exactitud.diff().abs()
+    tope = h.groupby("id").epoca.transform("max")
+    u = h[h.epoca > tope - 10]
+    return (u.groupby(["tipo", "cabeza", "tasa"]).salto.agg(salto_medio="mean", salto_p90=lambda x: x.quantile(0.9))
+            .reset_index())
+
+
+def control_vs_recorte(D, cfg):
+    """Exploratorio (no preregistrado): exactitud de euclidea_recorte menos poincare_recorte, pareada por semilla,
+    promediada sobre alfa >= 0,75 (jerarquía alta) para cada d; IC 95 % bootstrap."""
+    e = cfg["evaluacion"]
+    S = D[(D.tipo == "sintetico") & (D.alpha >= 0.75)]
+    p = S.pivot_table(index=["d", "semilla", "alpha"], columns="cabeza", values="delta_exactitud").reset_index()
+    p["dif"] = p["euclidea_recorte"] - p["poincare_recorte"]
+    filas = []
+    for d, g in p.groupby("d"):
+        x = g.groupby("semilla").dif.mean().values
+        lo, hi = ic_bootstrap(x, e["bootstrap_remuestreos"], e["semilla_bootstrap"])
+        filas.append(dict(d=d, n=len(x), diferencia=float(x.mean()), ic_inf=lo, ic_sup=hi))
+    return pd.DataFrame(filas)
+
+
 def resumen_por_cabeza(ev):
     return (ev.groupby(["tipo", "conjunto", "alpha", "delta_rel", "d", "cabeza"], dropna=False)
             .agg(exactitud=("prueba_exactitud", "mean"), exactitud_de=("prueba_exactitud", "std"),
@@ -165,12 +196,16 @@ def ejecutar():
         H1 = h1(D, cfg); H1.to_csv(SALIDA / "h1_spearman.csv", index=False)
         H2 = h2(D, cfg); H2.to_csv(SALIDA / "h2_dimension.csv", index=False)
         T3, v3 = h3(ev); T3.to_csv(SALIDA / "h3_estabilidad.csv", index=False)
-        out.update(h1=H1.to_dict("records"), h2=H2.to_dict("records"), h3=v3)
+        CV = control_vs_recorte(D, cfg); CV.to_csv(SALIDA / "control_vs_recorte_exploratorio.csv", index=False)
+        out.update(h1=H1.to_dict("records"), h2=H2.to_dict("records"), h3=v3,
+                   control_vs_recorte_exploratorio=CV.to_dict("records"),
+                   correlacion_delta_exactitud_f1=float(np.corrcoef(D.delta_exactitud, D.delta_f1_macro)[0, 1]))
         log.info("H1:\n" + H1.to_string(index=False))
         log.info("H2:\n" + H2.to_string(index=False))
         log.info(f"H3: {v3}")
     else:
         T3, _ = h3(ev); T3.to_csv(SALIDA / "h3_estabilidad.csv", index=False)
+    O = oscilacion(); O.to_csv(SALIDA / "oscilacion_exploratoria.csv", index=False)
     guardar_json(out, SALIDA / "resumen.json")
     log.info("contrastes:\n" + C[["tipo", "alpha", "d", "cabeza", "delta_media", "ic_inf", "ic_sup", "p_holm",
                                    "delta_log_media"]].round(4).to_string(index=False))

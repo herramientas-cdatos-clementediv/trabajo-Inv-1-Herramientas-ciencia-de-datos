@@ -1,0 +1,5 @@
+2026-12-09 18:32:38 | etl_cifar100 | INFO | descargando https://www.cs.toronto.edu/~kriz/cifar-100-python.tar.gz
+2026-12-09 18:36:00 | etl_cifar100 | INFO | archivo verificado: MD5 oficial OK, SHA-256 85cd44d02ba64377…, 169.0 MB
+2026-12-09 18:36:08 | etl_cifar100 | INFO | validación OK: 50 000 + 10 000 imágenes, 100 clases, 20 superclases de 5 clases; {'duplicados_exactos_test_en_train': 10, 'duplicados_exactos_dentro_de_train': 14}
+2026-12-09 18:36:45 | etl_cifar100 | INFO | HOG: 324 características por imagen en 37 s
+2026-12-09 18:36:50 | etl_cifar100 | INFO | particiones 40000/10000/10000 | características constantes: 0 | delta_rel centroides=0.2972, muestras=0.2905±0.0234 | sha256=4223630e2ac4

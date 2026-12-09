@@ -1,0 +1,72 @@
+% =====================================================================
+\section{Anexo: figuras y tablas complementarias}
+\label{sec:anexo-complementos}
+% =====================================================================
+Figuras y tablas citadas en el cuerpo que documentan el detalle de la exploración, las pruebas, la selección de hiperparámetros, el análisis de errores y los tiempos. Todas se generan con \texttt{python ejecutar\_todo.py}.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.78\linewidth]{eda_sintetico_muestras}
+\caption{Prototipos sin ruido con $\alpha = 0$ (cuadrícula) y $\alpha = 1$ (árbol), y una muestra con ruido $\sigma = \Ruido$ por clase. Filas: superclases. Color: intensidad del píxel, adimensional. \Fuente}
+\label{fig:muestras}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{eda_sintetico_distancias}
+\caption{Distancias euclídeas entre los 27 centroides de entrenamiento (en la escala original del píxel), ordenadas por superclase, para tres niveles de $\alpha$. \Fuente}
+\label{fig:distancias}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Propiedades de la geometría (500 pares de puntos en $\B^8$). Criterio fijado en el código. Todas se cumplen: \PropOk. \Fuente}
+\label{tab:propiedades}
+\small
+\input{generado/tabla_propiedades.tex}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Error relativo máximo entre el gradiente analítico y el de diferencias finitas centradas, sobre todos los parámetros de una red pequeña (5 entradas, 6 ocultas, $d = 3$, $K = 4$), en tres regímenes de la norma de $v$ (filas de cada cabeza: escala 0,3, 3 y 40 de $W_2$). \archivo{resultados/pruebas/verificacion.json}. \Fuente}
+\label{tab:gradientes}
+\scriptsize
+\input{generado/tabla_gradientes.tex}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{Configuraciones elegidas en validación para los sintéticos (28 por cabeza: 7 $\alpha$ $\times$ 4 $d$). \emph{En el tope}: elegidas en la última época permitida (40). \archivo{resultados/busqueda/seleccion_sintetico.csv}. \Fuente}
+\label{tab:seleccion}
+\small
+\input{generado/tabla_seleccion_sintetico.tex}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{res_curvas_busqueda}
+\caption{Exactitud de validación por época en la fase de búsqueda ($d = 4$, media de 2 semillas), para $\alpha = 0$ y $\alpha = 1$. \Fuente}
+\label{fig:curvas}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Exactitud media en prueba de los sintéticos, promediada sobre los 7 niveles de $\alpha$ (20 semillas por condición), y líneas base sobre las mismas entradas. \archivo{resultados/analisis/resumen_por_cabeza.csv}. \Fuente}
+\label{tab:exactitud}
+\small
+\input{generado/tabla_exactitud_sintetico.tex}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{res_confusion_sintetico}
+\caption{Matrices de confusión normalizadas por fila (sintético con $\alpha = 1$, $d = 4$, semilla 0, prueba). Líneas: límites de superclase. \Fuente}
+\label{fig:confusion}
+\end{figure}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.92\linewidth]{res_tiempos}
+\caption{Tiempo medio de entrenamiento por época y de inferencia sobre la partición de prueba completa (1\,620 imágenes en los sintéticos, 10\,000 en CIFAR-100), en un proceso de CPU con BLAS en un hilo y 10 procesos simultáneos. \Fuente}
+\label{fig:tiempos}
+\end{figure}

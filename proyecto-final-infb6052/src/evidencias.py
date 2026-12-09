@@ -15,9 +15,21 @@ EXCLUIR = {".venv", ".git", "__pycache__", ".ipynb_checkpoints"}
 
 def correr(*cmd):
     try:
-        return subprocess.run(list(cmd), cwd=RAIZ, capture_output=True, text=True, timeout=60).stdout.strip()
+        # git y pip escriben UTF-8; sin encoding explícito Python usaría la página de códigos del sistema
+        return subprocess.run(list(cmd), cwd=RAIZ, capture_output=True, text=True, encoding="utf-8",
+                              errors="replace", timeout=60).stdout.strip()
     except (OSError, subprocess.SubprocessError) as e:
         return f"error: {e}"
+
+
+def nombre_cpu():
+    if platform.system() == "Windows":
+        r = correr("powershell", "-NoProfile", "-Command", "(Get-CimInstance Win32_Processor).Name")
+    elif platform.system() == "Darwin":
+        r = correr("sysctl", "-n", "machdep.cpu.brand_string")
+    else:
+        r = correr("sh", "-c", "grep -m1 'model name' /proc/cpuinfo | cut -d: -f2")
+    return r.strip() or platform.processor()
 
 
 def arbol(raiz, prefijo="", nivel=0, max_nivel=2):
@@ -37,7 +49,7 @@ def ejecutar():
         "fecha_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
         "python_version": platform.python_version(), "sys_executable": sys.executable,
         "entorno_virtual": sys.prefix != sys.base_prefix, "plataforma": platform.platform(),
-        "procesador": platform.processor() or platform.machine(), "nucleos_logicos": os.cpu_count(),
+        "procesador": nombre_cpu(), "nucleos_logicos": os.cpu_count(),
         "paquetes": {p: instalados.get(p) for p in PAQUETES},
         "pip_check": correr(sys.executable, "-m", "pip", "check"),
         "git_commit": correr("git", "rev-parse", "HEAD"), "git_status": correr("git", "status", "--short", "."),

@@ -1,0 +1,70 @@
+% =====================================================================
+\section{Continuidad con el anteproyecto y alcance final}
+\label{sec:continuidad}
+% =====================================================================
+
+El proyecto parte del anteproyecto de la Primera Prueba (25 de noviembre de 2026), que solo contenía un piloto de factibilidad de 72 corridas en PyTorch, fuera del stack del curso y sin protocolo de selección. Todo lo que se informa aquí se implementó y ejecutó de nuevo en NumPy. La Tabla~\ref{tab:continuidad} es la matriz de continuidad pedida por la guía.
+
+\begin{table}[!htbp]
+\centering
+\caption{Matriz de continuidad. Rutas relativas a \texttt{\Carpeta/}; cada ruta es un enlace al repositorio. \Fuente}
+\label{tab:continuidad}
+\scriptsize
+\begin{tabularx}{\linewidth}{L{0.14\linewidth}L{0.15\linewidth}L{0.15\linewidth}L{0.17\linewidth}L{0.12\linewidth}Y}
+\toprule
+Objetivo inicial & Objetivo final & Componente & Evidencia & Estado & Justificación del cambio \\
+\midrule
+OE1: cabeza de Poincaré en NumPy, verificada por propiedades y diferencias finitas &
+Igual, más la cabeza de control euclídea con recorte y sus derivadas &
+\archivo{src/geometria/poincare.py}, \archivo{src/modelos/red.py} &
+\archivo{tests/test_poincare.py}, \archivo{tests/test_gradientes.py} (Tabla~\ref{tab:pruebas}) &
+Implementado &
+Sin cambio de alcance. Se agregó una prueba que distingue error de redondeo de error de derivada junto al borde. \\
+OE2: generador con jerarquía ajustable, $\drel$ monótono, manifiesto &
+Igual, más calibración del ruido con regla fija &
+\archivo{src/etl/sintetico.py}, \archivo{src/etl/delta.py} &
+\archivo{tests/test_etl.py}, \archivo{resultados/etl/sintetico_resumen.json}, \carpeta{datos/particiones} &
+Implementado &
+El piloto mostró efecto techo; el ruido se fijó con una regresión logística ajena a las cabezas y solo con validación. \\
+OE3: comparar cabezas, $\ge 10$ semillas, $\Delta$ con IC y prueba &
+4 cabezas, 20 semillas, IC bootstrap, Wilcoxon + Holm, Spearman (H1), bootstrap (H2) &
+\archivo{src/experimentos/protocolo.py}, \archivo{src/analisis/estadistica.py} &
+\archivo{resultados/analisis/contrastes.csv}, \archivo{datos/registro/corridas.db} &
+Implementado &
+Con 10 semillas, Wilcoxon no baja de $p = 0{,}002$ y nada sobreviviría a Holm; el control separa recorte de curvatura. \\
+OE4: contraste en CIFAR-100 y registro SQLite con reporte reproducible &
+CIFAR-100 con HOG (324 características), 4 dimensiones, 10 semillas; informe generado desde la base &
+\archivo{src/etl/cifar100.py}, \archivo{src/integracion/registro_sqlite.py}, \archivo{src/informe/macros.py} &
+\archivo{resultados/analisis/contrastes.csv}, \archivo{evidencias/logs/protocolo_cifar100_todo.log} &
+Implementado &
+HOG era la opción nombrada en el anteproyecto; validación de 10\,000 estratificada, como se propuso. \\
+Baselines: clase mayoritaria; regresión logística en CIFAR-100 &
+Ambas, en todos los conjuntos &
+\archivo{src/experimentos/protocolo.py} (\texttt{baselines}) &
+Tabla~\ref{tab:exactitud}, Tabla~\ref{tab:cifar} &
+Implementado &
+Ampliación sin costo: la logística también sitúa la dificultad de cada $\alpha$. \\
+Alternativa comercial por roles &
+Comparación documental con fuentes oficiales &
+\archivo{referencias/fuentes.md} &
+Tabla~\ref{tab:libre-comercial} &
+Implementado &
+La guía no exige compra ni precios; se citan los modelos de cobro publicados. \\
+Un único extractor (límite declarado) &
+Extractor convolucional o descriptor aprendido &
+--- &
+--- &
+Trabajo futuro &
+Sin GPU; el anteproyecto ya lo declaraba como límite. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Cambios decididos antes de evaluar.} Se fijaron por escrito en \archivo{configuracion/protocolo_preregistrado.md}, versionado en el commit \texttt{f1c72c5} antes de la primera corrida de evaluación (la columna \texttt{git} de cada corrida en SQLite registra el commit con que se ejecutó):
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Calibración del ruido} de los sintéticos: menor $\sigma$ de la grilla $\{0{,}05;\dots;0{,}30\}$ con el que una regresión logística de scikit-learn no supera 0,90 de exactitud de validación en ningún $\alpha$. Resultado: $\sigma = \Ruido$ (Figura~\ref{fig:delta-cal}).
+\item \textbf{Cabeza de control} (\path{euclidea_recorte}): aplica el mismo recorte de norma que \path{poincare_recorte}, pero sin curvatura. Si la ventaja de la cabeza hiperbólica con recorte se debiera solo a normalizar la representación, el control la reproduciría.
+\item \textbf{20 semillas} en los sintéticos (el anteproyecto pedía al menos 10).
+\item \textbf{Grilla de búsqueda} explícita, igual para todas las cabezas: tasa $\in \{10^{-3}, 3\cdot10^{-3}, 10^{-2}\}$ y épocas de 1 a 40 (sintéticos) o 1 a 30 (CIFAR-100), con 2 semillas de búsqueda distintas de las de evaluación.
+\end{enumerate}
+El archivo del protocolo justifica las 20 semillas con una familia de 56 contrastes (las dos cabezas hiperbólicas), pero la corrección de Holm se aplicó a la familia completa de 84, que incluye el control; esto es más conservador y no cambia la regla de decisión. Ningún criterio se ajustó después de ver resultados de prueba.

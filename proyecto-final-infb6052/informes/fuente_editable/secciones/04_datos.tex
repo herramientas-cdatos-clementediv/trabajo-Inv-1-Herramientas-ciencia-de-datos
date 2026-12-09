@@ -1,0 +1,91 @@
+% =====================================================================
+\section{Fuentes, calidad, exploración y ETL}
+\label{sec:datos}
+% =====================================================================
+
+\subsection{Fuentes y condiciones de uso}
+
+\begin{table}[!htbp]
+\centering
+\caption{Fuentes de datos, diccionario y condiciones de uso. Detalle en \archivo{LICENSE-DATOS.md}. \Fuente}
+\label{tab:fuentes}
+\scriptsize
+\begin{tabularx}{\linewidth}{L{0.17\linewidth}YY}
+\toprule
+& Sintéticos con jerarquía controlada & CIFAR-100 \\
+\midrule
+Autoría y procedencia & Código propio (\archivo{src/etl/sintetico.py}), semilla de datos 2026 & A.~Krizhevsky, Universidad de Toronto \cite{krizhevsky2009,cifarweb}; archivo \texttt{cifar-100-python.tar.gz} \\
+Obtención y versión & Se regeneran de forma exacta desde \archivo{configuracion/config.json} & Descargado el 2026-12-09 de la URL oficial; MD5 publicado verificado; SHA-256 \texttt{\CifarSha\ldots} en \archivo{datos/brutos/metadatos_cifar100.json} \\
+Licencia y permisos & Propios & La página pide citar el reporte técnico y no declara licencia; no se redistribuyen imágenes ni características (\texttt{.gitignore}) \\
+Volumen & 7 niveles de $\alpha$ $\times$ 27 clases $\times$ 300 imágenes = 8\,100 por nivel & 50\,000 de entrenamiento oficial + 10\,000 de prueba oficial \\
+Variables y unidades & 256 intensidades de píxel ($16\times16$), adimensionales & 324 características HOG (9 orientaciones, celdas de $8\times8$ píxeles, bloques de $2\times2$), adimensionales \\
+Etiquetas & Clase hoja (0--26) y superclase (0--2), definidas por el generador; iguales en todo $\alpha$ & 100 clases finas y 20 superclases definidas por el autor; el significado se toma del archivo \texttt{meta}, no se supone \\
+Identificadores & \texttt{SIN-00000} a \texttt{SIN-08099} & Índice oficial (\texttt{train}/\texttt{test}) \\
+Restricciones & Conclusiones dependientes del generador & Subconjunto de \emph{80 Million Tiny Images}, retirado en 2020 \cite{tinyimages}; superclase de personas sin inferencias sobre grupos \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Generador.} Cada clase tiene un prototipo de $16\times16$ que mezcla, con peso $\alpha \in [0,1]$, un árbol de profundidad 3 y ramificación 3 (cada hoja suma los patrones ortonormales de sus ancestros, así que el árbol puro es un ultramétrico) y una cuadrícula plana de $3\times9$ con las mismas 27 clases. La fila de la cuadrícula coincide con la rama de primer nivel, de modo que la superclase y las etiquetas son iguales en todos los $\alpha$: solo cambia la geometría. Ambas componentes se escalan a la misma distancia media antes de mezclar, y cada imagen es su prototipo más ruido gaussiano $\mathcal N(0,\sigma^2)$ por píxel, con la misma semilla de ruido en todos los niveles (Figura~\ref{fig:muestras}, Anexo~\ref{sec:anexo-complementos}).
+
+\subsection{Flujo ETL, validaciones e incidencias}
+Se usa ETL y no ELT porque los datos se transforman en Python (validación, partición, estandarización, HOG) antes de cargarse al destino analítico: archivos \texttt{.npz} versionados por SHA-256 y la tabla \texttt{conjuntos} de SQLite. El destino no transforma datos. Cada paso escribe un log con fecha, conteos e incidencias en \carpeta{evidencias/logs}.
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Extracción.} Sintéticos: generador con semilla. CIFAR-100: descarga desde la URL oficial a un archivo temporal, verificación del MD5 publicado (si no coincide, el proceso se detiene y borra el archivo) y lectura de los miembros del \texttt{.tar.gz} sin extraerlos al disco. El formato es \texttt{pickle}, que puede ejecutar código, así que se lee con un desempaquetador restringido que solo admite tipos de NumPy.
+\item \textbf{Validación} (casos de error con \texttt{ValueError} explícito): forma y tipo, valores finitos, rango de etiquetas, 5 clases finas por superclase, balance de clases, IDs únicos y particiones disjuntas que cubren todo el conjunto.
+\item \textbf{Transformación.} Partición estratificada por clase. Sintéticos: 60/20/20 con la regla de redondeo declarada (180/60/60 por clase). CIFAR-100: la prueba oficial se reserva y de las 50\,000 de entrenamiento se separan 100 por clase para validación (40\,000/10\,000/10\,000). HOG sobre la imagen en escala de grises \cite{hog,skimage}. Estandarización con media y desviación \emph{solo de entrenamiento}, aplicada sin reajuste a validación y prueba (desviación 0 $\to$ 1).
+\item \textbf{Carga.} \texttt{.npz} con las tres particiones, IDs, media y desviación; manifiesto JSON con los IDs de cada partición y SHA-256 en \carpeta{datos/particiones}; una fila por conjunto en SQLite con $\drel$ y metadatos.
+\end{enumerate}
+Los controles de calidad y las decisiones que motivaron están en la Tabla~\ref{tab:calidad}.
+
+\begin{table}[!htbp]
+\centering
+\caption{Controles de calidad ejecutados. Valores de \archivo{resultados/etl/calidad_sintetico.csv} y \archivo{resultados/etl/cifar100_resumen.json}. \Fuente}
+\label{tab:calidad}
+\scriptsize
+\begin{tabularx}{\linewidth}{L{0.26\linewidth}L{0.2\linewidth}L{0.2\linewidth}Y}
+\toprule
+Control & Sintéticos (cada $\alpha$) & CIFAR-100 & Decisión \\
+\midrule
+Faltantes y no finitos & 0 y 0 & 0 y 0 & Ninguna imputación necesaria \\
+Duplicados exactos & 0 & \CifarDupTest{} de prueba repetidas en entrenamiento; \CifarDupTrain{} dentro de entrenamiento & Se conservan: son parte de la partición oficial y afectan a lo más un 0,1\,\% de la prueba; se declaran \\
+Balance de clases & 300 por clase & 500 + 100 por clase & Exactitud y F1 macro coinciden en interpretación; sin reponderar \\
+Características constantes en entrenamiento & 0 & 0 & Sin eliminar columnas \\
+Valores con $\lvert z\rvert > 4$ tras estandarizar & $<$0,01\,\% & 0,02\,\% & Legítimos (ruido gaussiano o bordes fuertes); no se eliminan \\
+Disjunción de particiones & Verificada por IDs & Verificada por índices & Manifiestos versionados \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Análisis exploratorio}
+Todo el EDA usa solo la partición de entrenamiento (\archivo{src/analisis/eda.py}).
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{eda_sintetico_delta_y_calibracion}
+\caption{Izquierda: $\drel$ por nivel de $\alpha$ medido sobre centroides de entrenamiento, prototipos sin ruido y 300 muestras con ruido (media $\pm$ DE de 5 repeticiones); eje vertical adimensional. Derecha: exactitud de validación de una regresión logística por $\alpha$ y $\sigma$; línea discontinua, umbral 0,90 de la regla de calibración. \Fuente}
+\label{fig:delta-cal}
+\end{figure}
+
+\paragraph{Hallazgo 1: el generador controla la jerarquía (decide la medida de $\drel$).} $\drel$ de los centroides baja de forma monótona de \DrelMax{} ($\alpha = 0$) a \DrelMin{} ($\alpha = 1$), y la de los prototipos llega a 0 en el árbol puro (Figura~\ref{fig:delta-cal}, izquierda; Tabla~\ref{tab:conjuntos}). En cambio, $\drel$ sobre muestras individuales queda plana en $\approx 0{,}21$ en todos los niveles: el ruido de 256 dimensiones domina las distancias entre puntos sueltos. Por eso H1 se contrasta con $\drel$ de centroides y no con la de muestras.
+
+\paragraph{Hallazgo 2: sin calibrar, los sintéticos tienen efecto techo (decide $\sigma$).} Con $\sigma \le 0{,}10$ una regresión logística supera 0,93 de exactitud desde $\alpha = 0{,}25$, y ninguna cabeza podría diferenciarse. La regla elige $\sigma = \Ruido$, con exactitudes de 0,35 a 0,88 (Figura~\ref{fig:delta-cal}, derecha). Este gráfico también muestra una \textbf{confusión de diseño}: al subir $\alpha$ los conjuntos son más fáciles, porque las superclases quedan más separadas. Por eso $\Delta$ se compara siempre \emph{dentro} de cada $\alpha$, entre cabezas y con la misma semilla, y no se interpretan diferencias absolutas de exactitud entre niveles.
+
+\paragraph{Hallazgo 3: qué cambia en la geometría.} Con $\alpha = 0$ la distancia crece con la separación en la cuadrícula, en bandas continuas que cruzan superclases. Con $\alpha = 1$ aparecen bloques: distancias casi constantes entre superclases y grupos de 3 dentro de cada una, la firma de un árbol (Figura~\ref{fig:distancias}, Anexo~\ref{sec:anexo-complementos}). Es la estructura que, según la hipótesis, la bola de Poincaré representa con menos distorsión en dimensión baja.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{eda_cifar100_hog}
+\caption{CIFAR-100 con HOG (entrenamiento, 40\,000 imágenes). Izquierda: media $\pm$ DE de cada característica antes de estandarizar (adimensional). Centro: distancias entre los 100 centroides ordenados por superclase. Derecha: distribución de esas distancias dentro y entre superclases. \Fuente}
+\label{fig:eda-cifar}
+\end{figure}
+
+\paragraph{Hallazgo 4: en CIFAR-100 con HOG la jerarquía existe, pero es moderada.} Las 324 características tienen escalas parecidas pero no iguales (medias entre 0,07 y 0,19; Figura~\ref{fig:eda-cifar}, izquierda); se estandarizan igual que los sintéticos para que el extractor parta de la misma escala en ambos casos. Los centroides de una misma superclase están, en media, más cerca (\CifarDentro) que los de superclases distintas (\CifarEntre). Pero un par de la misma superclase está más cerca que uno de distinta superclase solo en el \CifarAUC{} de las comparaciones (0,5 sería azar), y algunas clases quedan lejos de todas (filas claras en el centro de la figura). $\drel = \DrelCifar$ de centroides, entre los sintéticos con $\alpha = 0{,}625$ y $\alpha = 0{,}75$. Por lo tanto, CIFAR-100 con HOG contrasta un caso real de jerarquía \emph{moderada} en las características, no de jerarquía fuerte. Además, con 100 clases y 324 características es un problema mucho más difícil que los sintéticos.
+
+\begin{table}[!htbp]
+\centering
+\caption{Conjuntos sintéticos: $\drel$ y exactitud de validación de la regresión logística con $\sigma = \Ruido$. CIFAR-100 (HOG): $\drel$ de centroides \DrelCifar, de muestras \DrelCifarMuestras. \Fuente}
+\label{tab:conjuntos}
+\small
+\input{generado/tabla_conjuntos.tex}
+\end{table}

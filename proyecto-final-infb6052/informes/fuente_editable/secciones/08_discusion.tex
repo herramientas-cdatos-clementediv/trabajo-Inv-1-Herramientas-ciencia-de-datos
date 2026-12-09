@@ -1,0 +1,60 @@
+% =====================================================================
+\section{Discusión, riesgos, limitaciones y conclusiones}
+\label{sec:discusion}
+% =====================================================================
+
+\subsection{Respuesta a la pregunta}
+Con este extractor, estos datos y este presupuesto, la cabeza de Poincaré \emph{sin} recorte no conviene en ningún grado de jerarquía ni dimensión: pierde entre 4 y 18 puntos de exactitud y está peor calibrada. \emph{Con} recorte, empata o gana a lo más 1,3 puntos, y solo con jerarquía alta y $d \ge 16$. Esa ganancia, y la asociación con $\drel$ que pedía H1, la reproduce \emph{con mayor magnitud} el mismo recorte aplicado en el espacio euclídeo, sin curvatura. Para el usuario, la decisión respaldada por la evidencia es: \textbf{antes de adoptar una cabeza hiperbólica, probar el control euclídeo con normalización}. En estos datos, el control obtiene el beneficio sin el costo ni el riesgo numérico. CIFAR-100, con jerarquía moderada, repite el patrón: Poincaré sin recorte pierde en las cuatro dimensiones, con recorte no se distingue de la euclídea con $d \ge 8$, y la mejor cabeza es el control euclídeo con recorte (Sección~\ref{sec:cifar}). Es un resultado desfavorable para la hipótesis general, y la guía del curso pide informarlo igual.
+
+\subsection{Interpretación}
+\paragraph{Por qué falla la cabeza sin recorte.} El extractor aprende normas grandes, y en promedio el \BordeP{} de los puntos queda a menos de 0,01 del borde (Tabla~\ref{tab:h3}). Ahí ocurren tres cosas que la Sección~\ref{sec:marco} anticipa. (i) La componente radial del gradiente de $\exp_0$ se escala por $1-\tanh^2\lVert v\rVert \approx 0$, de modo que el extractor deja de recibir señal sobre la norma: es el gradiente que se desvanece descrito por Guo et al.\ \cite{guo2022}. (ii) $\lambda_x \approx 10^5$ amplifica los logits de la Ecuación~\eqref{eq:hnnpp}, lo que produce predicciones sobreconfiadas (\DeltaLogP{} nats de pérdida logarítmica) y oscilación entre épocas (Figura~\ref{fig:curvas}). (iii) La proyección a $1-10^{-5}$ hace que puntos distintos compartan la misma norma, y la información radial se pierde. Que esto no produjera ningún valor no finito indica que \texttt{float64} y la proyección cumplieron su función: el problema es de optimización y representación, no de aritmética. CIFAR-100 refuerza esta explicación: con $d \in \{4, 8\}$ casi ningún punto llegó al borde y la cabeza sin recorte perdió poco (0,9 y 2,2 puntos), mientras que con $d \in \{16, 32\}$ todos llegaron y la pérdida fue la mayor (6,9 y 4,8 puntos).
+
+\paragraph{Por qué el recorte ayuda, con o sin curvatura.} En todas las corridas con recorte, la norma de $v$ superó el radio $r = 1$: todos los puntos quedaron sobre la esfera de radio $\tanh 1$ (Figura~\ref{fig:estabilidad}). En la práctica, el recorte funcionó como una normalización $L_2$ de la representación. Sobre una esfera de radio fijo, $\lambda_x$ es constante y la cabeza de Poincaré depende solo de la dirección de $x$, igual que la euclídea con recorte. La propiedad que da ventaja al espacio hiperbólico, codificar la profundidad de la jerarquía en la distancia al origen, no puede usarse si todos los puntos tienen la misma norma. Esto explica por qué ambas cabezas con recorte se comportan parecido y por qué su ventaja crece con la jerarquía: normalizar acota los logits, mejora la calibración y favorece separar grupos por dirección, que es como se organizan las superclases cuando $\alpha$ es alto (Figura~\ref{fig:distancias}). La diferencia restante a favor del control (Tabla~\ref{tab:control}) es exploratoria; una explicación posible, no probada, es que la escala fija $\tanh 1$ y el factor $\lambda_x$ restan rango a los logits hiperbólicos.
+
+\paragraph{Relación con la literatura.} El resultado es compatible con que el recorte \cite{guo2022} explique buena parte de la ventaja informada para clasificadores hiperbólicos. El aporte de este estudio es medirlo con un control explícito: el mismo recorte \emph{sin} curvatura, con igual número de parámetros, búsqueda común y jerarquía controlada. No se hizo una revisión sistemática de la literatura, así que no se afirma que ese control sea nuevo. No contradice las ventajas en \emph{embeddings} de grafos \cite{nickel2017}, que optimizan distancias y no una cabeza de clasificación sobre un extractor, ni los resultados con extractores profundos entrenados de extremo a extremo.
+
+\subsection{Amenazas a la validez y limitaciones}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Confusión entre jerarquía y dificultad.} Al subir $\alpha$ los sintéticos son más fáciles (Figura~\ref{fig:delta-cal}). Por eso $\Delta$ se compara dentro de cada $\alpha$, pero la correlación de H1 mezcla ambos efectos: una ventaja que crece con $\alpha$ podría deberse a la facilidad y no a la jerarquía. El control con recorte, sujeto a la misma confusión, es lo que permite descartar la curvatura como causa.
+\item \textbf{Presupuesto común.} La cabeza de Poincaré sin recorte eligió el tope de épocas en 5 de 28 condiciones y oscila con la tasa más alta. Con más épocas, tasas menores con programación o un optimizador riemanniano podría rendir más. La conclusión vale para un presupuesto igual para todas, que fue la condición preregistrada.
+\item \textbf{Recorte siempre activo.} Con $r = 1$ el recorte nunca dejó puntos en el interior. Un radio mayor o aprendido podría conservar información radial; no se probó porque $r$ no estaba en la grilla preregistrada.
+\item \textbf{Un solo extractor y una sola forma de cabeza.} Un MLP de una capa oculta y la regresión logística de HNN++. No se estudian capas hiperbólicas en todo el modelo ni extractores convolucionales.
+\item \textbf{Generador gaussiano.} Con ruido isótropo, una frontera lineal es óptima y la regresión logística supera a todas las redes (Tabla~\ref{tab:exactitud}). La comparación entre cabezas sigue siendo válida porque comparten el cuello de botella, pero los niveles absolutos no son representativos de datos reales.
+\item \textbf{$\drel$ como medida de jerarquía.} Medida sobre centroides captura la geometría entre clases y no la dispersión interna. Sobre muestras sueltas no distingue los niveles (Hallazgo 1).
+\item \textbf{Selección con 2 semillas.} La configuración elegida tiene ruido de selección; se mitiga con 20 semillas de evaluación independientes y, por construcción, afecta por igual a todas las cabezas.
+\item \textbf{CIFAR-100 con HOG.} La jerarquía de superclases en las características es moderada (Hallazgo 4), la exactitud absoluta es baja (\CifarMejor{} con 100 clases) y se usaron 10 semillas en lugar de 20. El contraste vale para características fijas, no para redes convolucionales.
+\end{itemize}
+
+\subsection{Riesgos}
+\textbf{Técnicos:} inestabilidad numérica junto al borde, mitigada con \texttt{float64}, proyección y conteo de lotes no finitos; no hubo ninguno. Sobreinterpretación de resultados sintéticos, mitigada rotulándolos y contrastando con CIFAR-100. Multiplicidad de comparaciones, mitigada con Holm por familia. \textbf{Éticos y legales:} CIFAR-100 proviene de un conjunto retirado por contener contenido ofensivo \cite{tinyimages} e incluye una superclase de personas. Se usa con la condición de citación de su página, sin redistribuir imágenes ni características y sin hacer inferencias sobre personas. \textbf{Operativos:} la reproducción depende de descargar CIFAR-100 de la URL oficial; si cambiara, el MD5 detecta cualquier diferencia.
+
+\subsection{Objetivos y criterios de éxito}
+\begin{table}[!htbp]
+\centering
+\caption{Estado final de objetivos y criterios de éxito. \Fuente}
+\label{tab:logro}
+\scriptsize
+\begin{tabularx}{\linewidth}{L{0.36\linewidth}L{0.1\linewidth}Y}
+\toprule
+Objetivo o criterio & Estado & Evidencia \\
+\midrule
+OE1 · cabeza de Poincaré en NumPy verificada & Alcanzado & Tablas~\ref{tab:propiedades} y~\ref{tab:gradientes}; 24 pruebas aprobadas \\
+OE2 · generador con $\drel$ monótono y ETL & Alcanzado & Tabla~\ref{tab:conjuntos}; prueba de monotonía; manifiestos \\
+OE3 · comparación sintética con $\ge 10$ semillas, IC y prueba & Alcanzado & \NEvalSint{} corridas, 20 semillas, Figura~\ref{fig:delta} \\
+OE4 · contraste en CIFAR-100 y registro SQLite & Alcanzado & Sección~\ref{sec:cifar}; \archivo{datos/registro/corridas.db} \\
+(a) pruebas de OE1 & Cumplido & \carpeta{tests} \\
+(b) $\drel$ monótono & Cumplido & de \DrelMax{} a \DrelMin \\
+(c) todas las condiciones ejecutadas y registradas & Cumplido & 112 + 16 condiciones, búsqueda y evaluación completas \\
+(d) conclusión con incertidumbre para cada hipótesis & Cumplido & H1 a favor solo con recorte y explicada por el control; H2 rechazada; H3 no sostenida \\
+Ventaja de la geometría hiperbólica & No demostrada & Ninguna ventaja atribuible a la curvatura en estos datos \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Conclusiones y trabajo futuro}
+\begin{enumerate}[leftmargin=*]
+\item Se implementó y verificó desde cero una cabeza de clasificación de Poincaré (HNN++), con derivadas a mano comprobadas por diferencias finitas en todos los parámetros, incluido el régimen de borde.
+\item Un generador con jerarquía controlada produjo $\drel$ monótona, y la comparación pareada con 20 semillas, búsqueda común y corrección de Holm se ejecutó completa, con todas las corridas en SQLite.
+\item La cabeza de Poincaré sin recorte satura el borde y pierde en todas las condiciones. Con recorte, las pequeñas ganancias en jerarquía alta las reproduce, y supera, un control euclídeo con el mismo recorte. En estos datos, la ventaja se debe a la normalización y no a la curvatura.
+\item Trabajo futuro: radio de recorte mayor o aprendido para conservar información radial; optimizador riemanniano y programación de la tasa con un presupuesto mayor; extractores convolucionales; un generador cuya dificultad no cambie con $\alpha$.
+\end{enumerate}

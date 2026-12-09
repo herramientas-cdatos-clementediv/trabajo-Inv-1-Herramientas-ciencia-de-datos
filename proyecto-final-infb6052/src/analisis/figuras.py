@@ -50,7 +50,8 @@ def exactitud_por_cabeza(Rz, base):
         ax.set_title(f"d = {d}", color=TINTA); ax.set_xlabel("δ_rel (más jerarquía →)"); ax.invert_xaxis()
         ax.set_ylim(0, 1)
     ejes[0].set_ylabel("exactitud en prueba (media ± DE)")
-    ejes[0].legend(frameon=False, fontsize=7, loc="upper left")
+    h, l = ejes[0].get_legend_handles_labels()
+    fig.legend(h, l, frameon=False, fontsize=8, ncol=6, loc="lower center", bbox_to_anchor=(0.5, -0.06))
     guardar(fig, "res_exactitud_sintetico")
 
 
@@ -89,17 +90,19 @@ def cifar(C, Rz, base):
         a.axhline(lg.prueba_exactitud.item(), color=COLOR["logistica"], ls="--", lw=1.2, label=NOMBRE["logistica"])
     a.axhline(0.01, color=COLOR["mayoritaria"], ls=":", lw=1.2, label="Clase mayoritaria (1/100)")
     a.set_xticks(range(len(dims)), [f"d = {d}" for d in dims]); a.set_ylabel("exactitud en prueba (media ± DE, 10 semillas)")
-    a.set_title("CIFAR-100 (HOG): exactitud por cabeza", loc="left"); a.legend(frameon=False, fontsize=7)
+    a.set_title("CIFAR-100 (HOG): exactitud por cabeza", loc="left")
+    a.legend(frameon=False, fontsize=7, loc="upper left", ncol=2); a.set_ylim(0, 0.31)
     for k, cab in enumerate(COMP):
         g = Cc[Cc.cabeza == cab].sort_values("d")
         x = np.arange(len(dims)) + (k - 1) * 0.22
-        b.errorbar(x, g.delta_media, yerr=[g.delta_media - g.ic_inf, g.ic_sup - g.delta_media], fmt="o", capsize=3,
-                   color=COLOR[cab], label=NOMBRE[cab])
+        b.errorbar(x, g.delta_media, yerr=[g.delta_media - g.ic_inf, g.ic_sup - g.delta_media], fmt="o", ms=4,
+                   capsize=3, color=COLOR[cab], label=NOMBRE[cab])
         sig = g[g.significativo]
-        b.scatter(x[g.significativo.values], sig.delta_media, s=60, facecolors="none", edgecolors=COLOR[cab])
+        b.scatter(x[g.significativo.values], sig.delta_media, s=130, facecolors="none", edgecolors=COLOR[cab], lw=1.2)
     b.axhline(0, color=GRIS, lw=0.9)
     b.set_xticks(range(len(dims)), [f"d = {d}" for d in dims]); b.set_ylabel("Δ exactitud vs. euclídea")
-    b.set_title("Δ pareada (IC 95 % bootstrap)", loc="left"); b.legend(frameon=False, fontsize=7)
+    b.set_title("Δ pareada (IC 95 % bootstrap; círculo vacío: significativo tras Holm)", loc="left", fontsize=9.5)
+    b.legend(frameon=False, fontsize=7, loc="lower left")
     guardar(fig, "res_cifar100")
 
 

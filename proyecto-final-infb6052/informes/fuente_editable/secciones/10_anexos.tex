@@ -1,0 +1,41 @@
+% =====================================================================
+\section{Anexo: contrastes completos de los sintéticos}
+\label{sec:anexo-contrastes}
+% =====================================================================
+$\Delta$ media de exactitud en prueba frente a la euclídea (20 semillas pareadas) con IC 95\,\% bootstrap. $^{*}$: significativo tras Holm sobre los 84 contrastes ($p_{\text{Holm}} < 0{,}05$). Los valores $p$ y la $\Delta$ de pérdida logarítmica, F1 y superclase de cada fila están en \archivo{resultados/analisis/contrastes.csv}.
+
+\begin{center}
+\scriptsize
+\input{generado/tabla_contrastes_sintetico.tex}
+\end{center}
+
+\section{Anexo: esquema de la base y consulta de ejemplo}
+\label{sec:anexo-sql}
+\begin{verbatim}
+conjuntos(conjunto PK, tipo, alpha, ruido, n_clases, n_entrenamiento, n_validacion,
+          n_prueba, n_caracteristicas, delta_rel_centroides, delta_rel_prototipos,
+          delta_rel_muestras, delta_rel_muestras_de, sha256, ruta, registrado)
+corridas(id PK, fase CHECK IN ('busqueda','evaluacion','baseline'), conjunto FK,
+         cabeza, d, semilla, tasa, epocas, parametros, parametros_cabeza,
+         val_* y prueba_* (exactitud, f1_macro, exactitud_superclase, perdida_log),
+         norma_media, norma_p50, norma_p90, frac_norma_sobre_0_99,
+         lotes_no_finitos, seg_entrenamiento, seg_inferencia, sha256_conjunto,
+         git, config JSON, registrado,
+         UNIQUE(fase, conjunto, cabeza, d, semilla, tasa, epocas))
+historial(corrida_id FK ON DELETE CASCADE, epoca, perdida_entrenamiento,
+          val_exactitud, val_perdida_log, PK(corrida_id, epoca))
+
+-- Delta pareada por semilla de Poincaré con recorte frente a la euclídea:
+SELECT c.conjunto, c.d, c.semilla, c.prueba_exactitud - e.prueba_exactitud AS delta
+FROM corridas c JOIN corridas e
+  ON e.conjunto = c.conjunto AND e.d = c.d AND e.semilla = c.semilla
+ AND e.fase = 'evaluacion' AND e.cabeza = 'euclidea'
+WHERE c.fase = 'evaluacion' AND c.cabeza = 'poincare_recorte';
+\end{verbatim}
+
+\section{Anexo: selección de hiperparámetros en CIFAR-100}
+\begin{center}
+\small
+\input{generado/tabla_seleccion_cifar100.tex}
+\end{center}
+Detalle por $d$ y cabeza en \archivo{resultados/busqueda/seleccion_cifar100.csv}.

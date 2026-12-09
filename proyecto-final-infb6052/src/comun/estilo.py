@@ -13,6 +13,11 @@ NOMBRE = {"euclidea": "Euclídea", "euclidea_recorte": "Euclídea + recorte (con
           "poincare_recorte": "Poincaré + recorte", "logistica": "Regresión logística", "mayoritaria": "Clase mayoritaria"}
 
 
+def dec(x, n=3):
+    """Número con coma decimal para textos de figuras."""
+    return f"{x:.{n}f}".replace(".", ",")
+
+
 def aplicar_estilo():
     plt.rcParams.update({
         "font.family": "sans-serif", "font.sans-serif": ["DejaVu Sans", "Arial"],
@@ -25,7 +30,8 @@ def aplicar_estilo():
 
 def guardar(fig, nombre):
     FIGURAS.mkdir(parents=True, exist_ok=True)
-    fig.tight_layout()
+    if fig.get_layout_engine() is None:
+        fig.tight_layout()
     for ext in ("png", "pdf"):
         fig.savefig(FIGURAS / f"{nombre}.{ext}", bbox_inches="tight", dpi=170)
     plt.close(fig)

@@ -1,0 +1,2 @@
+2026-12-09 18:48:03 | eda | INFO | EDA sintético: 3 figuras y calidad_sintetico.csv
+2026-12-09 18:48:06 | eda | INFO | EDA CIFAR-100: {'distancia_media_dentro_superclase': 5.088594637369996, 'distancia_media_entre_superclases': 6.6957569776356785, 'razon_dentro_entre': 0.7599730178927159, 'auc_dentro_menor_que_entre': 0.6894147368421053, 'delta_rel_centroides': 0.297159486898551, 'delta_rel_muestras': [0.29054551107431503, 0.023378239251223305], 'atipicos_abs_z_mayor_4': 0.00021496913580246915}

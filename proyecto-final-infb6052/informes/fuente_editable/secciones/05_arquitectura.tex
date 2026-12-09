@@ -1,0 +1,65 @@
+% =====================================================================
+\section{Arquitectura real, implementación y decisión tecnológica}
+\label{sec:arquitectura}
+% =====================================================================
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{arquitectura}
+\caption{Arquitectura implementada. Cada caja nombra el módulo real que cumple ese rol; las flechas son flujo de datos. Generada por \archivo{src/integracion/diagrama.py}. \Fuente}
+\label{fig:arquitectura}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{Componentes, responsabilidades e interfaces. \Fuente}
+\label{tab:componentes}
+\scriptsize
+\begin{tabularx}{\linewidth}{L{0.25\linewidth}L{0.22\linewidth}YY}
+\toprule
+Módulo & Responsabilidad & Entrada & Salida (interfaz) \\
+\midrule
+\archivo{configuracion/config.json} & Única fuente de parámetros & --- & Diccionario leído por \texttt{cargar\_config()} \\
+\archivo{src/etl/sintetico.py}, \archivo{src/etl/cifar100.py} & Extraer, validar, transformar y cargar & Semilla o URL oficial & \texttt{.npz} con claves \texttt{Xtr, ytr, Xva, yva, Xte, yte, superclase, media, de}; manifiesto JSON; fila en \texttt{conjuntos} \\
+\archivo{src/etl/delta.py} & $\drel$ exacta y muestreada & Matriz de puntos & Escalar adimensional \\
+\archivo{src/geometria/poincare.py} & Operaciones de la bola y sus derivadas & Vectores \texttt{(n, d)} & Vectores y gradientes \texttt{(n, d)} \\
+\archivo{src/modelos/red.py} & MLP, 4 cabezas, entropía cruzada, Adam & Lote, etiquetas & Pérdida y diccionario de gradientes \\
+\archivo{src/experimentos/entrenamiento.py} & Entrenar una corrida y medirla & Conjunto, cabeza, $d$, semilla, tasa, épocas & Fila de métricas e historial por época \\
+\archivo{src/experimentos/protocolo.py} & Búsqueda, selección, evaluación y baselines en paralelo & Conjuntos registrados & Corridas en SQLite; \texttt{seleccion\_*.csv} \\
+\archivo{src/integracion/registro_sqlite.py} & Esquema, validación y consultas & Filas de métricas & Tablas \texttt{conjuntos}, \texttt{corridas}, \texttt{historial} \\
+\archivo{src/analisis/} & Estadística, EDA, figuras, matrices de confusión & SQL sobre la base & CSV y JSON en \carpeta{resultados/analisis}; figuras PNG y PDF \\
+\archivo{src/informe/macros.py} & Cifras y tablas del informe & Resultados y base & \texttt{generado/*.tex} (el texto no copia números a mano) \\
+\archivo{ejecutar_todo.py} & Orquestación de extremo a extremo & --- & Logs en \carpeta{evidencias/logs} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Persistencia y consultas.} La base \archivo{datos/registro/corridas.db} tiene tres tablas. \texttt{conjuntos} guarda una fila por conjunto con $\alpha$, $\sigma$, tamaños, $\drel$ y el SHA-256 de su \texttt{.npz}. \texttt{corridas} guarda una fila por entrenamiento con fase, configuración, métricas de validación y prueba, normas, lotes no finitos, tiempos, SHA-256 del conjunto, commit de Git y configuración completa en JSON. \texttt{historial} guarda la exactitud y la pérdida por época. Las restricciones \texttt{CHECK} (fase válida), \texttt{UNIQUE} (una corrida por clave natural) y la clave foránea al conjunto se suman a una validación previa en Python: métricas en $[0,1]$, norma en la bola $< 1$ y conjunto existente. Todo el análisis lee la base con SQL; por ejemplo, $\Delta$ por semilla es una unión de \texttt{corridas} consigo misma por semilla y conjunto.
+
+\paragraph{Gestión de errores y robustez.} Las validaciones del ETL y del registro lanzan \texttt{ValueError} con un mensaje que nombra la regla violada, y las pruebas de la Sección~\ref{sec:pruebas} lo comprueban. Si el MD5 de la descarga no coincide, el proceso se detiene sin dejar archivos. Un lote con pérdida o gradiente no finito no actualiza los parámetros y se cuenta en \texttt{lotes\_no\_finitos}, una de las medidas de H3, en lugar de interrumpir la corrida. Las rutas son relativas a la raíz del proyecto (\texttt{src/comun/base.py}) y ninguna depende del computador. Las corridas se reparten entre 10 procesos (\texttt{ProcessPoolExecutor}) con BLAS limitado a un hilo. Cada corrida depende solo de su semilla, de modo que el paralelismo cambia el tiempo pero no los resultados, lo que se comprueba en la Sección~\ref{sec:confusion}.
+
+\paragraph{Justificación tecnológica.} NumPy \cite{numpydoc} porque OE1 exige escribir y verificar las derivadas, y una biblioteca de diferenciación automática lo ocultaría; además, está en el stack del curso. \texttt{float64} por la cancelación junto al borde (Sección~\ref{sec:marco}). Adam porque los parámetros de HNN++ son euclídeos. SQLite (módulo \texttt{sqlite3} de Python \cite{pythondoc}) porque el registro es de un solo usuario, cabe en un archivo versionable, se consulta con SQL y no requiere administración. HOG porque, sin GPU, un descriptor fijo permite usar el mismo MLP en CIFAR-100. scikit-learn solo para la línea base logística y scikit-image solo para HOG; ninguno participa en las cabezas comparadas. La biblioteca libre geoopt \cite{geoopt} ofrece optimización riemanniana sobre PyTorch: no se usó porque PyTorch está fuera del stack, porque HNN++ no necesita descenso riemanniano y porque la implementación propia era el objeto de OE1.
+
+\paragraph{Alternativa comercial.} La Tabla~\ref{tab:libre-comercial} compara la solución libre con una alternativa comercial pertinente, organizada por roles. Los modelos de cobro son los publicados por el proveedor en las páginas citadas, consultadas el 2026-12-09; no se estiman montos.
+
+\begin{table}[!htbp]
+\centering
+\caption{Comparación documental entre la solución libre implementada y una alternativa comercial por roles. \Fuente{} Fuentes de la alternativa: \cite{adf,adfprecio,azuresql,azuresqlprecio,azureml,azuremlprecio,powerbi,powerbiprecio}.}
+\label{tab:libre-comercial}
+\scriptsize
+\begin{tabularx}{\linewidth}{L{0.17\linewidth}YY}
+\toprule
+Aspecto & Libre (implementada) & Comercial (Microsoft Azure + Power BI) \\
+\midrule
+Responsabilidades & ETL en Python (\texttt{src/etl}); entrenamiento en NumPy; registro en SQLite; reportes con Matplotlib y LaTeX & Ingesta y orquestación en Azure Data Factory; entrenamiento y seguimiento de experimentos en Azure Machine Learning; registro en Azure SQL Database; reportes en Power BI \\
+Licencia & Bibliotecas libres (NumPy con licencia tipo BSD \cite{numpylic}); SQLite de dominio público \cite{sqlitelic} & Servicios en la nube bajo contrato del proveedor; Power BI con cuenta gratuita y licencias por usuario o por capacidad \cite{powerbiprecio} \\
+Costo total & Sin licencias; costo = tiempo de cómputo local (\HorasCPU{} h de CPU para todas las corridas) y del desarrollador & Data Factory: por ejecución de actividad y horas de \emph{integration runtime} \cite{adfprecio}; Azure SQL: modelo vCore, aprovisionado o \emph{serverless} \cite{azuresqlprecio}; Azure ML: sin cargo propio, se paga el cómputo y los servicios usados \cite{azuremlprecio} \\
+Seguridad y privacidad & Datos públicos y locales; nada sale del equipo; sin credenciales en el repositorio & Requiere gestionar identidades, permisos y región de los datos; útil si hay datos sensibles con controles corporativos \\
+Operación y mantenimiento & Un comando (\texttt{ejecutar\_todo.py}); dependencias fijadas en \texttt{requirements.txt}; sin servidor & Sin servidores propios, pero con configuración de servicios, conexiones y costos que vigilar; dependencia del proveedor \\
+Reproducibilidad & Total: código, configuración, semillas, manifiestos y base en Git & Buena dentro del servicio (registros de ejecución), pero atada a la cuenta y a la versión del servicio \\
+Cuándo conviene & Un investigador, datos públicos, cómputo de horas en CPU & Equipos que comparten el registro, datos que no caben en un equipo o entrenamiento en GPU a demanda \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Para este proyecto (un integrante, datos públicos, \HorasCPU{} horas de CPU) la alternativa libre basta y es más reproducible. La comercial agregaría costo y dependencia sin un beneficio claro. Conviene reconsiderarla si el registro de corridas lo consultaran varias personas o si se entrenaran extractores profundos con GPU.

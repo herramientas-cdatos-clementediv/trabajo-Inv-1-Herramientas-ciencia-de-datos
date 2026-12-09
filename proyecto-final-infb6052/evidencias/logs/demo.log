@@ -1,0 +1,8 @@
+2026-12-09 19:34:24 | demo | INFO | euclidea          semilla 0: tasa=0.01 épocas=26 exactitud prueba=0.586
+2026-12-09 19:34:25 | demo | INFO | euclidea          semilla 1: tasa=0.01 épocas=26 exactitud prueba=0.578
+2026-12-09 19:34:25 | demo | INFO | euclidea_recorte  semilla 0: tasa=0.01 épocas=18 exactitud prueba=0.529
+2026-12-09 19:34:26 | demo | INFO | euclidea_recorte  semilla 1: tasa=0.01 épocas=18 exactitud prueba=0.530
+2026-12-09 19:34:27 | demo | INFO | poincare          semilla 0: tasa=0.003 épocas=40 exactitud prueba=0.463
+2026-12-09 19:34:29 | demo | INFO | poincare          semilla 1: tasa=0.003 épocas=40 exactitud prueba=0.478
+2026-12-09 19:34:30 | demo | INFO | poincare_recorte  semilla 0: tasa=0.01 épocas=25 exactitud prueba=0.564
+2026-12-09 19:34:31 | demo | INFO | poincare_recorte  semilla 1: tasa=0.01 épocas=25 exactitud prueba=0.575
