@@ -1,0 +1,217 @@
+{
+  "regla": "Menor ruido de la grilla con el que la regresión logística de referencia (scikit-learn, solo validación) no supera 0,90 de exactitud en ningún alfa",
+  "umbral": 0.9,
+  "elegido": 0.15,
+  "detalle": [
+    {
+      "ruido": 0.05,
+      "alpha": 0.0,
+      "exactitud_validacion": 0.6320987654320988
+    },
+    {
+      "ruido": 0.05,
+      "alpha": 0.25,
+      "exactitud_validacion": 0.9382716049382716
+    },
+    {
+      "ruido": 0.05,
+      "alpha": 0.5,
+      "exactitud_validacion": 1.0
+    },
+    {
+      "ruido": 0.05,
+      "alpha": 0.625,
+      "exactitud_validacion": 1.0
+    },
+    {
+      "ruido": 0.05,
+      "alpha": 0.75,
+      "exactitud_validacion": 1.0
+    },
+    {
+      "ruido": 0.05,
+      "alpha": 0.875,
+      "exactitud_validacion": 1.0
+    },
+    {
+      "ruido": 0.05,
+      "alpha": 1.0,
+      "exactitud_validacion": 1.0
+    },
+    {
+      "ruido": 0.1,
+      "alpha": 0.0,
+      "exactitud_validacion": 0.4524691358024691
+    },
+    {
+      "ruido": 0.1,
+      "alpha": 0.25,
+      "exactitud_validacion": 0.6333333333333333
+    },
+    {
+      "ruido": 0.1,
+      "alpha": 0.5,
+      "exactitud_validacion": 0.9333333333333333
+    },
+    {
+      "ruido": 0.1,
+      "alpha": 0.625,
+      "exactitud_validacion": 0.9796296296296296
+    },
+    {
+      "ruido": 0.1,
+      "alpha": 0.75,
+      "exactitud_validacion": 0.9895061728395061
+    },
+    {
+      "ruido": 0.1,
+      "alpha": 0.875,
+      "exactitud_validacion": 0.9944444444444445
+    },
+    {
+      "ruido": 0.1,
+      "alpha": 1.0,
+      "exactitud_validacion": 0.9938271604938271
+    },
+    {
+      "ruido": 0.15,
+      "alpha": 0.0,
+      "exactitud_validacion": 0.3512345679012346
+    },
+    {
+      "ruido": 0.15,
+      "alpha": 0.25,
+      "exactitud_validacion": 0.4623456790123457
+    },
+    {
+      "ruido": 0.15,
+      "alpha": 0.5,
+      "exactitud_validacion": 0.6981481481481482
+    },
+    {
+      "ruido": 0.15,
+      "alpha": 0.625,
+      "exactitud_validacion": 0.8049382716049382
+    },
+    {
+      "ruido": 0.15,
+      "alpha": 0.75,
+      "exactitud_validacion": 0.8567901234567902
+    },
+    {
+      "ruido": 0.15,
+      "alpha": 0.875,
+      "exactitud_validacion": 0.8728395061728395
+    },
+    {
+      "ruido": 0.15,
+      "alpha": 1.0,
+      "exactitud_validacion": 0.8771604938271605
+    },
+    {
+      "ruido": 0.2,
+      "alpha": 0.0,
+      "exactitud_validacion": 0.27839506172839507
+    },
+    {
+      "ruido": 0.2,
+      "alpha": 0.25,
+      "exactitud_validacion": 0.34382716049382717
+    },
+    {
+      "ruido": 0.2,
+      "alpha": 0.5,
+      "exactitud_validacion": 0.5037037037037037
+    },
+    {
+      "ruido": 0.2,
+      "alpha": 0.625,
+      "exactitud_validacion": 0.5876543209876544
+    },
+    {
+      "ruido": 0.2,
+      "alpha": 0.75,
+      "exactitud_validacion": 0.6395061728395062
+    },
+    {
+      "ruido": 0.2,
+      "alpha": 0.875,
+      "exactitud_validacion": 0.6604938271604939
+    },
+    {
+      "ruido": 0.2,
+      "alpha": 1.0,
+      "exactitud_validacion": 0.667283950617284
+    },
+    {
+      "ruido": 0.25,
+      "alpha": 0.0,
+      "exactitud_validacion": 0.22469135802469137
+    },
+    {
+      "ruido": 0.25,
+      "alpha": 0.25,
+      "exactitud_validacion": 0.2722222222222222
+    },
+    {
+      "ruido": 0.25,
+      "alpha": 0.5,
+      "exactitud_validacion": 0.37592592592592594
+    },
+    {
+      "ruido": 0.25,
+      "alpha": 0.625,
+      "exactitud_validacion": 0.42345679012345677
+    },
+    {
+      "ruido": 0.25,
+      "alpha": 0.75,
+      "exactitud_validacion": 0.4567901234567901
+    },
+    {
+      "ruido": 0.25,
+      "alpha": 0.875,
+      "exactitud_validacion": 0.4685185185185185
+    },
+    {
+      "ruido": 0.25,
+      "alpha": 1.0,
+      "exactitud_validacion": 0.46728395061728395
+    },
+    {
+      "ruido": 0.3,
+      "alpha": 0.0,
+      "exactitud_validacion": 0.1925925925925926
+    },
+    {
+      "ruido": 0.3,
+      "alpha": 0.25,
+      "exactitud_validacion": 0.21790123456790123
+    },
+    {
+      "ruido": 0.3,
+      "alpha": 0.5,
+      "exactitud_validacion": 0.29691358024691356
+    },
+    {
+      "ruido": 0.3,
+      "alpha": 0.625,
+      "exactitud_validacion": 0.3216049382716049
+    },
+    {
+      "ruido": 0.3,
+      "alpha": 0.75,
+      "exactitud_validacion": 0.3432098765432099
+    },
+    {
+      "ruido": 0.3,
+      "alpha": 0.875,
+      "exactitud_validacion": 0.3450617283950617
+    },
+    {
+      "ruido": 0.3,
+      "alpha": 1.0,
+      "exactitud_validacion": 0.36049382716049383
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "proyecto": "¿Cuándo conviene una capa de clasificación hiperbólica? Proyecto final INFB6052",
+  "geometria": {
+    "curvatura": -1.0,
+    "eps_borde": 1e-05,
+    "radio_recorte": 1.0,
+    "precision": "float64"
+  },
+  "sintetico": {
+    "semilla_datos": 2026,
+    "alphas": [0.0, 0.25, 0.5, 0.625, 0.75, 0.875, 1.0],
+    "ramificacion": 3,
+    "profundidad": 3,
+    "lado": 16,
+    "muestras_por_clase": 300,
+    "fracciones": {"entrenamiento": 0.6, "validacion": 0.2, "prueba": 0.2},
+    "semilla_particion": 20261209,
+    "ruido_grilla": [0.05, 0.1, 0.15, 0.2, 0.25, 0.3],
+    "ruido_regla": "Menor ruido de la grilla con el que la regresión logística de referencia (scikit-learn, solo validación) no supera 0,90 de exactitud en ningún alfa",
+    "ruido_umbral_techo": 0.9
+  },
+  "cifar100": {
+    "url": "https://www.cs.toronto.edu/~kriz/cifar-100-python.tar.gz",
+    "md5_oficial": "eb9058c3a382ffc7106e4002c42a8d85",
+    "validacion_por_clase": 100,
+    "semilla_particion": 20261209,
+    "hog": {"orientaciones": 9, "pixeles_por_celda": [8, 8], "celdas_por_bloque": [2, 2]}
+  },
+  "modelo": {
+    "oculta_sintetico": 64,
+    "oculta_cifar100": 128,
+    "dimensiones": [4, 8, 16, 32],
+    "cabezas": ["euclidea", "euclidea_recorte", "poincare", "poincare_recorte"],
+    "lote": 128,
+    "adam": {"beta1": 0.9, "beta2": 0.999, "eps": 1e-08}
+  },
+  "busqueda": {
+    "tasas": [0.001, 0.003, 0.01],
+    "epocas_max_sintetico": 40,
+    "epocas_max_cifar100": 30,
+    "semillas": [100, 101],
+    "criterio": "exactitud media de validación; desempate por menor pérdida logarítmica de validación"
+  },
+  "evaluacion": {
+    "semillas_sintetico": 20,
+    "semillas_cifar100": 10,
+    "bootstrap_remuestreos": 10000,
+    "semilla_bootstrap": 7,
+    "nivel_confianza": 0.95,
+    "alfa_estadistico": 0.05,
+    "colapso": "exactitud final de validación menor que la mitad de la mediana de su condición (misma cabeza, d y conjunto)"
+  },
+  "baselines": {
+    "logistica_C": [0.01, 0.1, 1.0, 10.0]
+  },
+  "procesos": 10
+}

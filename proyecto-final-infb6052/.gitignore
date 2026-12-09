@@ -1,0 +1,27 @@
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.env
+*.key
+*.pem
+# datos regenerables o no redistribuibles (ver LICENSE-DATOS.md y README)
+datos/procesados/**/*.npz
+datos/brutos/cifar-100-python/
+datos/brutos/cifar-100-python.tar.gz
+# temporales de LaTeX
+informes/fuente_editable/*.aux
+informes/fuente_editable/*.log
+informes/fuente_editable/*.out
+informes/fuente_editable/*.toc
+informes/fuente_editable/*.fls
+informes/fuente_editable/*.fdb_latexmk
+informes/fuente_editable/*.xdv
+informes/fuente_editable/*.synctex.gz
+informes/*.aux
+informes/*.log
+informes/*.out
+informes/*.toc
+informes/*.fls
+informes/*.fdb_latexmk
+informes/*.xdv
