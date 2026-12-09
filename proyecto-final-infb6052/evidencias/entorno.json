@@ -1,5 +1,5 @@
 {
-  "fecha_utc": "2026-12-09T22:35:04+00:00",
+  "fecha_utc": "2026-12-09T22:35:22+00:00",
   "python_version": "3.12.10",
   "sys_executable": "E:\\ESCUELITA\\HCD\\proyecto-final-infb6052\\.venv\\Scripts\\python.exe",
   "entorno_virtual": true,
@@ -17,7 +17,7 @@
     "ipykernel": "7.4.0"
   },
   "pip_check": "No broken requirements found.",
-  "git_commit": "6bb2e7791a53f8b60d82c1e52b30fd0b02ed5881",
-  "git_status": "M .gitignore\n M README.md\n M datos/registro/corridas.db\n M ejecutar_todo.py\n M src/analisis/confusion.py\n M src/analisis/estadistica.py\n M src/analisis/figuras.py\n M src/comun/estilo.py\n M src/evidencias.py\n M src/informe/macros.py\n?? datos/brutos/\n?? datos/particiones/cifar100_hog.json\n?? evidencias/arbol_proyecto.txt\n?? evidencias/entorno.json\n?? evidencias/logs/analisis.log\n?? evidencias/logs/confusion.log\n?? evidencias/logs/demo.log\n?? evidencias/logs/eda.log\n?? evidencias/logs/etl_cifar100.log\n?? evidencias/logs/protocolo_cifar100_todo.log\n?? evidencias/logs/protocolo_sintetico_todo.log\n?? evidencias/logs/pruebas.log\n?? evidencias/pip_freeze.txt\n?? informes/\n?? resultados/analisis/\n?? resultados/busqueda/\n?? resultados/etl/calidad_sintetico.csv\n?? resultados/etl/cifar100_resumen.json\n?? resultados/etl/eda_cifar100.json\n?? resultados/figuras/\n?? resultados/pruebas/\n?? src/analisis/verificacion.py",
-  "git_log": "6bb2e77 Proyecto final: ETL de CIFAR-100, análisis, figuras, demo y documentación\nf1c72c5 Proyecto final: implementación NumPy, ETL sintético y protocolo preregistrado\n9bd80fe Agrega el PDF de la presentación del anteproyecto\ne12f715 Recompila los informes, corrige la lámina 09 y agrega la presentación E1–E4\n8f800a7 Ejecuta el flujo en el computador local y actualiza evidencias, informes y presentación\nf59dd11 Reemplaza el contenido por la entrega de la Primera Prueba INFB6052\n4756b1e Agrega README y quita la pauta de la Prueba 1\nd6613a4 Trabajo Inv 1 - Herramientas de ciencia de datos"
+  "git_commit": "2f4d5391736ae8db0a41c3faf17cc1dbb051c332",
+  "git_status": "",
+  "git_log": "2f4d539 Proyecto final: protocolo de CIFAR-100, análisis completo e informe técnico final\n6bb2e77 Proyecto final: ETL de CIFAR-100, análisis, figuras, demo y documentación\nf1c72c5 Proyecto final: implementación NumPy, ETL sintético y protocolo preregistrado\n9bd80fe Agrega el PDF de la presentación del anteproyecto\ne12f715 Recompila los informes, corrige la lámina 09 y agrega la presentación E1–E4\n8f800a7 Ejecuta el flujo en el computador local y actualiza evidencias, informes y presentación\nf59dd11 Reemplaza el contenido por la entrega de la Primera Prueba INFB6052\n4756b1e Agrega README y quita la pauta de la Prueba 1"
 }
